@@ -2,13 +2,14 @@
 import ScrollThread from "@components/ui/ScrollThread.astro";
 import SectionTitle from "@components/ui/SectionTitle.astro";
 import ThreadNode from "@components/ui/ThreadNode.astro";
+import { shapeAt } from "@utils/shapes";
 import type { ParcoursStep } from "./types";
 
 /**
  * ParcoursThread — Parcours le long d'un fil néon qui se déroule au scroll.
  *
  * Fil ondulant (ScrollThread) qui recroise l'axe sur chaque nœud-symbole
- * (ThreadNode) : à gauche en mobile, au centre en desktop avec des cartes
+ * (ThreadNode, symbole selon la position) : à gauche en mobile, au centre en desktop avec des cartes
  * alternées de part et d'autre.
  *
  * @prop {ParcoursStep[]} steps - Étapes, de la plus ancienne à la plus récente.
@@ -26,9 +27,9 @@ const { steps } = Astro.props;
   <ScrollThread waves={steps.length} class="parcours-thread">
     <ol class="steps" role="list">
       {
-        steps.map((step) => (
+        steps.map((step, index) => (
           <li class="step">
-            <ThreadNode shape={step.shape} class="node" />
+            <ThreadNode shape={shapeAt(index)} class="node" />
             <article class="card">
               <p class="periode">{step.periode}</p>
               <h3 class="titre">{step.titre}</h3>

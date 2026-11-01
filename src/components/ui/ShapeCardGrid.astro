@@ -2,6 +2,7 @@
 import ShapeSymbol from "./ShapeSymbol.astro";
 import TagList from "./TagList.astro";
 import type { ShapeCardItem } from "./types";
+import { shapeAt } from "@utils/shapes";
 
 /**
  * ShapeCardGrid — Grille de cartes numérotées, chacune portant l'un des
@@ -26,7 +27,10 @@ const { items, class: className } = Astro.props;
     items.map((item, index) => (
       <li class="card" style={`--i: ${index}`}>
         <div class="card-head">
-          <ShapeSymbol shape={item.shape} class="card-shape" />
+          <ShapeSymbol
+            shape={item.shape ?? shapeAt(index)}
+            class="card-shape"
+          />
           <span class="index" aria-hidden="true">
             {String(index + 1).padStart(2, "0")}
           </span>

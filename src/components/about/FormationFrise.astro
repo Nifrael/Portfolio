@@ -1,6 +1,7 @@
 ---
 import SectionTitle from "@components/ui/SectionTitle.astro";
 import ThreadNode from "@components/ui/ThreadNode.astro";
+import { shapeAt } from "@utils/shapes";
 import type { FormationStep } from "./types";
 
 /**
@@ -41,11 +42,11 @@ const { steps } = Astro.props;
     >
       <ol class="track" role="list">
         {
-          steps.map((step) => (
+          steps.map((step, index) => (
             <li class="station">
               <span class="annee">{step.annee}</span>
               <ThreadNode
-                shape={step.shape}
+                shape={shapeAt(index)}
                 lit="always"
                 class="station-node"
               />

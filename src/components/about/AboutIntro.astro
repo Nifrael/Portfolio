@@ -10,13 +10,9 @@ import NeonFrame from "@components/ui/NeonFrame.astro";
  * présentation et portrait découpé en cercle néon (NeonFrame, comme les
  * visuels de projets).
  *
- * @prop {string[]} paragraphs - Paragraphes de présentation (le premier en chapô).
+ * @slot - Texte de présentation (paragraphes, le premier en chapô), rendu
+ *         typiquement depuis `src/content/about/intro.md`.
  */
-interface Props {
-  paragraphs: string[];
-}
-
-const { paragraphs } = Astro.props;
 ---
 
 <section class="intro container" aria-label="Présentation">
@@ -24,7 +20,9 @@ const { paragraphs } = Astro.props;
     <ArrowLink href="/" direction="left" muted>Retour à l'accueil</ArrowLink>
     <SectionTitle as="h1" outline="QUI" main="SUIS-JE ?" />
     <AvailabilityBadge status="available" />
-    {paragraphs.map((paragraph) => <p class="paragraph">{paragraph}</p>)}
+    <div class="paragraphs">
+      <slot />
+    </div>
   </div>
 
   <div class="portrait">
@@ -66,7 +64,15 @@ const { paragraphs } = Astro.props;
     gap: var(--espace-m-plus);
   }
 
-  .paragraph {
+  // :global() est requis : le HTML slotté (souvent du markdown rendu par
+  // <Content />) ne porte pas l'attribut de scope de ce composant.
+  .paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-m-plus);
+  }
+
+  .paragraphs :global(p) {
     max-width: 38rem;
     font-size: 1rem;
     font-weight: 200;
