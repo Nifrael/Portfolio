@@ -1,0 +1,42 @@
+# Parcours professionnel (page À propos), du plus ancien au plus récent :
+# l'ordre d'affichage suit `order` (Astro trie les entrées par clé, pas dans
+# l'ordre du fichier). Les clés servent d'identifiants.
+# TODO: remplacer les lorem ipsum par les vrais textes avant le déploiement.
+
+etape-1:
+  order: 1
+  periode: "Lorem — Ipsum"
+  titre: "Lorem ipsum dolor"
+  lieu: "Consectetur, Adipiscing"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+etape-2:
+  order: 2
+  periode: "Lorem — Ipsum"
+  titre: "Sit amet consectetur"
+  lieu: "Eiusmod, Tempor"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+
+etape-3:
+  order: 3
+  periode: "Lorem — Ipsum"
+  titre: "Adipiscing elit sed"
+  lieu: "Incididunt, Labore"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+etape-4:
+  order: 4
+  periode: "Lorem — Aujourd'hui"
+  titre: "Do eiusmod tempor"
+  lieu: "Magna, Aliqua"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.

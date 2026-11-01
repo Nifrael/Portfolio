@@ -1,23 +1,10 @@
-import type { ProjectShape } from "../../content.config";
-import type { ShapeCardItem } from "../ui/types";
+import type { CollectionEntry } from "astro:content";
 
-/** Étape du parcours professionnel (fil néon). */
-export interface ParcoursStep {
-  periode: string;
-  titre: string;
-  lieu: string;
-  texte: string;
-  shape: ProjectShape;
-}
+/** Étape du parcours professionnel (fil néon), cf. `src/content/parcours.yaml`. */
+export type ParcoursStep = CollectionEntry<"parcours">["data"];
 
-/** Étape de formation (frise horizontale). */
-export interface FormationStep {
-  annee: string;
-  diplome: string;
-  ecole: string;
-  texte: string;
-  shape: ProjectShape;
-}
+/** Étape de formation (frise horizontale), cf. `src/content/formation.yaml`. */
+export type FormationStep = CollectionEntry<"formation">["data"];
 
-/** Carte de compétence associée à l'un des quatre symboles, avec ses technos. */
-export type ShapeCard = ShapeCardItem & { tags: string[] };
+/** Carte de compétence avec ses technos, cf. `src/content/competences.yaml`. */
+export type ShapeCard = CollectionEntry<"competences">["data"];

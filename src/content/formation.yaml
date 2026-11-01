@@ -1,0 +1,50 @@
+# Formation (page À propos), de la plus ancienne à la plus récente : l'ordre
+# d'affichage suit `order` (Astro trie les entrées par clé, pas dans l'ordre
+# du fichier). Les clés servent d'identifiants. `annee` accepte un nombre
+# (2012) ou une plage entre guillemets ("2020 — 2022").
+# TODO: remplacer les lorem ipsum par les vrais textes avant le déploiement.
+
+bac:
+  order: 1
+  annee: 2012
+  diplome: "Lorem ipsum dolor"
+  ecole: "Lycée Consectetur"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+
+licence:
+  order: 2
+  annee: 2015
+  diplome: "Sit amet adipiscing"
+  ecole: "Université Eiusmod"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+
+master:
+  order: 3
+  annee: 2018
+  diplome: "Sed do eiusmod tempor"
+  ecole: "École Incididunt"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+
+reconversion:
+  order: 4
+  annee: 2022
+  diplome: "Ut labore et dolore"
+  ecole: "Formation Magna"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+
+certification:
+  order: 5
+  annee: 2024
+  diplome: "Magna aliqua enim"
+  ecole: "Certification Veniam"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.

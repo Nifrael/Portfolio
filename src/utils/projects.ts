@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import { PROJECT_SHAPES, type ProjectShape } from "../content.config";
+import type { ProjectShape } from "../content.config";
+import { shapeAt } from "./shapes";
 
 export type Project = CollectionEntry<"projects">;
 
@@ -31,7 +32,7 @@ export async function getFeaturedProjects(): Promise<Project[]> {
  * △ ○ × □ selon sa position dans la liste.
  */
 export function getProjectShape(project: Project, index: number): ProjectShape {
-  return project.data.shape ?? PROJECT_SHAPES[index % PROJECT_SHAPES.length];
+  return project.data.shape ?? shapeAt(index);
 }
 
 /** Alias de technos comptés comme une seule (cf. TagList). */

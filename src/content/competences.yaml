@@ -1,0 +1,36 @@
+# Compétences (page À propos), une carte par symbole △ ○ × □, triées par
+# `order` (Astro trie les entrées par clé, pas dans l'ordre du fichier). Les
+# clés servent d'identifiants.
+# TODO: remplacer les lorem ipsum par les vrais textes avant le déploiement.
+
+front-end:
+  order: 1
+  titre: "Front-end"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+  tags: ["Astro", "TypeScript", "SCSS", "React"]
+
+back-end:
+  order: 2
+  titre: "Back-end"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+  tags: ["Python", "FastAPI", "Node.js"]
+
+qualite:
+  order: 3
+  titre: "Qualité"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+  tags: ["Accessibilité", "Performance", "SEO"]
+
+outils:
+  order: 4
+  titre: "Outils"
+  texte: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+  tags: ["Git", "Figma", "Cloudflare"]
