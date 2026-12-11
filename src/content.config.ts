@@ -82,6 +82,19 @@ const competences = defineCollection({
   }),
 });
 
+// Forfaits de maintenance de la page Tarifs
+const forfaits = defineCollection({
+  loader: file("src/content/forfaits.yaml"),
+  schema: z.object({
+    order,
+    nom: z.string(),
+    prix: z.number().positive(),
+    accroche: z.string(),
+    conseille: z.boolean().default(false),
+    inclus: z.array(z.string()).min(1),
+  }),
+});
+
 // Blocs de prose de la page À propos (intro…), rendus via <Content />
 const about = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/about" }),
@@ -92,5 +105,6 @@ export const collections = {
   parcours,
   formation,
   competences,
+  forfaits,
   about,
 };
