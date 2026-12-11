@@ -1,0 +1,102 @@
+---
+import Layout from "@layouts/Layout.astro";
+import PageHeader from "@components/ui/PageHeader.astro";
+import PlanGrid from "@components/tarifs/PlanGrid.astro";
+import HostingOnly from "@components/tarifs/HostingOnly.astro";
+import ExtraServices from "@components/tarifs/ExtraServices.astro";
+import AboutCta from "@components/about/AboutCta.astro";
+import { getOrderedData } from "@utils/content";
+
+const plans = await getOrderedData("forfaits");
+
+const INTERVENTION_PRICE = 40;
+---
+
+<Layout
+  title="Tarifs — NifraDev"
+  description="Forfaits de maintenance sans engagement dès 29 € par mois : hébergement, mises à jour, sauvegardes, surveillance et modifications de votre site."
+>
+  <div class="tarifs-page">
+    <div class="container">
+      <PageHeader outline="VOTRE SITE," main="ENTRE DE BONNES MAINS">
+        Une fois en ligne, votre site continue de vivre. Choisissez le niveau
+        d'accompagnement qui vous convient, et changez quand vous voulez.
+      </PageHeader>
+    </div>
+
+    <PlanGrid plans={plans}>
+      <Fragment slot="note">
+        Les modifications non utilisées dans le mois ne sont pas reportées. Les
+        délais concernent les modifications de contenu, hors nouvelles
+        fonctionnalités.
+      </Fragment>
+    </PlanGrid>
+
+    <HostingOnly
+      price={10}
+      included={[
+        "Hébergement du site",
+        "Certificat HTTPS",
+        "Remise en ligne en cas de panne d'hébergement",
+      ]}
+      excluded={[
+        "Mises à jour, sauvegardes, surveillance",
+        `Assistance, formulaire, modifications : ${INTERVENTION_PRICE} € l'intervention`,
+      ]}
+    >
+      Pour un site figé, dont le contenu ne change pas. Le site est hébergé en
+      l'état.
+      <Fragment slot="note">
+        Une intervention ultérieure peut nécessiter une remise à niveau
+        technique, facturée sur devis.
+      </Fragment>
+    </HostingOnly>
+
+    <ExtraServices interventionPrice={INTERVENTION_PRICE} />
+
+    <aside class="conditions container" aria-label="Conditions">
+      <ul role="list">
+        <li>
+          Facturation mensuelle, sans engagement. TVA non applicable, art. 293
+          B du CGI.
+        </li>
+        <li>
+          Hébergement inclus pour un site vitrine standard ; un site plus
+          exigeant (boutique, base de données, fort trafic) fait l'objet d'un
+          devis.
+        </li>
+        <li>
+          Nom de domaine et services tiers payants (réservation, CMS…) à la
+          charge du client.
+        </li>
+      </ul>
+    </aside>
+
+    <AboutCta
+      text="Une question sur un forfait, ou besoin d'un devis pour une évolution ? Écrivez-moi, je vous réponds rapidement."
+      contactHref="/contact"
+    />
+  </div>
+</Layout>
+
+<style lang="scss">
+  @use "@styles/config/mixin" as *;
+
+  .tarifs-page {
+    padding-top: var(--espace-l-plus);
+  }
+
+  .conditions ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-s);
+    padding-top: var(--espace-l);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .conditions li {
+    @include body-muted(0.6);
+
+    font-size: var(--little-text);
+  }
+</style>
