@@ -1,79 +1,80 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import PageHeader from "@components/ui/PageHeader.astro";
-import PlanGrid from "@components/tarifs/PlanGrid.astro";
-import HostingOnly from "@components/tarifs/HostingOnly.astro";
-import ExtraServices from "@components/tarifs/ExtraServices.astro";
+import OfferSection from "@components/tarifs/OfferSection.astro";
 import AboutCta from "@components/about/AboutCta.astro";
 import { getOrderedData } from "@utils/content";
+import type { OfferSection as Section } from "../content.config";
 
-const plans = await getOrderedData("forfaits");
-
-const INTERVENTION_PRICE = 40;
+const offers = await getOrderedData("offres");
+const offersOf = (section: Section) =>
+  offers.filter((offer) => offer.section === section);
 ---
 
 <Layout
   title="Tarifs — NifraDev"
-  description="Forfaits de maintenance sans engagement dès 29 € par mois : hébergement, mises à jour, sauvegardes, surveillance et modifications de votre site."
+  description="Création de site sur devis gratuit, code remis au client, hébergement dès 10 € par mois, maintenance à 50 € la modification ou 39 € par mois."
 >
   <div class="tarifs-page">
     <div class="container">
-      <PageHeader outline="VOTRE SITE," main="ENTRE DE BONNES MAINS">
-        Une fois en ligne, votre site continue de vivre. Choisissez le niveau
-        d'accompagnement qui vous convient, et changez quand vous voulez.
+      <PageHeader outline="DES TARIFS" main="SANS SURPRISE">
+        La création de votre site, son hébergement et sa maintenance sont trois
+        choses distinctes. Vous ne payez que ce dont vous avez besoin.
       </PageHeader>
     </div>
 
-    <PlanGrid plans={plans}>
-      <Fragment slot="note">
-        Les modifications non utilisées dans le mois ne sont pas reportées. Les
-        délais concernent les modifications de contenu, hors nouvelles
-        fonctionnalités.
-      </Fragment>
-    </PlanGrid>
-
-    <HostingOnly
-      price={10}
-      included={[
-        "Hébergement du site",
-        "Certificat HTTPS",
-        "Remise en ligne en cas de panne d'hébergement",
-      ]}
-      excluded={[
-        "Mises à jour, sauvegardes, surveillance",
-        `Assistance, formulaire, modifications : ${INTERVENTION_PRICE} € l'intervention`,
-      ]}
+    <OfferSection
+      outline="CRÉATION"
+      main="SUR MESURE"
+      label="Création du site"
+      offers={offersOf("creation")}
     >
-      Pour un site figé, dont le contenu ne change pas. Le site est hébergé en
-      l'état.
-      <Fragment slot="note">
-        Une intervention ultérieure peut nécessiter une remise à niveau
-        technique, facturée sur devis.
-      </Fragment>
-    </HostingOnly>
+      Un devis détaillé avant de commencer, et un site qui vous appartient
+      entièrement une fois livré.
+    </OfferSection>
 
-    <ExtraServices interventionPrice={INTERVENTION_PRICE} />
+    <OfferSection
+      outline="HÉBERGEMENT"
+      main="AU CHOIX"
+      label="Hébergement"
+      offers={offersOf("hebergement")}
+    >
+      Votre code vous appartient : vous l'hébergez où vous voulez, ou vous me le
+      confiez.
+    </OfferSection>
+
+    <OfferSection
+      outline="MAINTENANCE"
+      main="SANS ENGAGEMENT"
+      label="Maintenance"
+      offers={offersOf("maintenance")}
+    >
+      Un site statique demande très peu d'entretien technique : vous payez
+      surtout pour le faire évoluer.
+      <Fragment slot="note">
+        Nouvelle page, nouvelle section, nouvelle fonctionnalité : sur devis,
+        avec ou sans abonnement. Un site resté longtemps sans intervention peut
+        demander une remise à niveau technique avant d'évoluer, également sur
+        devis.
+      </Fragment>
+    </OfferSection>
 
     <aside class="conditions container" aria-label="Conditions">
       <ul role="list">
+        <li>TVA non applicable, art. 293 B du CGI.</li>
         <li>
-          Facturation mensuelle, sans engagement. TVA non applicable, art. 293
-          B du CGI.
+          Abonnements facturés chaque mois, sans engagement ni frais de
+          résiliation.
         </li>
         <li>
-          Hébergement inclus pour un site vitrine standard ; un site plus
-          exigeant (boutique, base de données, fort trafic) fait l'objet d'un
-          devis.
-        </li>
-        <li>
-          Nom de domaine et services tiers payants (réservation, CMS…) à la
-          charge du client.
+          Nom de domaine et services tiers payants (réservation, formulaire…)
+          enregistrés à votre nom et à votre charge.
         </li>
       </ul>
     </aside>
 
     <AboutCta
-      text="Une question sur un forfait, ou besoin d'un devis pour une évolution ? Écrivez-moi, je vous réponds rapidement."
+      text="Un projet de site, une question sur l'hébergement ou la maintenance ? Écrivez-moi, le devis est gratuit et je vous réponds rapidement."
       contactHref="/contact"
     />
   </div>

@@ -1,0 +1,143 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
+import PriceTag from "@components/ui/PriceTag.astro";
+import type { ProjectShape } from "../../content.config";
+
+/**
+ * OfferCard — Une offre de la page Tarifs : symbole, titre, prix (ou libellé
+ * comme « Sur devis »), description, ce qui est inclus et une note en pied.
+ * Une offre `accent` est mise en avant (bordure accent + halo).
+ *
+ * @prop {CollectionEntry<"offres">["data"]} offer - L'offre à afficher.
+ * @prop {ProjectShape} shape                      - Symbole de la carte.
+ */
+interface Props {
+  offer: CollectionEntry<"offres">["data"];
+  shape: ProjectShape;
+}
+
+const { offer, shape } = Astro.props;
+const titleId = `offre-${offer.order}`;
+---
+
+<article
+  class:list={["offer", { "offer--accent": offer.accent }]}
+  aria-labelledby={titleId}
+>
+  <ShapeSymbol shape={shape} class="offer-shape" />
+  <h3 class="offer-title" id={titleId}>{offer.titre}</h3>
+
+  {
+    offer.prix !== undefined ? (
+      <PriceTag amount={offer.prix} unit={offer.unite} prefix={offer.prefixe} />
+    ) : (
+      <p class="offer-label">{offer.libelle}</p>
+    )
+  }
+
+  <p class="offer-text">{offer.texte}</p>
+
+  {
+    offer.inclus.length > 0 && (
+      <ul class="offer-features" role="list">
+        {offer.inclus.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  {offer.note && <p class="offer-note">{offer.note}</p>}
+</article>
+
+<style lang="scss">
+  @use "@styles/config/mixin" as *;
+
+  .offer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-m);
+    height: 100%;
+    padding: var(--espace-l);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-cards);
+    transition: border-color 0.3s ease;
+
+    &:hover {
+      border-color: var(--color-accent-border);
+    }
+
+    :global(.offer-shape) {
+      --symbol-size: 2.5rem;
+
+      margin-bottom: var(--espace-s);
+      transition:
+        color 0.4s ease,
+        filter 0.4s ease;
+    }
+  }
+
+  .offer--accent {
+    border-color: var(--color-accent-border);
+    box-shadow: 0 0 40px var(--color-accent-glow-xs);
+  }
+
+  .offer:hover :global(.offer-shape),
+  .offer--accent :global(.offer-shape) {
+    color: var(--color-accent);
+    filter: var(--glow-neon);
+  }
+
+  .offer-title {
+    @include eyebrow;
+  }
+
+  .offer-label {
+    font-family: var(--font-title);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--color-text-strong);
+  }
+
+  .offer-text {
+    @include body-muted;
+
+    padding-bottom: var(--espace-m);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .offer-features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-s-plus);
+
+    li {
+      @include body-muted;
+
+      position: relative;
+      padding-left: var(--espace-m-plus);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.7em;
+        left: 0;
+        width: 0.5rem;
+        height: 1px;
+        background: var(--color-accent);
+      }
+    }
+  }
+
+  .offer-note {
+    @include body-muted(0.6);
+
+    margin-top: auto;
+    padding-top: var(--espace-m);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--little-text);
+  }
+</style>

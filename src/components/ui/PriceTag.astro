@@ -8,19 +8,22 @@ import { formatPrice, PRICE_UNIT } from "@utils/price";
  * (défaut : clamp(2.5rem, 6vw, 3.5rem)).
  *
  * @prop {number} amount  - Montant en euros.
- * @prop {string} [unit]  - Mention affichée après le montant (défaut : PRICE_UNIT).
- * @prop {string} [class] - Classes CSS additionnelles.
+ * @prop {string} [unit]   - Mention affichée après le montant (défaut : PRICE_UNIT).
+ * @prop {string} [prefix] - Mention affichée avant le montant (« dès »…).
+ * @prop {string} [class]  - Classes CSS additionnelles.
  */
 interface Props {
   amount: number;
   unit?: string;
+  prefix?: string;
   class?: string;
 }
 
-const { amount, unit = PRICE_UNIT, class: className } = Astro.props;
+const { amount, unit = PRICE_UNIT, prefix, class: className } = Astro.props;
 ---
 
 <p class:list={["price-tag", className]}>
+  {prefix && <span class="unit">{prefix}</span>}
   <span class="amount">{formatPrice(amount)}</span>
   <span class="unit">{unit}</span>
 </p>

@@ -82,17 +82,39 @@ const competences = defineCollection({
   }),
 });
 
-// Forfaits de maintenance de la page Tarifs
-const forfaits = defineCollection({
-  loader: file("src/content/forfaits.yaml"),
-  schema: z.object({
-    order,
-    nom: z.string(),
-    prix: z.number().positive(),
-    accroche: z.string(),
-    conseille: z.boolean().default(false),
-    inclus: z.array(z.string()).min(1),
-  }),
+// Offres de la page Tarifs, regroupées par section. Chaque offre affiche soit
+// un prix (`prix`, avec `unite` et `prefixe` éventuels), soit un libellé
+// (« Devis gratuit », « Sur devis »…).
+export const OFFER_SECTIONS = [
+  "creation",
+  "hebergement",
+  "maintenance",
+] as const;
+export type OfferSection = (typeof OFFER_SECTIONS)[number];
+
+const offres = defineCollection({
+  loader: file("src/content/offres.yaml"),
+  schema: z
+    .object({
+      order,
+      section: z.enum(OFFER_SECTIONS),
+      titre: z.string(),
+      prix: z.number().nonnegative().optional(),
+      prefixe: z.string().optional(),
+      unite: z.string().optional(),
+      libelle: z.string().optional(),
+      texte: z.string(),
+      inclus: z.array(z.string()).default([]),
+      note: z.string().optional(),
+      // Carte mise en avant (bordure accent)
+      accent: z.boolean().default(false),
+    })
+    .refine(
+      (offre) => (offre.prix === undefined) !== (offre.libelle === undefined),
+      {
+        message: "Une offre a soit un `prix`, soit un `libelle`, pas les deux.",
+      },
+    ),
 });
 
 // Blocs de prose de la page À propos (intro…), rendus via <Content />
@@ -105,6 +127,6 @@ export const collections = {
   parcours,
   formation,
   competences,
-  forfaits,
+  offres,
   about,
 };
