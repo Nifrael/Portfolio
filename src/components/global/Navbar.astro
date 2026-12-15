@@ -1,10 +1,33 @@
 ---
-const menuItems = [
-  { href: "/projets", label: "PROJETS" },
-  { href: "/a-propos", label: "A PROPOS" },
-  { href: "/contact", label: "CONTACT" },
-  { href: "/tarifs", label: "TARIFS" },
+import CtaButton from "@components/ui/CtaButton.astro";
+import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
+import type { ProjectShape } from "../../content.config";
+
+/**
+ * Navbar — Barre de navigation fixe, en pilule. NIFRADEV au centre (lien
+ * vers l'accueil), les pages à gauche, le contact en bouton à droite.
+ *
+ * Chaque lien porte un symbole (△ ○ □) : il apparaît au survol et reste
+ * allumé sur la page active (aria-current). La grille 1fr / auto / 1fr garde
+ * le nom au centre quel que soit le nombre de liens. Sous 1024 px : nom
+ * centré, menu hamburger à droite ; liens et bouton de contact passent dans
+ * le menu déroulant (cf. scripts/navbar.ts).
+ */
+interface MenuItem {
+  href: string;
+  label: string;
+  shape: ProjectShape;
+}
+
+const menuItems: MenuItem[] = [
+  { href: "/projets", label: "Projets", shape: "triangle" },
+  { href: "/a-propos", label: "Derrière l'écran", shape: "circle" },
+  { href: "/tarifs", label: "Tarifs", shape: "square" },
 ];
+const contact = { href: "/contact", label: "Me contacter" };
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
 <header class="navbar-wrapper">
@@ -15,35 +38,43 @@ const menuItems = [
   }
   <nav aria-label="Navigation principale">
     <div class="navbar">
-      <a href="/" class="logo" aria-label="NifraDev, accueil">
-        <div class="logo-icon">
-          <span class="chevron">&gt;</span><span class="underscore">_</span>
-        </div>
-        <div class="logo-text">
-          NIFRA<span class="underscore">DEV</span>
-        </div>
+      <ul class="menu-items nav-desktop">
+        {
+          menuItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={["menu-link", { "is-active": isActive(item.href) }]}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                <ShapeSymbol shape={item.shape} class="menu-shape" />
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href="/" class="brand" aria-label="NifraDev, accueil">
+        NIFRA<span class="brand-accent">DEV</span>
       </a>
 
-      <button
-        class="menu-toggle"
-        aria-label="Menu"
-        aria-expanded="false"
-        aria-controls="navbar-mobile"
-        id="navbar-toggle"
-      >
-        <span class="hamburger" aria-hidden="true"></span>
-      </button>
+      <div class="navbar-end">
+        <CtaButton
+          href={contact.href}
+          label={contact.label}
+          class="nav-desktop navbar-cta"
+        />
 
-      <div class="nav-desktop">
-        <ul class="menu-items">
-          {
-            menuItems.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))
-          }
-        </ul>
+        <button
+          class="menu-toggle"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="navbar-mobile"
+          id="navbar-toggle"
+        >
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
 
@@ -52,10 +83,20 @@ const menuItems = [
         {
           menuItems.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a
+                href={item.href}
+                class:list={["menu-link", { "is-active": isActive(item.href) }]}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                <ShapeSymbol shape={item.shape} class="menu-shape" />
+                {item.label}
+              </a>
             </li>
           ))
         }
+        <li>
+          <CtaButton href={contact.href} label={contact.label} />
+        </li>
       </ul>
     </div>
   </nav>
@@ -78,74 +119,82 @@ const menuItems = [
     z-index: 100;
   }
 
+  // Trois colonnes : les deux latérales ont la même largeur, le nom reste
+  // donc au centre exact quel que soit leur contenu
   .navbar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
+    min-height: var(--navbar-height);
     background: var(--color-bg-surface);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     border: 1px solid var(--color-border);
     border-radius: var(--rayon-pilule);
-    padding: var(--espace-s) var(--espace-m);
+    // Padding symétrique : un écart gauche/droite décentrerait le nom
+    padding: var(--espace-s);
     margin: 0 auto;
     box-shadow: 0 4px 16px -3px var(--color-shadow);
     max-width: var(--largeur-max);
-
-    @include breakpoint-up($breakpoint-tablet) {
-      padding: var(--espace-s-plus) var(--espace-m) var(--espace-s-plus)
-        var(--espace-m-plus);
-    }
   }
 
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: var(--espace-m);
+  .brand {
+    grid-column: 2;
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-text-strong);
     text-decoration: none;
-    cursor: pointer;
-    transition: color 0.4s ease;
+    transition: color 0.3s ease;
 
     @include breakpoint-up($breakpoint-desktop) {
+      font-size: 1.25rem;
+
       &:hover {
         color: var(--color-accent);
       }
     }
   }
 
-  .logo-text {
-    font-weight: 700;
-    font-size: var(--base-size);
-    letter-spacing: 0.15em;
+  .brand-accent {
+    color: var(--color-accent);
+  }
 
-    .underscore {
-      color: var(--color-accent);
-    }
+  .navbar-end {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+  }
 
-    @include breakpoint-up($breakpoint-desktop) {
-      font-size: var(--p);
+  // Bouton de contact de la barre : plus compact et au halo plus discret que
+  // les CTA de page (le survol blanc vient de CtaButton ; le halo est retiré
+  // ici aussi pour ne pas dépendre de l'ordre des feuilles de style)
+  .navbar-end :global(.navbar-cta) {
+    padding: var(--espace-s) var(--espace-m);
+    font-size: 0.65rem;
+    box-shadow: 0 0 10px var(--color-accent-glow-m);
+
+    &:hover,
+    &:active {
+      box-shadow: none;
     }
   }
 
-  .logo-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--rayon-rond);
-    border: 1px solid var(--color-border-emphasis);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-text);
-    font-size: var(--base-size);
-    font-weight: 500;
+  // Liens et bouton de la barre : desktop uniquement
+  .navbar :global(.nav-desktop) {
+    display: none;
 
-    .chevron {
-      color: var(--color-text-strong);
+    @include breakpoint-up($breakpoint-desktop) {
+      display: flex;
     }
+  }
 
-    .underscore {
-      color: var(--color-accent);
-    }
+  .nav-desktop.menu-items {
+    grid-column: 1;
+    grid-row: 1;
+    padding-left: var(--espace-m-plus);
   }
 
   .menu-toggle {
@@ -163,7 +212,7 @@ const menuItems = [
     height: 44px;
     cursor: pointer;
 
-    @include breakpoint-up($breakpoint-tablet) {
+    @include breakpoint-up($breakpoint-desktop) {
       display: none;
     }
   }
@@ -206,20 +255,6 @@ const menuItems = [
       &::after {
         transform: rotate(-45deg);
       }
-    }
-  }
-
-  .nav-desktop {
-    display: none;
-
-    @include breakpoint-up($breakpoint-tablet) {
-      display: flex;
-      align-items: center;
-      gap: var(--espace-l);
-    }
-
-    @include breakpoint-up($breakpoint-desktop) {
-      gap: var(--espace-xl);
     }
   }
 
@@ -275,7 +310,7 @@ const menuItems = [
       }
     }
 
-    @include breakpoint-up($breakpoint-tablet) {
+    @include breakpoint-up($breakpoint-desktop) {
       display: none;
     }
   }
@@ -296,27 +331,62 @@ const menuItems = [
     margin: 0;
     padding: 0;
 
-    @include breakpoint-up($breakpoint-tablet) {
+    @include breakpoint-up($breakpoint-desktop) {
       flex-direction: row;
       gap: var(--espace-l);
-      flex: 1;
-      justify-content: center;
+    }
+  }
+
+  .menu-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-s);
+    color: var(--color-text);
+    text-decoration: none;
+    font-family: var(--font-text);
+    font-size: var(--base-size);
+    letter-spacing: 0.06em;
+    transition: color 0.3s ease;
+
+    // Symbole de la page : caché, il apparaît au survol et reste allumé sur
+    // la page active
+    :global(.menu-shape) {
+      --symbol-size: 0.7rem;
+
+      color: var(--color-accent);
+      opacity: 0;
+      transform: scale(0.6);
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
     }
 
-    a {
-      color: var(--color-text);
-      text-decoration: none;
-      font-family: var(--font-text);
-      font-size: var(--base-size);
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transition: color 0.4s ease;
+    &.is-active {
+      color: var(--color-text-strong);
 
-      @include breakpoint-up($breakpoint-tablet) {
-        &:hover {
-          color: var(--color-accent);
-        }
+      :global(.menu-shape) {
+        opacity: 1;
+        transform: none;
+        filter: var(--glow-accent);
+      }
+    }
+
+    // Menu mobile (centré, sans survol) : seul le symbole actif prend place,
+    // sinon les symboles invisibles décaleraient les libellés
+    .nav-mobile &:not(.is-active) :global(.menu-shape) {
+      display: none;
+    }
+
+    @include breakpoint-up($breakpoint-desktop) {
+      &:hover :global(.menu-shape) {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :global(.menu-shape) {
+        transition: none;
       }
     }
   }

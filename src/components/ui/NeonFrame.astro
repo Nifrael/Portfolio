@@ -19,6 +19,10 @@ import type { ProjectShape } from "../../content.config";
  *                                  (déclinée aussi en 50 % et 70 %).
  * @prop {string} sizes            - Largeur affichée (attribut `sizes`), pour
  *                                  que le navigateur choisisse la déclinaison.
+ * @prop {boolean} [emblem]       - Image composée pour sa forme (emblème centré
+ *                                  sur son fond) : affichée telle quelle, sans
+ *                                  recentrage du triangle, avec un halo plus
+ *                                  léger qui ne délave pas les fonds clairs.
  * @prop {boolean} [priority]     - Image principale de la page (LCP) : chargée
  *                                  tout de suite, en priorité réseau haute.
  *                                  Sinon, chargement différé.
@@ -30,6 +34,7 @@ interface Props {
   shape: ProjectShape;
   size: number;
   sizes: string;
+  emblem?: boolean;
   priority?: boolean;
   class?: string;
 }
@@ -40,12 +45,20 @@ const {
   shape,
   size,
   sizes,
+  emblem = false,
   priority = false,
   class: className,
 } = Astro.props;
 ---
 
-<div class:list={["neon-frame", `neon-frame--${shape}`, className]}>
+<div
+  class:list={[
+    "neon-frame",
+    `neon-frame--${shape}`,
+    { "neon-frame--emblem": emblem },
+    className,
+  ]}
+>
   <div class="neon-clip">
     <Picture
       src={src}
@@ -203,5 +216,16 @@ const {
 
   .neon-frame--square .neon-image {
     border: 1px solid var(--color-border);
+  }
+
+  // Emblème : l'image est déjà composée pour la forme
+  .neon-frame--emblem {
+    .neon-image {
+      scale: none;
+    }
+
+    .neon-outline {
+      filter: var(--glow-neon);
+    }
   }
 </style>

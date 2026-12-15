@@ -69,25 +69,20 @@ import Julien from "@assets/images/Julien.jpg";
       filter 0.5s ease;
   }
 
+  // Halo rond et diffus : une seule forme à l'écran (un second triangle
+  // inversé derrière le portrait dessinait une étoile à six branches)
   .hero-image-container::before {
     content: "";
     position: absolute;
-    top: -4px;
-    left: -4px;
-    right: -4px;
-    bottom: -4px;
-    background: linear-gradient(135deg, var(--color-accent) 0%);
-    clip-path: polygon(-5% 12%, 34% 93%, 112% 49%);
-    filter: blur(25px);
+    inset: 5%;
+    border-radius: var(--rayon-rond);
+    background: var(--color-accent);
+    filter: blur(60px);
     opacity: 0.35;
     transition:
       opacity 0.5s ease,
       filter 0.5s ease;
     z-index: 1;
-
-    @include breakpoint-up($breakpoint-desktop) {
-      clip-path: polygon(25% -15%, 10% 125%, 130% 55%);
-    }
   }
 
   @include breakpoint-up($breakpoint-desktop) {
@@ -104,8 +99,8 @@ import Julien from "@assets/images/Julien.jpg";
       }
 
       &::before {
-        opacity: 0.65;
-        filter: blur(35px);
+        opacity: 0.5;
+        filter: blur(70px);
       }
     }
   }

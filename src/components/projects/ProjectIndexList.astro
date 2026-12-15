@@ -32,7 +32,7 @@ const { projects, start = 0, priority = false } = Astro.props;
 <ol class="project-index" role="list">
   {
     projects.map((project, position) => {
-      const { title, tags, cover, publishDate } = project.data;
+      const { title, tags, screenshots, publishDate } = project.data;
       const index = start + position;
 
       return (
@@ -55,13 +55,15 @@ const { projects, start = 0, priority = false } = Astro.props;
             </span>
             <span class="reveal" aria-hidden="true">
               <span class="reveal-media">
-                {/* Recadrée au format de la bande (≈ 3:1). Très atténuée en
-                    mobile : une demi-résolution suffit */}
+                {/* Capture desktop recadrée au format de la bande (≈ 3:1),
+                    depuis le haut de la page. Très atténuée en mobile : une
+                    demi-résolution suffit */}
                 <Image
-                  src={cover.src}
+                  src={screenshots.desktop.src}
                   alt=""
                   width={960}
                   height={320}
+                  position="top"
                   widths={[480, 960]}
                   sizes="(min-width: 1024px) 30rem, 50vw"
                   loading={priority && position === 0 ? "eager" : "lazy"}
@@ -137,10 +139,8 @@ const { projects, start = 0, priority = false } = Astro.props;
     grid-area: index;
     font-family: var(--font-title);
     font-size: 1.1rem;
-    font-style: italic;
     font-weight: 700;
-    -webkit-text-stroke: 1px var(--color-border-emphasis);
-    color: transparent;
+    color: var(--color-decor-symbol);
 
     &::before {
       content: attr(data-index);
@@ -168,7 +168,6 @@ const { projects, start = 0, priority = false } = Astro.props;
     margin: 0;
     font-family: var(--font-title);
     font-size: clamp(1.8rem, 5vw, 4rem);
-    font-style: italic;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.02em;

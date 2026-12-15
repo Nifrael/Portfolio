@@ -2,16 +2,17 @@
 import ArrowLink from "@components/ui/ArrowLink.astro";
 import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
 import DeviceMockup from "@components/ui/DeviceMockup.astro";
+import ShapeFrame from "@components/ui/ShapeFrame.astro";
 import AvailabilityBadge from "@components/ui/AvailabilityBadge.astro";
 import type { Project } from "@utils/projects";
 import type { ProjectShape } from "../../content.config";
-import { formatDisplayUrl } from "@utils/url";
 
 /**
  * ProjectHero — En-tête de la page d'un projet : rang dans l'index et
  * symbole, titre (h1), badge « Site en ligne » (si le projet a un lien live)
  * et description en chapô à gauche ; captures du site dans une maquette
- * navigateur + téléphone à droite (sous le texte en mobile).
+ * navigateur + téléphone encadrée par le symbole en néon, à droite (sous le
+ * texte en mobile).
  *
  * @prop {Project} project     - Projet affiché.
  * @prop {ProjectShape} shape  - Symbole du projet.
@@ -46,14 +47,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <p class="hero-lead">{description}</p>
   </div>
 
-  <DeviceMockup
-    desktop={screenshots.desktop}
-    mobile={screenshots.mobile}
-    url={links?.live && formatDisplayUrl(links.live)}
-    sizes="(min-width: 1024px) 34rem, calc(100vw - 3rem)"
-    priority
-    class="hero-mockup"
-  />
+  <ShapeFrame shape={shape} class="hero-frame">
+    <DeviceMockup
+      desktop={screenshots.desktop}
+      mobile={screenshots.mobile}
+      sizes="(min-width: 1024px) 34rem, calc(100vw - 3rem)"
+      priority
+    />
+  </ShapeFrame>
 </header>
 
 <style lang="scss">
@@ -99,7 +100,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     margin: 0;
     font-family: var(--font-title);
     font-size: clamp(2.8rem, 8vw, 5.5rem);
-    font-style: italic;
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.02em;
@@ -117,7 +117,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     opacity: 0.85;
   }
 
-  .project-hero :global(.hero-mockup) {
+  .project-hero :global(.hero-frame) {
     width: 100%;
     max-width: 34rem;
     justify-self: center;

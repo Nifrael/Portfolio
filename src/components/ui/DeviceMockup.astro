@@ -3,17 +3,16 @@ import type { ImageMetadata } from "astro";
 import { Picture } from "astro:assets";
 
 /**
- * DeviceMockup — Captures d'un site présentées dans une fenêtre de navigateur
- * (barre, pastilles, URL), avec un téléphone qui chevauche son coin
- * inférieur droit. Le cadre est dessiné en CSS : seules les captures sont
- * des images.
+ * DeviceMockup — Captures d'un site présentées sur deux écrans sobres : un
+ * écran desktop et un téléphone qui chevauche son coin inférieur droit. Bords
+ * fins, sans barre ni décor de navigateur : l'accent est sur le contenu. Le
+ * cadre est dessiné en CSS : seules les captures sont des images.
  *
  * La largeur est laissée au parent (via `class`) ; la hauteur suit les
  * proportions des captures (16:10 et 9:19,5, rognées par le haut).
  *
  * @prop {{ src: ImageMetadata; alt: string }} desktop - Capture desktop (1440×900).
  * @prop {{ src: ImageMetadata; alt: string }} mobile  - Capture mobile (390×844).
- * @prop {string} [url]        - Adresse affichée dans la barre (sans protocole).
  * @prop {string} sizes        - Largeur affichée de la maquette (attribut `sizes`).
  * @prop {boolean} [priority]  - Image principale de la page (LCP) : chargée
  *                               tout de suite, en priorité réseau haute.
@@ -27,7 +26,6 @@ interface Screenshot {
 interface Props {
   desktop: Screenshot;
   mobile: Screenshot;
-  url?: string;
   sizes: string;
   priority?: boolean;
   class?: string;
@@ -36,7 +34,6 @@ interface Props {
 const {
   desktop,
   mobile,
-  url,
   sizes,
   priority = false,
   class: className,
@@ -52,13 +49,7 @@ const phoneSizes = sizes
 ---
 
 <figure class:list={["device-mockup", className]}>
-  <div class="browser">
-    <div class="browser-bar" aria-hidden="true">
-      <span class="browser-dot"></span>
-      <span class="browser-dot"></span>
-      <span class="browser-dot"></span>
-      {url && <span class="browser-url">{url}</span>}
-    </div>
+  <div class="device desktop">
     <Picture
       src={desktop.src}
       alt={desktop.alt}
@@ -69,11 +60,11 @@ const phoneSizes = sizes
       loading={loading}
       fetchpriority={fetchpriority}
       pictureAttributes={{ class: "mockup-picture" }}
-      class="browser-screen"
+      class="screen desktop-screen"
     />
   </div>
 
-  <div class="phone">
+  <div class="device phone">
     <Picture
       src={mobile.src}
       alt={mobile.alt}
@@ -83,7 +74,7 @@ const phoneSizes = sizes
       fallbackFormat="webp"
       loading={loading}
       pictureAttributes={{ class: "mockup-picture" }}
-      class="phone-screen"
+      class="screen phone-screen"
     />
   </div>
 </figure>
@@ -99,65 +90,30 @@ const phoneSizes = sizes
     padding-bottom: 8%;
   }
 
-  .browser {
-    overflow: hidden;
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--rayon-m);
+  // Écran : bord fin et rayons concentriques (rayon de la capture = rayon
+  // de l'écran − bord), mesurés en cqi sur la largeur de la maquette
+  .device {
+    padding: var(--bezel);
+    border-radius: var(--radius);
     background: var(--color-bg-primary);
     box-shadow:
-      0 0 0 1px var(--color-accent-glow-xs),
+      0 0 0 1px var(--color-border-emphasis),
       0 1.5rem 3rem var(--color-bg-primary);
   }
 
-  .browser-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
-    height: 1.9em;
-    padding-inline: 0.75em;
-    font-size: clamp(0.55rem, 1.2vw, 0.75rem);
-    background: var(--color-bg-code);
-    border-bottom: 1px solid var(--color-border);
+  .desktop {
+    --bezel: 0.9cqi;
+    --radius: 2.2cqi;
   }
 
-  .browser-dot {
-    flex: none;
-    width: 0.65em;
-    height: 0.65em;
-    border-radius: var(--rayon-rond);
-    background: var(--color-border-emphasis);
-  }
-
-  .browser-url {
-    flex: 1;
-    min-width: 0;
-    margin-left: 0.6em;
-    padding: 0.15em 0.9em;
-    overflow: hidden;
-    border-radius: var(--rayon-pilule);
-    background: var(--color-bg-primary);
-    font-family: var(--font-text);
-    color: var(--color-text-secondary);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  // Bord fin et rayons concentriques : rayon de l'écran = rayon du
-  // téléphone − bord
   .phone {
-    --phone-bezel: 0.9cqi;
-    --phone-radius: 4.5cqi;
+    --bezel: 0.9cqi;
+    --radius: 4.5cqi;
 
     position: absolute;
     right: 0;
     bottom: 0;
     width: 30cqi;
-    padding: var(--phone-bezel);
-    border-radius: var(--phone-radius);
-    background: var(--color-bg-primary);
-    box-shadow:
-      0 0 0 1px var(--color-border-emphasis),
-      0 1rem 2rem var(--color-bg-primary);
   }
 
   // <picture> n'a pas de rendu propre : l'image suit directement le cadre
@@ -165,21 +121,20 @@ const phoneSizes = sizes
     display: contents;
   }
 
-  .browser-screen,
-  .phone-screen {
+  .screen {
     display: block;
     width: 100%;
     height: auto;
     object-fit: cover;
     object-position: top;
+    border-radius: calc(var(--radius) - var(--bezel));
   }
 
-  .browser-screen {
+  .desktop-screen {
     aspect-ratio: 16 / 10;
   }
 
   .phone-screen {
     aspect-ratio: 9 / 19.5;
-    border-radius: calc(var(--phone-radius) - var(--phone-bezel));
   }
 </style>

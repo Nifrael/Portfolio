@@ -4,14 +4,15 @@ import ArrowLink from "@components/ui/ArrowLink.astro";
 import ProjectLinks from "@components/ui/ProjectLinks.astro";
 import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
 import DeviceMockup from "@components/ui/DeviceMockup.astro";
+import ShapeFrame from "@components/ui/ShapeFrame.astro";
 import type { Project } from "@utils/projects";
-import { formatDisplayUrl } from "@utils/url";
 import type { ProjectShape } from "../../content.config";
 
 /**
  * FeaturedProject — Vitrine éditoriale d'un projet featured : captures du
- * site dans une maquette navigateur + téléphone (DeviceMockup), et texte
- * précédé du symbole du projet (△ ○ × □) en repère.
+ * site dans une maquette navigateur + téléphone (DeviceMockup), encadrée par
+ * le symbole du projet en néon (ShapeFrame), et texte précédé du même
+ * symbole (△ ○ × □) en repère.
  *
  * @prop {Project} project        - Projet à afficher.
  * @prop {ProjectShape} shape     - Symbole associé.
@@ -29,13 +30,14 @@ const { title, description, tags, screenshots, links } = project.data;
 
 <article class:list={["featured-project", { reverse }]}>
   <div class="visual">
-    <DeviceMockup
-      desktop={screenshots.desktop}
-      mobile={screenshots.mobile}
-      url={links?.live && formatDisplayUrl(links.live)}
-      sizes="(min-width: 1024px) 30rem, calc(100vw - 3rem)"
-      class="mockup"
-    />
+    <ShapeFrame shape={shape} class="frame">
+      <DeviceMockup
+        desktop={screenshots.desktop}
+        mobile={screenshots.mobile}
+        sizes="(min-width: 1024px) 30rem, calc(100vw - 3rem)"
+        class="mockup"
+      />
+    </ShapeFrame>
   </div>
 
   <div class="details">
@@ -58,7 +60,8 @@ const { title, description, tags, screenshots, links } = project.data;
 
   .featured-project {
     display: grid;
-    gap: 2.5rem;
+    // Place pour la forme qui déborde sous la maquette (cf. ShapeFrame)
+    gap: var(--espace-xl);
     align-items: center;
     width: 100%;
     max-width: 62rem;
@@ -80,8 +83,12 @@ const { title, description, tags, screenshots, links } = project.data;
     }
   }
 
-  .visual :global(.mockup) {
+  .visual :global(.frame) {
     width: 100%;
+  }
+
+  // Seule la maquette grandit au survol : la forme néon reste en place
+  .visual :global(.mockup) {
     transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 
     @include breakpoint-up($breakpoint-desktop) {
@@ -115,7 +122,6 @@ const { title, description, tags, screenshots, links } = project.data;
     font-family: var(--font-title);
     font-size: clamp(1.8rem, 4vw, 2.8rem);
     font-weight: 700;
-    font-style: italic;
     line-height: 1;
     letter-spacing: -0.02em;
     color: var(--color-text);

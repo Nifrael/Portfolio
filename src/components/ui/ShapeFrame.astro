@@ -1,0 +1,187 @@
+---
+import type { ProjectShape } from "../../content.config";
+
+/**
+ * ShapeFrame — Encadre son contenu d'un des quatre symboles du site
+ * (△ ○ × □), tracé en néon avec un halo flou. La forme est plus grande que
+ * le contenu et passe derrière lui : elle le tient comme un cadre sans rien
+ * en masquer (même grammaire que le portrait du Hero).
+ *
+ * La géométrie de chaque forme (taille, débord, inclinaison) est réglée ici,
+ * en % du contenu, avec une variante plus serrée en mobile. La largeur est
+ * laissée au parent (via `class`). Le parent doit tolérer le débord : prévoir
+ * de l'espace autour et `overflow-x: clip` sur une section pleine largeur.
+ *
+ * @prop {ProjectShape} shape - Forme du cadre.
+ * @prop {string} [class]     - Classes CSS additionnelles.
+ * @slot                      - Contenu encadré.
+ */
+interface Props {
+  shape: ProjectShape;
+  class?: string;
+}
+
+const { shape, class: className } = Astro.props;
+// Le cercle garde ses proportions, les autres formes épousent le contenu
+const aspect = shape === "circle" ? "xMidYMid meet" : "none";
+---
+
+<div class:list={["shape-frame", `shape-frame--${shape}`, className]}>
+  {
+    ["shape-glow", "shape-line"].map((layer) => (
+      <svg
+        class:list={["shape", layer]}
+        viewBox="0 0 100 100"
+        preserveAspectRatio={aspect}
+        aria-hidden="true"
+      >
+        {shape === "triangle" && (
+          <polygon
+            points="2,6 98,6 50,94"
+            vector-effect="non-scaling-stroke"
+          />
+        )}
+        {shape === "circle" && (
+          <circle cx="50" cy="50" r="46" vector-effect="non-scaling-stroke" />
+        )}
+        {shape === "cross" && (
+          <path
+            d="M10 10 L90 90 M90 10 L10 90"
+            vector-effect="non-scaling-stroke"
+          />
+        )}
+        {shape === "square" && (
+          <rect
+            x="6"
+            y="6"
+            width="88"
+            height="88"
+            vector-effect="non-scaling-stroke"
+          />
+        )}
+      </svg>
+    ))
+  }
+  <div class="shape-content">
+    <slot />
+  </div>
+</div>
+
+<style lang="scss">
+  @use "@styles/config/variables" as *;
+  @use "@styles/config/mixin" as *;
+
+  .shape-frame {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .shape-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .shape {
+    position: absolute;
+    z-index: 0;
+    top: var(--shape-y);
+    left: var(--shape-x);
+    width: var(--shape-w);
+    height: var(--shape-h, auto);
+    overflow: visible;
+    pointer-events: none;
+    rotate: var(--shape-rotate, 0deg);
+
+    * {
+      fill: none;
+      stroke: var(--color-accent);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .shape-line {
+    filter: drop-shadow(0 0 6px var(--color-accent))
+      drop-shadow(0 0 12px var(--color-accent));
+
+    * {
+      stroke-width: 2.5px;
+    }
+  }
+
+  .shape-glow {
+    opacity: 0.28;
+    filter: blur(40px);
+
+    * {
+      fill: var(--color-accent);
+      stroke-width: 30px;
+    }
+  }
+
+  // Géométrie, en % du contenu : mobile d'abord, plus ample en desktop
+
+  // Triangle pointe en bas : le contenu tient dans sa partie large
+  .shape-frame--triangle {
+    --shape-w: 104%;
+    --shape-h: 145%;
+    --shape-x: -2%;
+    --shape-y: -14%;
+    --shape-rotate: -4deg;
+
+    @include breakpoint-up($breakpoint-desktop) {
+      --shape-w: 112%;
+      --shape-h: 165%;
+      --shape-x: -8%;
+      --shape-y: -22%;
+    }
+  }
+
+  // Cercle : coiffe le contenu, toujours rond
+  .shape-frame--circle {
+    --shape-w: 84%;
+    --shape-x: 2%;
+    --shape-y: -30%;
+
+    .shape {
+      aspect-ratio: 1;
+    }
+
+    @include breakpoint-up($breakpoint-desktop) {
+      --shape-w: 96%;
+      --shape-x: -4%;
+      --shape-y: -42%;
+    }
+  }
+
+  // Croix : ses quatre bras sortent aux coins, comme des repères de cadrage
+  .shape-frame--cross {
+    --shape-w: 110%;
+    --shape-h: 150%;
+    --shape-x: -7%;
+    --shape-y: -25%;
+
+    @include breakpoint-up($breakpoint-desktop) {
+      --shape-w: 124%;
+      --shape-h: 176%;
+      --shape-x: -14%;
+      --shape-y: -36%;
+    }
+  }
+
+  // Carré légèrement de travers autour du contenu
+  .shape-frame--square {
+    --shape-w: 96%;
+    --shape-h: 125%;
+    --shape-x: -5%;
+    --shape-y: -12%;
+    --shape-rotate: -5deg;
+
+    @include breakpoint-up($breakpoint-desktop) {
+      --shape-w: 100%;
+      --shape-h: 135%;
+      --shape-x: -8%;
+      --shape-y: -17%;
+    }
+  }
+</style>
