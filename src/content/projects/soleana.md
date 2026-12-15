@@ -8,6 +8,13 @@ tags: ["Astro", "SCSS", "HTML", "JavaScript"]
 cover:
   src: "../../assets/projects/Soleana.jpg"
   alt: "Présentation des soins et prestations de l'Instant Soleana."
+screenshots:
+  desktop:
+    src: "../../assets/projects/Soleana-desktop.webp"
+    alt: "Accueil du site de l'Instant Soleana sur ordinateur : logo de l'Instant Soleana sur une photo de la cabine de soin."
+  mobile:
+    src: "../../assets/projects/Soleana-mobile.webp"
+    alt: "Accueil du site de l'Instant Soleana sur mobile."
 links:
   live: "https://www.linstant-soleana.fr/"
   repository: "https://github.com/Nifrael/Soleana"

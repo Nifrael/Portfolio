@@ -2,16 +2,16 @@
 import TagList from "@components/ui/TagList.astro";
 import ArrowLink from "@components/ui/ArrowLink.astro";
 import ProjectLinks from "@components/ui/ProjectLinks.astro";
-import NeonFrame from "@components/ui/NeonFrame.astro";
+import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
+import DeviceMockup from "@components/ui/DeviceMockup.astro";
 import type { Project } from "@utils/projects";
+import { formatDisplayUrl } from "@utils/url";
 import type { ProjectShape } from "../../content.config";
 
 /**
- * FeaturedProject — Vitrine éditoriale d'un projet featured, dont le visuel
- * est associé à l'un des quatre symboles du site (△ ○ × □).
- *
- * Le visuel (NeonFrame) découpe le screenshot selon le symbole ; ce
- * composant gère sa taille, compensée selon la forme, et la mise en page.
+ * FeaturedProject — Vitrine éditoriale d'un projet featured : captures du
+ * site dans une maquette navigateur + téléphone (DeviceMockup), et texte
+ * précédé du symbole du projet (△ ○ × □) en repère.
  *
  * @prop {Project} project        - Projet à afficher.
  * @prop {ProjectShape} shape     - Symbole associé.
@@ -24,25 +24,26 @@ interface Props {
 }
 
 const { project, shape, reverse = false } = Astro.props;
-const { title, description, tags, cover, featuredCover, links } = project.data;
-const visual = featuredCover ?? cover;
+const { title, description, tags, screenshots, links } = project.data;
 ---
 
 <article class:list={["featured-project", { reverse }]}>
   <div class="visual">
-    <NeonFrame
-      src={visual.src}
-      alt={visual.alt}
-      shape={shape}
-      size={800}
-      sizes="(min-width: 1024px) 24rem, 20rem"
-      class="frame"
+    <DeviceMockup
+      desktop={screenshots.desktop}
+      mobile={screenshots.mobile}
+      url={links?.live && formatDisplayUrl(links.live)}
+      sizes="(min-width: 1024px) 30rem, calc(100vw - 3rem)"
+      class="mockup"
     />
   </div>
 
   <div class="details">
     <TagList tags={tags} />
-    <h3 class="title">{title}</h3>
+    <div class="title-row">
+      <ShapeSymbol shape={shape} class="title-shape" />
+      <h3 class="title">{title}</h3>
+    </div>
     <p class="description">{description}</p>
     <div class="details-footer">
       <ArrowLink href={`/projets/${project.id}`}>Détails</ArrowLink>
@@ -79,19 +80,11 @@ const visual = featuredCover ?? cover;
     }
   }
 
-  .visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .visual :global(.frame) {
-    width: min(100%, 18rem * var(--frame-scale, 1));
+  .visual :global(.mockup) {
+    width: 100%;
     transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 
     @include breakpoint-up($breakpoint-desktop) {
-      width: min(100%, 21rem * var(--frame-scale, 1));
-
       &:hover {
         transform: scale(1.02);
       }
@@ -103,6 +96,19 @@ const visual = featuredCover ?? cover;
     flex-direction: column;
     align-items: flex-start;
     gap: 1.25rem;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-s-plus);
+
+    :global(.title-shape) {
+      --symbol-size: 1.25rem;
+
+      flex: none;
+      color: var(--color-accent);
+    }
   }
 
   .title {

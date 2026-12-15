@@ -1,16 +1,17 @@
 ---
 import ArrowLink from "@components/ui/ArrowLink.astro";
 import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
-import NeonFrame from "@components/ui/NeonFrame.astro";
+import DeviceMockup from "@components/ui/DeviceMockup.astro";
 import AvailabilityBadge from "@components/ui/AvailabilityBadge.astro";
 import type { Project } from "@utils/projects";
 import type { ProjectShape } from "../../content.config";
+import { formatDisplayUrl } from "@utils/url";
 
 /**
  * ProjectHero — En-tête de la page d'un projet : rang dans l'index et
  * symbole, titre (h1), badge « Site en ligne » (si le projet a un lien live)
- * et description en chapô à gauche ; visuel découpé dans le symbole à droite
- * (sous le texte en mobile).
+ * et description en chapô à gauche ; captures du site dans une maquette
+ * navigateur + téléphone à droite (sous le texte en mobile).
  *
  * @prop {Project} project     - Projet affiché.
  * @prop {ProjectShape} shape  - Symbole du projet.
@@ -25,8 +26,7 @@ interface Props {
 }
 
 const { project, shape, index, total } = Astro.props;
-const { title, description, cover, featuredCover, links } = project.data;
-const visual = featuredCover ?? cover;
+const { title, description, screenshots, links } = project.data;
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
@@ -46,14 +46,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <p class="hero-lead">{description}</p>
   </div>
 
-  <NeonFrame
-    src={visual.src}
-    alt={visual.alt}
-    shape={shape}
-    size={800}
-    sizes="(min-width: 1024px) 24rem, 18rem"
+  <DeviceMockup
+    desktop={screenshots.desktop}
+    mobile={screenshots.mobile}
+    url={links?.live && formatDisplayUrl(links.live)}
+    sizes="(min-width: 1024px) 34rem, calc(100vw - 3rem)"
     priority
-    class="hero-frame"
+    class="hero-mockup"
   />
 </header>
 
@@ -68,7 +67,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     margin-bottom: var(--espace-xl);
 
     @include breakpoint-up($breakpoint-desktop) {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr 1fr;
       gap: var(--espace-xl-plus);
     }
   }
@@ -118,12 +117,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
     opacity: 0.85;
   }
 
-  .project-hero :global(.hero-frame) {
+  .project-hero :global(.hero-mockup) {
+    width: 100%;
+    max-width: 34rem;
     justify-self: center;
-    width: min(100%, 16rem * var(--frame-scale, 1));
-
-    @include breakpoint-up($breakpoint-desktop) {
-      width: calc(21rem * var(--frame-scale, 1));
-    }
   }
 </style>
