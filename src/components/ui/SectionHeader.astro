@@ -1,5 +1,6 @@
 ---
 import SectionTitle from "./SectionTitle.astro";
+import type { ProjectShape } from "../../content.config";
 
 /**
  * SectionHeader — En-tête de section : titre à gauche, sous-titre aligné en
@@ -9,22 +10,29 @@ import SectionTitle from "./SectionTitle.astro";
  * L'espace sous l'en-tête se règle via `--header-gap`
  * (défaut : var(--espace-xl-plus)).
  *
- * @prop {string} outline  - Ligne du titre affichée en contour.
- * @prop {string} main     - Ligne du titre affichée en dégradé.
+ * @prop {string} outline        - Première ligne du titre, pleine.
+ * @prop {string} main           - Ligne du titre affichée en dégradé.
+ * @prop {ProjectShape} [shape]  - Forme au-dessus du titre (cf. SectionTitle).
  * @prop {string} [class]  - Classes CSS additionnelles.
  * @slot                   - Sous-titre (texte), masqué si absent.
  */
 interface Props {
   outline: string;
   main: string;
+  shape?: ProjectShape;
   class?: string;
 }
 
-const { outline, main, class: className } = Astro.props;
+const { outline, main, shape, class: className } = Astro.props;
 ---
 
 <div class:list={["section-header", className]}>
-  <SectionTitle outline={outline} main={main} class="section-header-title" />
+  <SectionTitle
+    outline={outline}
+    main={main}
+    shape={shape}
+    class="section-header-title"
+  />
   {
     Astro.slots.has("default") && (
       <p class="section-subtitle">

@@ -7,7 +7,8 @@ import type { ProjectShape } from "../../content.config";
  * Le triangle pointe vers le bas, comme le portrait et les visuels de projets.
  * La taille du tracé se règle via la custom property `--symbol-size`
  * (défaut : 2rem), la couleur suit `color`, le positionnement est laissé au
- * parent.
+ * parent. Rendu en <span> (affiché en flex) : utilisable dans un <p> ou
+ * un titre sans casser le HTML.
  *
  * @prop {ProjectShape} shape - Forme à tracer.
  * @prop {string} [class]     - Classes CSS additionnelles.
@@ -20,14 +21,14 @@ interface Props {
 const { shape, class: className } = Astro.props;
 ---
 
-<div class:list={["shape-symbol", className]}>
+<span class:list={["shape-symbol", className]}>
   <svg viewBox="0 0 100 100" aria-hidden="true">
     {shape === "triangle" && <polygon points="2,6 98,6 50,94" />}
     {shape === "circle" && <circle cx="50" cy="50" r="46" />}
     {shape === "cross" && <path d="M10 10 L90 90 M90 10 L10 90" />}
     {shape === "square" && <rect x="6" y="6" width="88" height="88" />}
   </svg>
-</div>
+</span>
 
 <style lang="scss">
   .shape-symbol {

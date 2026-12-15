@@ -1,7 +1,15 @@
 ---
+import ShapeSymbol from "./ShapeSymbol.astro";
+import type { ProjectShape } from "../../content.config";
+
 /**
  * SectionTitle — Titre de section en deux lignes : la première pleine, la
- * seconde en dégradé.
+ * seconde en dégradé (la chute de la phrase).
+ *
+ * Avec `shape`, la forme de la section (△ ○ × □) s'allume au-dessus du
+ * titre, en néon, comme la rangée de formes de AboutCta. Elle est décorative
+ * (masquée aux lecteurs d'écran). `class` s'applique toujours à l'élément le
+ * plus externe.
  *
  * La taille se règle via la custom property `--title-size`
  * (défaut : clamp(2rem, 6vw, 4rem)).
@@ -9,37 +17,75 @@
  * @prop {string} outline          - Première ligne, pleine (nom historique :
  *                                  elle était en contour).
  * @prop {string} main             - Ligne affichée en dégradé.
+ * @prop {ProjectShape} [shape]    - Forme affichée au-dessus du titre.
  * @prop {"h1" | "h2"} [as]        - Niveau de titre rendu (défaut : "h2").
+ * @prop {string} [id]             - id du titre (cible d'aria-labelledby).
  * @prop {string} [class]          - Classes CSS additionnelles.
  */
 interface Props {
   outline: string;
   main: string;
+  shape?: ProjectShape;
   as?: "h1" | "h2";
+  id?: string;
   class?: string;
 }
 
 const {
   outline,
   main,
+  shape,
   as: Heading = "h2",
+  id,
   class: className,
 }: Props = Astro.props;
 ---
 
-<Heading class:list={["section-title", className]}>
-  <span class="title-outline">{outline}</span>
-  <span class="title-main">{main}</span>
-</Heading>
+{
+  shape ? (
+    <div class:list={["section-title-group", className]}>
+      <ShapeSymbol shape={shape} class="title-shape" />
+      <Heading id={id} class="section-title">
+        <span class="title-outline">{outline}</span>{" "}
+        <span class="title-main">{main}</span>
+      </Heading>
+    </div>
+  ) : (
+    <Heading id={id} class:list={["section-title", className]}>
+      <span class="title-outline">{outline}</span>{" "}
+      <span class="title-main">{main}</span>
+    </Heading>
+  )
+}
 
 <style lang="scss">
   @use "@styles/config/mixin" as *;
+
+  // Calé à gauche par défaut (sinon la forme, en flex, se centre sur toute
+  // la largeur) ; un parent centre l'ensemble via align-items sur `class`
+  .section-title-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-m);
+    margin: 0;
+  }
+
+  // Même traitement que la rangée de formes de AboutCta : accent + halo
+  .section-title-group :global(.title-shape) {
+    --symbol-size: 1.5rem;
+
+    color: var(--color-accent);
+    filter: var(--glow-accent);
+  }
 
   .section-title {
     font-family: var(--font-title);
     font-size: var(--title-size, clamp(2rem, 6vw, 4rem));
     font-weight: 700;
-    line-height: 0.9;
+    // 1 et pas moins : les jambages (j, p, g) des titres en minuscules ne
+    // doivent pas toucher la ligne suivante
+    line-height: 1;
     margin: 0;
     display: flex;
     flex-direction: column;

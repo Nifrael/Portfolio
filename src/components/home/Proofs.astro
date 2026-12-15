@@ -1,4 +1,5 @@
 ---
+import SectionTitle from "@components/ui/SectionTitle.astro";
 import type { ProofStat } from "./types";
 
 /**
@@ -17,7 +18,13 @@ const { stats, source } = Astro.props;
 ---
 
 <section class="proofs container" aria-labelledby="proofs-title">
-  <h2 id="proofs-title" class="visually-hidden">Quelques chiffres</h2>
+  <SectionTitle
+    id="proofs-title"
+    shape="square"
+    outline="Vos clients n'attendent pas."
+    main="Votre site non plus."
+    class="proofs-title"
+  />
 
   <ul class="stats" role="list">
     {
@@ -39,6 +46,13 @@ const { stats, source } = Astro.props;
 
   .proofs {
     padding-block: var(--espace-section);
+
+    // Centré comme les chiffres qu'il annonce
+    :global(.proofs-title) {
+      align-items: center;
+      margin-bottom: var(--espace-xl);
+      text-align: center;
+    }
   }
 
   .stats {
