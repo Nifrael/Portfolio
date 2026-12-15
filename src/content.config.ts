@@ -26,13 +26,15 @@ const projects = defineCollection({
       featured: z.boolean().default(false),
       shape: z.enum(PROJECT_SHAPES).optional(),
       tags: z.array(z.string()),
-      cover: picture,
-      // Captures du site en ligne, présentées dans une maquette navigateur +
-      // téléphone (cf. DeviceMockup) : desktop en 1440×900, mobile en 390×844
+      // Captures du site en ligne (desktop 1440×900, mobile 390×844) : la paire
+      // alimente DeviceMockup, la desktop seule la bande au survol de /projets
       screenshots: z.object({
         desktop: picture,
         mobile: picture,
       }),
+      // Emblème du client (logo sans le nom), composé sur le fond de sa charte
+      // et placé pour la forme du projet : affiché dans le corps de sa page
+      logo: picture.optional(),
       links: z
         .object({
           live: z.url().optional(),
