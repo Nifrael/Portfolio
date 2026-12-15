@@ -1,6 +1,7 @@
 ---
 import CtaButton from "@components/ui/CtaButton.astro";
 import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
+import Wordmark from "@components/ui/Wordmark.astro";
 import type { ProjectShape } from "../../content.config";
 
 /**
@@ -56,7 +57,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
       </ul>
 
       <a href="/" class="brand" aria-label="NifraDev, accueil">
-        NIFRA<span class="brand-accent">DEV</span>
+        <Wordmark />
       </a>
 
       <div class="navbar-end">
@@ -139,26 +140,21 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   }
 
   .brand {
+    --wordmark-height: 0.75rem;
     grid-column: 2;
-    font-family: var(--font-title);
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    display: flex;
+    align-items: center;
+    padding-block: var(--espace-xs);
     color: var(--color-text-strong);
-    text-decoration: none;
     transition: color 0.3s ease;
 
     @include breakpoint-up($breakpoint-desktop) {
-      font-size: 1.25rem;
+      --wordmark-height: 0.875rem;
 
       &:hover {
         color: var(--color-accent);
       }
     }
-  }
-
-  .brand-accent {
-    color: var(--color-accent);
   }
 
   .navbar-end {
