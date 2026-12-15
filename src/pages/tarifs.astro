@@ -1,0 +1,103 @@
+---
+import Layout from "@layouts/Layout.astro";
+import PageHeader from "@components/ui/PageHeader.astro";
+import OfferSection from "@components/tarifs/OfferSection.astro";
+import AboutCta from "@components/about/AboutCta.astro";
+import { getOrderedData } from "@utils/content";
+import type { OfferSection as Section } from "../content.config";
+
+const offers = await getOrderedData("offres");
+const offersOf = (section: Section) =>
+  offers.filter((offer) => offer.section === section);
+---
+
+<Layout
+  title="Tarifs — NifraDev"
+  description="Création de site sur devis gratuit, code remis au client, hébergement dès 10 € par mois, maintenance à 50 € la modification ou 39 € par mois."
+>
+  <div class="tarifs-page">
+    <div class="container">
+      <PageHeader outline="DES TARIFS" main="SANS SURPRISE">
+        La création de votre site, son hébergement et sa maintenance sont trois
+        choses distinctes. Vous ne payez que ce dont vous avez besoin.
+      </PageHeader>
+    </div>
+
+    <OfferSection
+      outline="CRÉATION"
+      main="SUR MESURE"
+      label="Création du site"
+      offers={offersOf("creation")}
+    >
+      Un devis détaillé avant de commencer, et un site qui vous appartient
+      entièrement une fois livré.
+    </OfferSection>
+
+    <OfferSection
+      outline="HÉBERGEMENT"
+      main="AU CHOIX"
+      label="Hébergement"
+      offers={offersOf("hebergement")}
+    >
+      Votre code vous appartient : vous l'hébergez où vous voulez, ou vous me le
+      confiez.
+    </OfferSection>
+
+    <OfferSection
+      outline="MAINTENANCE"
+      main="SANS ENGAGEMENT"
+      label="Maintenance"
+      offers={offersOf("maintenance")}
+    >
+      Un site statique demande très peu d'entretien technique : vous payez
+      surtout pour le faire évoluer.
+      <Fragment slot="note">
+        Nouvelle page, nouvelle section, nouvelle fonctionnalité : sur devis,
+        avec ou sans abonnement. Un site resté longtemps sans intervention peut
+        demander une remise à niveau technique avant d'évoluer, également sur
+        devis.
+      </Fragment>
+    </OfferSection>
+
+    <aside class="conditions container" aria-label="Conditions">
+      <ul role="list">
+        <li>TVA non applicable, art. 293 B du CGI.</li>
+        <li>
+          Abonnements facturés chaque mois, sans engagement ni frais de
+          résiliation.
+        </li>
+        <li>
+          Nom de domaine et services tiers payants (réservation, formulaire…)
+          enregistrés à votre nom et à votre charge.
+        </li>
+      </ul>
+    </aside>
+
+    <AboutCta
+      text="Un projet de site, une question sur l'hébergement ou la maintenance ? Écrivez-moi, le devis est gratuit et je vous réponds rapidement."
+      contactHref="/contact"
+    />
+  </div>
+</Layout>
+
+<style lang="scss">
+  @use "@styles/config/mixin" as *;
+
+  .tarifs-page {
+    padding-top: var(--espace-l-plus);
+  }
+
+  .conditions ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-s);
+    padding-top: var(--espace-l);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .conditions li {
+    @include body-muted(0.6);
+
+    font-size: var(--little-text);
+  }
+</style>

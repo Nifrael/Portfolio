@@ -81,7 +81,6 @@ import CtaButton from "@components/ui/CtaButton.astro";
     font-size: clamp(3rem, 15vw, 8rem);
     line-height: 0.85;
     letter-spacing: -0.03em;
-    font-style: italic;
     margin: 0 auto;
     @include breakpoint-up($breakpoint-desktop) {
       font-size: clamp(1rem, 9vw, 8rem);
@@ -93,8 +92,7 @@ import CtaButton from "@components/ui/CtaButton.astro";
   }
 
   .name-outline {
-    -webkit-text-stroke: 1.5px var(--color-accent);
-    color: transparent;
+    color: var(--color-text-strong);
     display: inline-block;
     margin-top: calc(var(--espace-s) * -1);
 

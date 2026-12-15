@@ -23,9 +23,13 @@ const { projects } = Astro.props;
   id="projets"
   aria-label="Projets phares"
 >
-  <SectionHeader outline="QUELQUES" main="PROJETS">
-    Sélection de réalisations techniques axées sur la performance et
-    l'architecture logicielle.
+  <SectionHeader
+    shape="circle"
+    outline="Ils m'ont fait"
+    main="confiance."
+  >
+    Des sites créés pour des indépendants, que vous pouvez visiter dès
+    maintenant.
   </SectionHeader>
 
   <div class="projects-showcase">
@@ -68,10 +72,11 @@ const { projects } = Astro.props;
   .projects-showcase {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--espace-xl);
+    // Large : les formes néon débordent autour des maquettes (cf. ShapeFrame)
+    gap: var(--espace-xxl);
 
     @include breakpoint-up($breakpoint-desktop) {
-      gap: var(--espace-xl-plus);
+      gap: calc(var(--espace-xxl) * 1.5);
     }
   }
 

@@ -24,7 +24,11 @@ const { text, contactHref, cvHref } = Astro.props;
   <div class="symbols" aria-hidden="true">
     {PROJECT_SHAPES.map((shape) => <ShapeSymbol shape={shape} />)}
   </div>
-  <SectionTitle outline="TRAVAILLONS" main="ENSEMBLE" class="about-cta-title" />
+  <SectionTitle
+    outline="Racontez-moi"
+    main="votre projet."
+    class="about-cta-title"
+  />
   <p class="text">{text}</p>
   <div class="actions">
     <CtaButton href={contactHref} label="Me contacter" arrow />

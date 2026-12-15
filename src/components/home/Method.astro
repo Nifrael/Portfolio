@@ -20,7 +20,12 @@ const { steps } = Astro.props;
 ---
 
 <section class="method container" id="methode" aria-label="Méthode de travail">
-  <SectionTitle outline="COMMENT ON" main="TRAVAILLE" class="method-title" />
+  <SectionTitle
+    shape="cross"
+    outline="Vous parlez métier,"
+    main="je traduis en code."
+    class="method-title"
+  />
 
   <ScrollThread class="method-thread">
     <ol class="steps" role="list">
@@ -98,7 +103,6 @@ const { steps } = Astro.props;
   .titre {
     font-family: var(--font-title);
     font-size: clamp(1.4rem, 3vw, 1.9rem);
-    font-style: italic;
     font-weight: 700;
     line-height: 1.1;
     color: var(--color-text-strong);

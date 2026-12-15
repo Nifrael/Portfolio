@@ -1,10 +1,10 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import { render } from "astro:content";
-import { Image } from "astro:assets";
 import ProjectHero from "@components/projects/ProjectHero.astro";
 import ProjectFacts from "@components/projects/ProjectFacts.astro";
 import ProjectIndexList from "@components/projects/ProjectIndexList.astro";
+import NeonFrame from "@components/ui/NeonFrame.astro";
 import { getProjectShape, getSortedProjects } from "@utils/projects";
 
 export async function getStaticPaths() {
@@ -25,9 +25,7 @@ export async function getStaticPaths() {
 }
 
 const { project, index, total, next, nextIndex } = Astro.props;
-const { title, description, cover, links } = project.data;
-const domain =
-  links?.live && new URL(links.live).hostname.replace(/^www\./, "");
+const { title, description, logo } = project.data;
 const shape = getProjectShape(project, index);
 const { Content } = await render(project);
 ---
@@ -39,22 +37,21 @@ const { Content } = await render(project);
     <ProjectFacts project={project} />
 
     <div class="project-body">
-      <figure class="capture">
-        <div class="capture-frame">
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            width={1000}
-            height={625}
-            widths={[480, 640, 1000]}
-            sizes="(min-width: 1024px) 28rem, calc(100vw - 3rem)"
-            class="capture-image"
-          />
-        </div>
-        <figcaption class="capture-caption">
-          Aperçu{domain && <span> · {domain}</span>}
-        </figcaption>
-      </figure>
+      {
+        logo && (
+          <div class="emblem">
+            <NeonFrame
+              src={logo.src}
+              alt={logo.alt}
+              shape={shape}
+              size={700}
+              sizes="(min-width: 1024px) 22rem, 16rem"
+              emblem
+              class="emblem-frame"
+            />
+          </div>
+        )
+      }
 
       <div class="markdown-content">
         <Content />
@@ -82,8 +79,8 @@ const { Content } = await render(project);
     min-height: 100svh;
   }
 
-  // Texte à gauche, aperçu à droite (et collant) dès le desktop ; en mobile,
-  // l'aperçu précède le texte
+  // Texte à gauche, emblème du client à droite (et collant) dès le desktop ;
+  // en mobile, l'emblème précède le texte
   .project-body {
     display: grid;
     gap: var(--espace-xl);
@@ -94,8 +91,9 @@ const { Content } = await render(project);
     }
   }
 
-  .capture {
-    margin: 0;
+  .emblem {
+    display: flex;
+    justify-content: center;
 
     @include breakpoint-up($breakpoint-desktop) {
       position: sticky;
@@ -106,42 +104,12 @@ const { Content } = await render(project);
     }
   }
 
-  // Coins de visée cyan, dessinés par huit dégradés (deux traits par coin)
-  .capture-frame {
-    $corner: 1.25rem;
-    $line: linear-gradient(var(--color-accent), var(--color-accent));
+  // --frame-scale (cf. NeonFrame) équilibre le poids visuel des formes
+  .emblem :global(.emblem-frame) {
+    width: min(100%, 16rem * var(--frame-scale, 1));
 
-    padding: var(--espace-s-plus);
-    background:
-      $line top left / $corner 1px,
-      $line top left / 1px $corner,
-      $line top right / $corner 1px,
-      $line top right / 1px $corner,
-      $line bottom left / $corner 1px,
-      $line bottom left / 1px $corner,
-      $line bottom right / $corner 1px,
-      $line bottom right / 1px $corner;
-    background-repeat: no-repeat;
-    filter: drop-shadow(0 0 6px var(--color-accent-glow-s));
-  }
-
-  .capture :global(.capture-image) {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    border: 1px solid var(--color-border);
-  }
-
-  .capture-caption {
-    @include eyebrow;
-
-    margin-top: var(--espace-s-plus);
-    text-align: right;
-
-    span {
-      color: var(--color-accent);
+    @include breakpoint-up($breakpoint-desktop) {
+      width: min(100%, 22rem * var(--frame-scale, 1));
     }
   }
 
@@ -190,7 +158,6 @@ const { Content } = await render(project);
       margin: var(--espace-xl) 0 var(--espace-m-plus);
       font-family: var(--font-title);
       font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-style: italic;
       line-height: 1.1;
       color: var(--color-text-strong);
 

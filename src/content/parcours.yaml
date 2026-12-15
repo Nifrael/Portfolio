@@ -5,13 +5,11 @@
 
 etape-1:
   order: 1
-  periode: "Lorem — Ipsum"
-  titre: "Lorem ipsum dolor"
-  lieu: "Consectetur, Adipiscing"
+  periode: "2011 - 2017"
+  titre: "Doctorat en Pharmacie"
+  lieu: "Montpellier"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    
 
 etape-2:
   order: 2

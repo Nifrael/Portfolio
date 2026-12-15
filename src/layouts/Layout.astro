@@ -3,11 +3,9 @@ import { Font } from "astro:assets";
 import "@styles/main.scss";
 import Navbar from "@components/global/Navbar.astro";
 import Footer from "@components/global/Footer.astro";
-import GlobalBackdrop from "@components/global/GlobalBackdrop.astro";
-import GlobalSymbols from "@components/global/GlobalSymbols.astro";
 
 /**
- * Layout — Structure globale du site (head SEO, navbar, footer, décor).
+ * Layout — Structure globale du site (head SEO, navbar, footer).
  *
  * @prop {string} title        - Titre de la page (balise <title> et Open Graph).
  * @prop {string} description  - Meta description de la page.
@@ -56,8 +54,6 @@ const THEME_COLOR = "#0f0f0f";
     <Font cssVariable="--font-text" preload />
   </head>
   <body>
-    <GlobalBackdrop />
-    <GlobalSymbols />
     <Navbar />
     <main class:list={[{ "main-full-bleed": fullBleed }]}>
       <slot />

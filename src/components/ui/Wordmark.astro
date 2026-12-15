@@ -1,0 +1,50 @@
+---
+/**
+ * Wordmark — Logo texte NIFRADEV, en Zen Dots vectorisée (SVG inline : aucune
+ * police à charger, net à toutes les tailles). Le A en triangle, les D/R ronds
+ * et les E/F carrés font écho aux formes △ ○ □ du site.
+ *
+ * NIFRA suit la couleur du texte (currentColor), DEV la couleur d'accent.
+ * Hauteur pilotée par --wordmark-height (défaut 0.875rem), largeur déduite.
+ *
+ * @prop {string} [label] - Nom accessible (role="img"). Sans label, le SVG est
+ *                          masqué aux lecteurs d'écran : le parent le nomme
+ *                          (ex. aria-label du lien d'accueil).
+ * @prop {string} [class] - Classes CSS additionnelles.
+ *
+ * Tracés générés depuis Zen Dots (SIL Open Font License), corps 100,
+ * interlettrage 0.12em.
+ */
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+const a11y = label
+  ? { role: "img" as const, "aria-label": label }
+  : { "aria-hidden": "true" as const };
+---
+
+<svg
+  class:list={["wordmark", className]}
+  viewBox="0 0 750.7 71.6"
+  focusable="false"
+  {...a11y}
+>
+  <path d="M16 71.6L0 71.6L0 0.1L16.2 0.1L66.8 51.5L66.8 0.1L82.8 0.1L82.8 71.6L66.6 71.6L16 20.1L16 71.6ZM124.8 71.6L108.8 71.6L108.8 0.1L124.8 0.1L124.8 71.6ZM166.8 71.6L150.8 71.6L150.8 0.1L227.2 0.1L227.2 13.1L166.8 13.1L166.8 32.9L219.4 32.9L219.4 45.9L166.8 45.9L166.8 71.6ZM266.2 71.6L250.2 71.6L250.2 0.1L310.1 0.1Q321.2 0.1 327.4 5.7Q333.5 11.3 333.5 22.7L333.5 22.7Q333.5 32.4 329 37.9Q324.5 43.4 316.2 44.8L316.2 44.8L332.7 71.6L314.5 71.6L299.2 45.3L266.2 45.3L266.2 71.6ZM308.2 13.1L308.2 13.1L266.2 13.1L266.2 32.2L308.2 32.3Q312.6 32.3 315.0 30.1Q317.3 27.9 317.3 22.7L317.3 22.7Q317.3 17.4 315.0 15.3Q312.6 13.1 308.2 13.1ZM368.9 71.6L351.5 71.6L383.7 0.1L408.4 0.1L440.6 71.6L423.2 71.6L416.4 56.5L375.7 56.5L368.9 71.6ZM395.4 12.6L381.5 43.5L410.6 43.5L396.7 12.6L395.4 12.6Z" fill="currentColor"></path>
+  <path class="wordmark-accent" d="M504.4 71.6L460.6 71.6L460.6 0.1L472.4 0.1L504.4 0Q523.8 0 534.5 9.1Q545.2 18.2 545.2 35.8L545.2 35.8Q545.2 53.4 534.5 62.5Q523.8 71.6 504.4 71.6L504.4 71.6ZM503.3 13.0L503.3 13.0L476.6 13.0L476.6 58.6L503.3 58.6Q515.9 58.6 522.4 53.1Q528.9 47.6 528.9 35.8L528.9 35.8Q528.9 23.9 522.4 18.5Q515.9 13.0 503.3 13.0ZM645.6 71.6L567.2 71.6L567.2 0.1L645.6 0.1L645.6 13.1L583.2 13.1L583.2 28.9L639.8 28.9L639.8 41.9L583.2 41.9L583.2 58.6L645.6 58.6L645.6 71.6ZM718.5 71.6L693.8 71.6L661.6 0.1L679 0.1L705.5 59.1L706.8 59.1L733.3 0.1L750.7 0.1L718.5 71.6Z"></path>
+</svg>
+
+<style lang="scss">
+  .wordmark {
+    display: block;
+    height: var(--wordmark-height, 0.875rem);
+    width: auto;
+    overflow: visible;
+  }
+
+  .wordmark-accent {
+    fill: var(--color-accent);
+  }
+</style>

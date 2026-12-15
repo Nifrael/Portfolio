@@ -1,0 +1,79 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SectionHeader from "@components/ui/SectionHeader.astro";
+import OfferCard from "./OfferCard.astro";
+import { shapeAt } from "@utils/shapes";
+
+/**
+ * OfferSection — Une section de la page Tarifs : en-tête, puis ses offres
+ * en cartes. Les colonnes s'ajustent au nombre d'offres et à la largeur
+ * (une colonne en mobile).
+ *
+ * @prop {string} outline                            - Ligne du titre en contour.
+ * @prop {string} main                               - Ligne du titre en dégradé.
+ * @prop {string} label                              - Nom accessible de la section.
+ * @prop {CollectionEntry<"offres">["data"][]} offers - Offres, déjà triées.
+ * @slot                                             - Sous-titre de la section.
+ * @slot note                                        - Précision sous les cartes.
+ */
+interface Props {
+  outline: string;
+  main: string;
+  label: string;
+  offers: CollectionEntry<"offres">["data"][];
+}
+
+const { outline, main, label, offers } = Astro.props;
+---
+
+<section class="offers container" aria-label={label}>
+  <SectionHeader outline={outline} main={main}>
+    <slot />
+  </SectionHeader>
+
+  <ul class="offer-grid" role="list">
+    {
+      offers.map((offer, index) => (
+        <li style={`--i: ${index}`}>
+          <OfferCard offer={offer} shape={shapeAt(index)} />
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    Astro.slots.has("note") && (
+      <p class="offers-note">
+        <slot name="note" />
+      </p>
+    )
+  }
+</section>
+
+<style lang="scss">
+  @use "@styles/config/mixin" as *;
+
+  .offers {
+    padding-block: var(--espace-section);
+  }
+
+  .offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--espace-m-plus);
+
+    li {
+      @include scroll-reveal(
+        entry calc(5% + var(--i) * 10%) cover calc(25% + var(--i) * 5%)
+      );
+    }
+  }
+
+  .offers-note {
+    @include body-muted(0.6);
+
+    max-width: 48rem;
+    margin-top: var(--espace-l);
+    font-size: var(--little-text);
+  }
+</style>

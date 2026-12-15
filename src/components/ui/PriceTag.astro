@@ -1,0 +1,53 @@
+---
+import { formatPrice, PRICE_UNIT } from "@utils/price";
+
+/**
+ * PriceTag — Prix mis en avant, suivi de sa mention (« / mois »…).
+ *
+ * La taille du montant se règle via `--price-size`
+ * (défaut : clamp(2.5rem, 6vw, 3.5rem)).
+ *
+ * @prop {number} amount  - Montant en euros.
+ * @prop {string} [unit]   - Mention affichée après le montant (défaut : PRICE_UNIT).
+ * @prop {string} [prefix] - Mention affichée avant le montant (« dès »…).
+ * @prop {string} [class]  - Classes CSS additionnelles.
+ */
+interface Props {
+  amount: number;
+  unit?: string;
+  prefix?: string;
+  class?: string;
+}
+
+const { amount, unit = PRICE_UNIT, prefix, class: className } = Astro.props;
+---
+
+<p class:list={["price-tag", className]}>
+  {prefix && <span class="unit">{prefix}</span>}
+  <span class="amount">{formatPrice(amount)}</span>
+  <span class="unit">{unit}</span>
+</p>
+
+<style lang="scss">
+  @use "@styles/config/mixin" as *;
+
+  .price-tag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espace-s);
+    margin: 0;
+  }
+
+  .amount {
+    font-family: var(--font-title);
+    font-size: var(--price-size, clamp(2.5rem, 6vw, 3.5rem));
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-strong);
+  }
+
+  .unit {
+    @include eyebrow;
+  }
+</style>

@@ -66,6 +66,7 @@ const { items, class: className } = Astro.props;
     gap: var(--espace-m);
     padding: var(--espace-l);
     border: 1px solid var(--color-border);
+    border-radius: var(--rayon-m);
     background: var(--color-bg-cards);
     transition: border-color 0.3s ease;
 
@@ -110,17 +111,14 @@ const { items, class: className } = Astro.props;
   .index {
     font-family: var(--font-title);
     font-size: 2.5rem;
-    font-style: italic;
     font-weight: 700;
     line-height: 1;
-    -webkit-text-stroke: 1px var(--color-border-emphasis);
-    color: transparent;
+    color: var(--color-decor-symbol);
   }
 
   .titre {
     font-family: var(--font-title);
     font-size: 1.5rem;
-    font-style: italic;
     font-weight: 700;
     line-height: 1.1;
     color: var(--color-text-strong);

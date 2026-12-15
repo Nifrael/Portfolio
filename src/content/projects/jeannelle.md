@@ -5,9 +5,16 @@ publishDate: "2025"
 featured: true
 shape: "circle"
 tags: ["Astro", "TypeScript", "Sass"]
-cover:
-  src: "../../assets/projects/Jeannelle.jpg"
-  alt: "Interface web du site Jeannelle présentant les prestations de l'espace bien-être."
+screenshots:
+  desktop:
+    src: "../../assets/projects/Jeannelle-desktop.webp"
+    alt: "Accueil du site Jeannelle sur ordinateur : galerie de photos de l'espace bien-être, façade en pierre et brique au centre."
+  mobile:
+    src: "../../assets/projects/Jeannelle-mobile.webp"
+    alt: "Accueil du site Jeannelle sur mobile."
+logo:
+  src: "../../assets/projects/Jeannelle-emblem.webp"
+  alt: "Emblème de Jeannelle : une pivoine dessinée à l'encre sur fond rose pâle."
 links:
   live: "https://www.jeannelle.me/"
   repository: "https://github.com/Nifrael/Jeannelle-Astro"

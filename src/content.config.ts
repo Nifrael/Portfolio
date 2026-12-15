@@ -16,33 +16,33 @@ const projects = defineCollection({
     pattern: "**/[^_]*.{md,mdx}",
     base: "./src/content/projects",
   }),
-  schema: ({ image }) =>
-    z.object({
+  schema: ({ image }) => {
+    const picture = z.object({ src: image(), alt: z.string() });
+
+    return z.object({
       title: z.string(),
       description: z.string().max(250),
       publishDate: z.coerce.date(),
       featured: z.boolean().default(false),
       shape: z.enum(PROJECT_SHAPES).optional(),
       tags: z.array(z.string()),
-      cover: z.object({
-        src: image(),
-        alt: z.string(),
+      // Captures du site en ligne (desktop 1440×900, mobile 390×844) : la paire
+      // alimente DeviceMockup, la desktop seule la bande au survol de /projets
+      screenshots: z.object({
+        desktop: picture,
+        mobile: picture,
       }),
-      // Visuel dédié à la vitrine de l'accueil (découpé dans le symbole),
-      // `cover` sinon
-      featuredCover: z
-        .object({
-          src: image(),
-          alt: z.string(),
-        })
-        .optional(),
+      // Emblème du client (logo sans le nom), composé sur le fond de sa charte
+      // et placé pour la forme du projet : affiché dans le corps de sa page
+      logo: picture.optional(),
       links: z
         .object({
           live: z.url().optional(),
           repository: z.url().optional(),
         })
         .optional(),
-    }),
+    });
+  },
 });
 
 // Contenus de la page À propos. Astro trie les entrées par clé : l'ordre
@@ -82,6 +82,41 @@ const competences = defineCollection({
   }),
 });
 
+// Offres de la page Tarifs, regroupées par section. Chaque offre affiche soit
+// un prix (`prix`, avec `unite` et `prefixe` éventuels), soit un libellé
+// (« Devis gratuit », « Sur devis »…).
+export const OFFER_SECTIONS = [
+  "creation",
+  "hebergement",
+  "maintenance",
+] as const;
+export type OfferSection = (typeof OFFER_SECTIONS)[number];
+
+const offres = defineCollection({
+  loader: file("src/content/offres.yaml"),
+  schema: z
+    .object({
+      order,
+      section: z.enum(OFFER_SECTIONS),
+      titre: z.string(),
+      prix: z.number().nonnegative().optional(),
+      prefixe: z.string().optional(),
+      unite: z.string().optional(),
+      libelle: z.string().optional(),
+      texte: z.string(),
+      inclus: z.array(z.string()).default([]),
+      note: z.string().optional(),
+      // Carte mise en avant (bordure accent)
+      accent: z.boolean().default(false),
+    })
+    .refine(
+      (offre) => (offre.prix === undefined) !== (offre.libelle === undefined),
+      {
+        message: "Une offre a soit un `prix`, soit un `libelle`, pas les deux.",
+      },
+    ),
+});
+
 // Blocs de prose de la page À propos (intro…), rendus via <Content />
 const about = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/about" }),
@@ -92,5 +127,6 @@ export const collections = {
   parcours,
   formation,
   competences,
+  offres,
   about,
 };

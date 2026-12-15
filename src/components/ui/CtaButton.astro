@@ -61,7 +61,8 @@ const externalAttrs = external
     align-items: center;
     justify-content: center;
     gap: var(--espace-s-plus);
-    padding: var(--espace-m) var(--espace-m);
+    padding: var(--espace-m) var(--espace-m-plus);
+    border-radius: var(--rayon-pilule);
     font-family: var(--font-text);
     font-weight: 700;
     font-size: 0.7rem;
@@ -70,7 +71,6 @@ const externalAttrs = external
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
     transition:
-      transform 0.3s ease,
       box-shadow 0.3s ease,
       border-color 0.3s ease,
       color 0.3s ease,
@@ -89,18 +89,20 @@ const externalAttrs = external
       0 0 15px var(--color-accent-glow-l),
       0 0 40px var(--color-accent-glow-s);
 
+    // Le bouton ne bouge pas : seul le fond passe au blanc.
     // Retour tactile au tap (mobile) et au clic maintenu (desktop)
     &:active {
-      transform: scale(0.97);
+      background: var(--color-text-strong);
+      border-color: var(--color-text-strong);
+      box-shadow: none;
       transition-duration: 0.1s;
     }
 
     @include breakpoint-up($breakpoint-desktop) {
       &:hover {
-        transform: translateY(-2px);
-        box-shadow:
-          0 0 25px var(--color-accent-glow-xl),
-          0 0 60px var(--color-accent-glow-m);
+        background: var(--color-text-strong);
+        border-color: var(--color-text-strong);
+        box-shadow: none;
       }
     }
   }
