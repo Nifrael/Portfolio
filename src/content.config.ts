@@ -16,33 +16,31 @@ const projects = defineCollection({
     pattern: "**/[^_]*.{md,mdx}",
     base: "./src/content/projects",
   }),
-  schema: ({ image }) =>
-    z.object({
+  schema: ({ image }) => {
+    const picture = z.object({ src: image(), alt: z.string() });
+
+    return z.object({
       title: z.string(),
       description: z.string().max(250),
       publishDate: z.coerce.date(),
       featured: z.boolean().default(false),
       shape: z.enum(PROJECT_SHAPES).optional(),
       tags: z.array(z.string()),
-      cover: z.object({
-        src: image(),
-        alt: z.string(),
+      cover: picture,
+      // Captures du site en ligne, présentées dans une maquette navigateur +
+      // téléphone (cf. DeviceMockup) : desktop en 1440×900, mobile en 390×844
+      screenshots: z.object({
+        desktop: picture,
+        mobile: picture,
       }),
-      // Visuel dédié à la vitrine de l'accueil (découpé dans le symbole),
-      // `cover` sinon
-      featuredCover: z
-        .object({
-          src: image(),
-          alt: z.string(),
-        })
-        .optional(),
       links: z
         .object({
           live: z.url().optional(),
           repository: z.url().optional(),
         })
         .optional(),
-    }),
+    });
+  },
 });
 
 // Contenus de la page À propos. Astro trie les entrées par clé : l'ordre
