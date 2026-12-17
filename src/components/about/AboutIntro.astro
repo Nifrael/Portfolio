@@ -1,6 +1,5 @@
 ---
 import Julien from "@assets/images/Julien.jpg";
-import ArrowLink from "@components/ui/ArrowLink.astro";
 import SectionTitle from "@components/ui/SectionTitle.astro";
 import AvailabilityBadge from "@components/ui/AvailabilityBadge.astro";
 import NeonFrame from "@components/ui/NeonFrame.astro";
@@ -17,8 +16,12 @@ import NeonFrame from "@components/ui/NeonFrame.astro";
 
 <section class="intro container" aria-label="Présentation">
   <div class="text">
-    <ArrowLink href="/" direction="left" muted>Retour à l'accueil</ArrowLink>
-    <SectionTitle as="h1" outline="QUI" main="SUIS-JE ?" />
+    <SectionTitle
+      as="h1"
+      shape="circle"
+      outline="Avant le code,"
+      main="il y a quelqu'un."
+    />
     <AvailabilityBadge status="available" />
     <div class="paragraphs">
       <slot />
