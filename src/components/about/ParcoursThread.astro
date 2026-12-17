@@ -22,7 +22,12 @@ const { steps } = Astro.props;
 ---
 
 <section class="parcours container" aria-label="Parcours">
-  <SectionTitle outline="MON" main="PARCOURS" class="parcours-title" />
+  <SectionTitle
+    shape="triangle"
+    outline="Deux métiers,"
+    main="une même rigueur."
+    class="parcours-title"
+  />
 
   <ScrollThread waves={steps.length} class="parcours-thread">
     <ol class="steps" role="list">

@@ -16,10 +16,6 @@ const competences = await getOrderedData("competences");
 const intro = await getEntry("about", "intro");
 if (!intro) throw new Error("Contenu manquant : src/content/about/intro.md");
 const { Content: Intro } = await render(intro);
-
-// TODO: remplacer le lorem ipsum par le vrai texte avant le déploiement.
-const ctaText =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 ---
 
 <Layout
@@ -31,6 +27,11 @@ const ctaText =
   </AboutIntro>
   <ParcoursThread steps={parcours} />
   <FormationFrise steps={formation} />
-  <ShapeCards outline="MES" main="COMPÉTENCES" items={competences} />
-  <AboutCta text={ctaText} contactHref="/contact" cvHref={CV_URL} />
+  <ShapeCards
+    shape="square"
+    outline="Ce que je sais faire"
+    main="pour vous."
+    items={competences}
+  />
+  <AboutCta contactHref="/contact" cvHref={CV_URL} />
 </Layout>

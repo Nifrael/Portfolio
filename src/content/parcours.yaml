@@ -1,40 +1,40 @@
-# Parcours professionnel (page À propos), du plus ancien au plus récent :
-# l'ordre d'affichage suit `order` (Astro trie les entrées par clé, pas dans
-# l'ordre du fichier). Les clés servent d'identifiants.
-# TODO: remplacer les lorem ipsum par les vrais textes avant le déploiement.
+# Parcours professionnel (page Derrière l'écran), du plus ancien au plus
+# récent : l'ordre d'affichage suit `order` (Astro trie les entrées par clé,
+# pas dans l'ordre du fichier). Les clés servent d'identifiants.
 
-etape-1:
+officine:
   order: 1
-  periode: "2011 - 2017"
-  titre: "Doctorat en Pharmacie"
-  lieu: "Montpellier"
+  periode: "2013 — 2018"
+  titre: "Pharmacie d'officine"
+  lieu: "Perpignan"
   texte: >-
-    
+    Au comptoir pendant mes études : écouter, reformuler, conseiller.
+    Expliquer simplement des choses compliquées, à des gens pressés.
 
-etape-2:
+sdis:
   order: 2
-  periode: "Lorem — Ipsum"
-  titre: "Sit amet consectetur"
-  lieu: "Eiusmod, Tempor"
+  periode: "2019 — 2026"
+  titre: "Pharmacien chez les sapeurs-pompiers"
+  lieu: "SDIS 66, Perpignan"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    Une équipe à encadrer, un budget à tenir, des médicaments dans chaque
+    caserne et chaque ambulance. Et pendant le COVID, la coordination du
+    vaccinodrome de Perpignan.
 
-etape-3:
+freelance:
   order: 3
-  periode: "Lorem — Ipsum"
-  titre: "Adipiscing elit sed"
-  lieu: "Incididunt, Labore"
+  periode: "Depuis 2024"
+  titre: "Développeur web freelance"
+  lieu: "À distance"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    Des sites vitrines pour des indépendants : on part de leur métier, pas de
+    la technique, jusqu'à la mise en ligne.
 
-etape-4:
+le-wagon:
   order: 4
-  periode: "Lorem — Aujourd'hui"
-  titre: "Do eiusmod tempor"
-  lieu: "Magna, Aliqua"
+  periode: "Depuis 2024"
+  titre: "Formateur · Le Wagon"
+  lieu: "À distance"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    Assistant puis Lead Teacher : j'anime les livecodes et j'accompagne les
+    élèves du bootcamp. Transmettre oblige à rester exigeant.
