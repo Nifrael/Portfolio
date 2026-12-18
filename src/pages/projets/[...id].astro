@@ -5,6 +5,7 @@ import ProjectHero from "@components/projects/ProjectHero.astro";
 import ProjectFacts from "@components/projects/ProjectFacts.astro";
 import ProjectIndexList from "@components/projects/ProjectIndexList.astro";
 import NeonFrame from "@components/ui/NeonFrame.astro";
+import ArrowLink from "@components/ui/ArrowLink.astro";
 import { getProjectShape, getSortedProjects } from "@utils/projects";
 
 export async function getStaticPaths() {
@@ -66,6 +67,10 @@ const { Content } = await render(project);
         </nav>
       )
     }
+
+    <div class="all-projects">
+      <ArrowLink href="/projets">Tous les projets</ArrowLink>
+    </div>
   </article>
 </Layout>
 
@@ -219,12 +224,20 @@ const { Content } = await render(project);
   }
 
   .next-project {
-    margin-top: var(--espace-xxl);
+    margin-top: var(--espace-l);
   }
 
   .next-label {
     @include eyebrow;
 
     margin: 0 0 var(--espace-m-plus);
+  }
+
+  // Lien vers l'index, sous le bandeau « Projet suivant » (affiché même
+  // sans projet suivant)
+  .all-projects {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--espace-l);
   }
 </style>

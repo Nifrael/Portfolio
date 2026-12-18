@@ -8,9 +8,11 @@ import type { ParcoursStep } from "./types";
 /**
  * ParcoursThread — Parcours le long d'un fil néon qui se déroule au scroll.
  *
- * Fil ondulant (ScrollThread) qui recroise l'axe sur chaque nœud-symbole
- * (ThreadNode, symbole selon la position) : à gauche en mobile, au centre en desktop avec des cartes
- * alternées de part et d'autre.
+ * Fil ondulant (ScrollThread) qui part du premier nœud-symbole, finit sur le
+ * dernier et recroise l'axe sur chacun (ThreadNode, symbole selon la
+ * position) : à gauche en mobile, au centre en desktop avec des cartes
+ * alternées de part et d'autre. Les étapes ont toutes la même hauteur, pour
+ * que les nœuds soient régulièrement espacés comme les croisements du fil.
  *
  * @prop {ParcoursStep[]} steps - Étapes, de la plus ancienne à la plus récente.
  */
@@ -75,8 +77,11 @@ const { steps } = Astro.props;
     }
   }
 
+  // Lignes égales : nœuds régulièrement espacés, donc pile sur les
+  // croisements de l'ondulation
   .steps {
     display: grid;
+    grid-auto-rows: 1fr;
     gap: var(--espace-xl);
     padding-block: var(--espace-l);
   }
@@ -103,6 +108,15 @@ const { steps } = Astro.props;
         grid-column: 2;
       }
     }
+  }
+
+  // Le fil part du centre du premier nœud et finit sur le dernier
+  .step:first-child :global(.node) {
+    anchor-name: --thread-first;
+  }
+
+  .step:last-child :global(.node) {
+    anchor-name: --thread-last;
   }
 
   .card {
