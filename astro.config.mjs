@@ -10,6 +10,9 @@ const stylesPath = path.resolve(__dirname, "src/styles");
 // https://astro.build/config
 export default defineConfig({
   site: "https://nifradev.fr",
+  // URLs sans barre finale : alignées sur les liens internes ; vercel.json
+  // redirige (308) les variantes « /page/ » vers « /page »
+  trailingSlash: "never",
   integrations: [sitemap()],
   vite: {
     build: {

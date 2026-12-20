@@ -1,4 +1,3 @@
-# TODO: remplacer par l'URL de production réelle avant le déploiement
 User-agent: *
 Allow: /
 
