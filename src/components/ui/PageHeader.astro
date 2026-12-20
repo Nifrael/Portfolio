@@ -1,15 +1,15 @@
 ---
-import ArrowLink from "./ArrowLink.astro";
 import SectionTitle from "./SectionTitle.astro";
+import type { ProjectShape } from "../../content.config";
 
 /**
- * PageHeader — En-tête des pages secondaires : lien de retour, titre de page
- * (h1) en deux lignes et sous-titre.
+ * PageHeader — En-tête des pages secondaires : titre de page (h1) en deux
+ * lignes, forme optionnelle au-dessus, et sous-titre. Pas de lien de retour :
+ * la navbar (logo compris) mène déjà à l'accueil et aux autres pages.
  *
  * @prop {string} outline       - Ligne du titre affichée en contour.
  * @prop {string} main          - Ligne du titre affichée en dégradé.
- * @prop {string} [backHref]    - Cible du lien de retour (défaut : "/").
- * @prop {string} [backLabel]   - Libellé du lien de retour (défaut : « Retour à l'accueil »).
+ * @prop {ProjectShape} [shape] - Forme au-dessus du titre (cf. SectionTitle).
  * @slot                        - Sous-titre (texte), masqué si absent.
  * @slot aside                  - Contenu affiché à droite dès le desktop
  *                                (sous le sous-titre en mobile), aligné en bas.
@@ -17,22 +17,15 @@ import SectionTitle from "./SectionTitle.astro";
 interface Props {
   outline: string;
   main: string;
-  backHref?: string;
-  backLabel?: string;
+  shape?: ProjectShape;
 }
 
-const {
-  outline,
-  main,
-  backHref = "/",
-  backLabel = "Retour à l'accueil",
-} = Astro.props;
+const { outline, main, shape } = Astro.props;
 ---
 
 <header class="page-header">
   <div class="page-header-main">
-    <ArrowLink href={backHref} direction="left" muted>{backLabel}</ArrowLink>
-    <SectionTitle as="h1" outline={outline} main={main} />
+    <SectionTitle as="h1" outline={outline} main={main} shape={shape} />
     {
       Astro.slots.has("default") && (
         <p class="page-subtitle">

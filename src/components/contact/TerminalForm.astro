@@ -107,6 +107,7 @@ const enctype = CONTACT_ENDPOINT ? undefined : "text/plain";
 <style lang="scss">
   @use "@styles/config/variables" as *;
   @use "@styles/config/mixin" as *;
+  @use "@styles/effects/neon" as *;
 
   // Pas de police mono dans les tokens : pile système locale au terminal
   $font-mono:
@@ -114,10 +115,17 @@ const enctype = CONTACT_ENDPOINT ? undefined : "text/plain";
 
   .terminal {
     overflow: hidden;
-    border: 1px solid var(--color-border-strong);
     border-radius: var(--rayon-m);
     background: var(--color-bg-primary);
     box-shadow: 0 0 40px -12px var(--color-accent);
+    transition: border-color 0.3s ease;
+
+    @include neon-border;
+
+    // Le néon s'allume pendant la saisie
+    &:focus-within {
+      border-color: var(--color-neon-tube);
+    }
     font-family: $font-mono;
     font-size: 0.95rem;
 
@@ -243,7 +251,7 @@ const enctype = CONTACT_ENDPOINT ? undefined : "text/plain";
     align-self: flex-start;
     margin-top: var(--espace-s);
     padding: var(--espace-s) var(--espace-m-plus);
-    border: 1px solid var(--color-accent-border);
+    border: 2px solid var(--color-accent-border);
     border-radius: var(--rayon-pilule);
     background: transparent;
     font: inherit;

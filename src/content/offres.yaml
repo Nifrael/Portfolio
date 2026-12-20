@@ -40,72 +40,82 @@ auto-hebergement:
   section: hebergement
   titre: "Vous l'hébergez"
   prix: 0
-  unite: "/ mois"
+  unite: "/ an"
   texte: "Le site est mis en ligne chez l'hébergeur de votre choix, sur votre propre compte."
   inclus:
     - "Mise en ligne chez votre hébergeur, chiffrée dans le devis"
     - "Vous gardez la main sur votre hébergement"
+    - "Les éventuels frais de votre hébergeur restent à votre charge"
 
 hebergement-gere:
   order: 4
   section: hebergement
   titre: "Je l'héberge"
-  prix: 10
-  prefixe: "dès"
-  unite: "/ mois"
-  texte: "Vous n'avez rien à gérer. Le prix exact dépend des besoins de votre site et figure sur le devis."
+  prix: 90
+  unite: "/ an"
+  texte: "Vous n'avez rien à gérer : je surveille votre site toute l'année et je vous en fais le bilan."
   inclus:
     - "Hébergement et certificat HTTPS"
-    - "Surveillance du site et test régulier du formulaire"
-    - "Remise en ligne en cas de panne"
+    - "Surveillance continue et remise en ligne en cas de panne"
+    - "Bilan annuel écrit : visites, performances, test du formulaire, conseils"
+    - "Rappel avant l'échéance de votre nom de domaine"
     - "Vous récupérez votre site quand vous le souhaitez"
 
 # — Maintenance ————————————————————————————————————————————————————————————
 
-controle-annuel:
-  order: 5
-  section: maintenance
-  titre: "Contrôle annuel"
-  prix: 90
-  unite: "/ an"
-  texte: "Pour un site que vous hébergez vous-même et ne modifiez pas : une vérification par an, sans abonnement mensuel."
-  inclus:
-    - "Test du formulaire de contact"
-    - "Vérification de la disponibilité du site"
-    - "Rappel de l'échéance du nom de domaine"
-    - "Compte rendu écrit"
-
 modification:
-  order: 6
+  order: 5
   section: maintenance
   titre: "À l'unité"
   prix: 50
   unite: "la modification"
   texte: "Vous me sollicitez seulement quand vous en avez besoin, sans abonnement."
-  note: "Une modification, c'est changer un texte, une photo, un horaire ou un tarif, ajouter une actualité."
+  note: "Une modification mineure de contenu, jusqu'à une heure de travail : changer des textes, des photos, des horaires ou des tarifs, ajouter une actualité."
 
 abonnement:
-  order: 7
+  order: 6
   section: maintenance
   titre: "Abonnement"
-  prix: 39
+  prix: 49
   unite: "/ mois"
   texte: "Pour un site que vous faites vivre régulièrement."
   inclus:
-    - "1 modification par mois"
-    - "Modifications non utilisées cumulées, jusqu'à 3"
+    - "2 modifications mineures par mois"
+    - "Modifications non utilisées reportables, jusqu'à 2"
+    - "Hébergement, surveillance et bilan annuel inclus"
     - "Traitement sous 5 jours ouvrés"
-    - "Surveillance du site et du formulaire de contact"
     - "Sans engagement, résiliable à tout moment"
   note: "Vous modifiez votre site rarement ? La modification à l'unité vous reviendra moins cher."
 
-sur-mesure:
-  order: 8
+evolution:
+  order: 7
   section: maintenance
-  titre: "Site avancé"
+  titre: "Évolution"
   libelle: "Sur devis"
-  texte: "Prise de rendez-vous sur mesure, espace client, base de données : la maintenance est adaptée à ce que votre site demande."
+  texte: "Nouvelle page, nouvelle fonctionnalité, refonte de la charte graphique : chaque évolution est chiffrée avant de commencer, avec ou sans abonnement."
+
+# — Application web ——————————————————————————————————————————————————————
+
+application:
+  order: 8
+  section: application
+  titre: "Votre application web"
+  libelle: "Sur devis"
+  texte: "Prise de rendez-vous sur mesure, espace client, base de données : chaque application web est chiffrée selon ses fonctionnalités."
   inclus:
+    - "Conception et maquette"
+    - "Développement sur mesure"
+    - "Mise en ligne"
+    - "Remise du code source"
+
+application-suivi:
+  order: 9
+  section: application
+  titre: "Hébergement et maintenance"
+  libelle: "Sur devis"
+  texte: "Un serveur et des données demandent un vrai suivi : il est défini ensemble selon ce que votre application web demande."
+  inclus:
+    - "Hébergement du serveur et de la base de données"
     - "Sauvegardes des données"
     - "Mises à jour de sécurité"
     - "Suivi défini ensemble"

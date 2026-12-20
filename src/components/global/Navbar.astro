@@ -111,6 +111,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 <style lang="scss">
   @use "@styles/config/variables" as *;
   @use "@styles/config/mixin" as *;
+  @use "@styles/effects/neon" as *;
 
   .navbar-wrapper {
     position: fixed;
@@ -130,7 +131,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     background: var(--color-bg-surface);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
-    border: 1px solid var(--color-border);
+    @include neon-border;
     border-radius: var(--rayon-pilule);
     // Padding symétrique : un écart gauche/droite décentrerait le nom
     padding: var(--espace-s);
@@ -263,7 +264,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     background: var(--color-bg-surface);
     -webkit-backdrop-filter: blur(24px);
     backdrop-filter: blur(24px);
-    border: 1px solid var(--color-border);
+    @include neon-border;
     border-radius: var(--rayon-l);
     padding: var(--espace-l);
     gap: var(--espace-l);
@@ -329,7 +330,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
     @include breakpoint-up($breakpoint-desktop) {
       flex-direction: row;
-      gap: var(--espace-l);
+      gap: var(--espace-m);
     }
   }
 

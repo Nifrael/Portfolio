@@ -1,5 +1,4 @@
 ---
-import ArrowLink from "@components/ui/ArrowLink.astro";
 import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
 import DeviceMockup from "@components/ui/DeviceMockup.astro";
 import ShapeFrame from "@components/ui/ShapeFrame.astro";
@@ -12,7 +11,8 @@ import type { ProjectShape } from "../../content.config";
  * symbole, titre (h1), badge « Site en ligne » (si le projet a un lien live)
  * et description en chapô à gauche ; captures du site dans une maquette
  * navigateur + téléphone encadrée par le symbole en néon, à droite (sous le
- * texte en mobile).
+ * texte en mobile). Pas de lien de retour : la navbar garde « Projets »
+ * allumé et le lien « Tous les projets » est en bas de page.
  *
  * @prop {Project} project     - Projet affiché.
  * @prop {ProjectShape} shape  - Symbole du projet.
@@ -33,11 +33,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 <header class="project-hero">
   <div class="hero-text">
-    <nav aria-label="Fil d'Ariane">
-      <ArrowLink href="/projets" direction="left" muted
-        >Tous les projets</ArrowLink
-      >
-    </nav>
     <div class="hero-rank">
       <ShapeSymbol shape={shape} class="hero-shape" />
       <span>Projet {pad(index + 1)} / {pad(total)}</span>
@@ -86,7 +81,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     display: flex;
     align-items: center;
     gap: var(--espace-s-plus);
-    margin: var(--espace-m) 0 0;
 
     :global(.hero-shape) {
       --symbol-size: 1.25rem;

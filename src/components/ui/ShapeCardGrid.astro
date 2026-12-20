@@ -46,6 +46,7 @@ const { items, class: className } = Astro.props;
 <style lang="scss">
   @use "@styles/config/variables" as *;
   @use "@styles/config/mixin" as *;
+  @use "@styles/effects/neon" as *;
 
   .shape-card-grid {
     display: grid;
@@ -65,14 +66,10 @@ const { items, class: className } = Astro.props;
     flex-direction: column;
     gap: var(--espace-m);
     padding: var(--espace-l);
-    border: 1px solid var(--color-border);
     border-radius: var(--rayon-m);
-    background: var(--color-bg-cards);
-    transition: border-color 0.3s ease;
 
-    &:hover {
-      border-color: var(--color-accent-border);
-    }
+    @include neon-surface;
+    @include neon-hover;
 
     // Tags calés en bas de carte, quelle que soit la longueur du texte
     :global(.card-tags) {

@@ -130,6 +130,8 @@ const {
 </div>
 
 <style lang="scss">
+  @use "@styles/effects/neon" as *;
+
   .neon-frame {
     position: relative;
     aspect-ratio: 1;
@@ -215,7 +217,7 @@ const {
   }
 
   .neon-frame--square .neon-image {
-    border: 1px solid var(--color-border);
+    @include neon-border;
   }
 
   // Emblème : l'image est déjà composée pour la forme

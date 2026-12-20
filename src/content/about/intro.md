@@ -1,10 +1,9 @@
 ---
-# Présentation « Qui suis-je ? » de la page À propos.
+# Présentation de la page Derrière l'écran.
 # Le premier paragraphe est mis en avant (chapô).
-# TODO: remplacer les lorem ipsum par les vrais textes avant le déploiement.
 ---
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio, praesent libero sed cursus ante dapibus diam.
+Je suis Julien, docteur en pharmacie devenu développeur web. Je crée des sites pour les indépendants qui veulent être trouvés, compris et contactés.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Pendant des années, mon métier a été d'écouter avant d'agir : au comptoir d'une officine, puis à la pharmacie des sapeurs-pompiers des Pyrénées-Orientales, où chaque commande, chaque budget et chaque stock devaient tomber juste. Je mets la même rigueur dans le code.
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+Depuis 2024, je travaille en freelance depuis Perpignan et j'enseigne au Wagon. Vous me parlez de votre activité, je m'occupe du reste, du design à la mise en ligne.

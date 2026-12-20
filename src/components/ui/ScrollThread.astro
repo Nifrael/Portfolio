@@ -20,8 +20,11 @@
  * Sans support de l'anchor positioning, les retraits ci-dessus s'appliquent.
  * - `--thread-stroke` épaisseur du fil allumé, en px (défaut : 2)
  *
- * @prop {number} [waves] - Nombre d'étapes : le fil ondule et recroise l'axe
- *                          au milieu de chacune. Absent : fil droit.
+ * @prop {number} [waves] - Nombre de nœuds : le fil ondule (une demi-onde de
+ *                          chaque côté entre deux nœuds) et recroise l'axe sur
+ *                          chacun. Suppose des nœuds régulièrement espacés et
+ *                          le fil ancré sur le premier et le dernier. Absent
+ *                          (ou un seul nœud) : fil droit.
  * @prop {string} [class] - Classes CSS additionnelles.
  */
 interface Props {
@@ -32,12 +35,13 @@ interface Props {
 const { waves, class: className } = Astro.props;
 
 // Tracé dans un repère 100 × 1000 étiré sur la colonne (preserveAspectRatio="none").
-// Ondulé : deux demi-ondes par étape, l'axe (x = 50) est recroisé au milieu
-// de chaque étape, là où est posé le nœud.
-function buildWirePath(steps?: number): string {
-  if (!steps) return "M 50 0 L 50 1000";
+// Ondulé : le fil va de nœud en nœud (premier en y = 0, dernier en y = 1000),
+// avec deux demi-ondes par intervalle ; l'axe (x = 50) est recroisé sur
+// chaque nœud et à mi-chemin entre deux.
+function buildWirePath(nodes?: number): string {
+  if (!nodes || nodes < 2) return "M 50 0 L 50 1000";
 
-  const halfWaves = steps * 2;
+  const halfWaves = (nodes - 1) * 2;
   const waveHeight = 1000 / halfWaves;
   return [
     "M 50 0",

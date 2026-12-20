@@ -1,50 +1,45 @@
-# Formation (page À propos), de la plus ancienne à la plus récente : l'ordre
-# d'affichage suit `order` (Astro trie les entrées par clé, pas dans l'ordre
-# du fichier). Les clés servent d'identifiants. `annee` accepte un nombre
-# (2012) ou une plage entre guillemets ("2020 — 2022").
-# TODO: remplacer les lorem ipsum par les vrais textes avant le déploiement.
+# Formation (page Derrière l'écran), de la plus ancienne à la plus récente :
+# l'ordre d'affichage suit `order` (Astro trie les entrées par clé, pas dans
+# l'ordre du fichier). Les clés servent d'identifiants. `annee` accepte un
+# nombre (2012) ou une plage entre guillemets ("2020 — 2022").
 
-bac:
+doctorat:
   order: 1
-  annee: 2012
-  diplome: "Lorem ipsum dolor"
-  ecole: "Lycée Consectetur"
+  annee: "2011 — 2017"
+  diplome: "Doctorat en pharmacie, mention très bien"
+  ecole: "Université de Montpellier"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    Thèse sur l'insuffisance cardiaque, et un poster présenté au congrès
+    international de Florence en 2016.
 
-licence:
+du-dopage:
   order: 2
-  annee: 2015
-  diplome: "Sit amet adipiscing"
-  ecole: "Université Eiusmod"
+  annee: 2020
+  diplome: "DU « Dopage : de l'analyse à la prévention »"
+  ecole: "Université de Montpellier"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    Comprendre une question pointue, et savoir la rendre accessible.
 
-master:
+du-sapeurs-pompiers:
   order: 3
-  annee: 2018
-  diplome: "Sed do eiusmod tempor"
-  ecole: "École Incididunt"
+  annee: 2021
+  diplome: "DU Pharmacien de sapeurs-pompiers"
+  ecole: "Universités de Limoges et de Bordeaux"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    La pharmacie en situation d'urgence, sur le terrain.
 
-reconversion:
+bootcamp:
   order: 4
-  annee: 2022
-  diplome: "Ut labore et dolore"
-  ecole: "Formation Magna"
+  annee: "2023 — 2024"
+  diplome: "Bootcamp développement web"
+  ecole: "Le Wagon"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    La reconversion : du premier git init aux applications complètes.
 
-certification:
+master-ia:
   order: 5
-  annee: 2024
-  diplome: "Magna aliqua enim"
-  ecole: "Certification Veniam"
+  annee: "2025 — 2026"
+  diplome: "Master « Développer avec l'IA »"
+  ecole: "BIG school"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    Intégrer l'IA dans le développement, utilement et sans gadget.

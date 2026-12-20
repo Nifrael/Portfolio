@@ -2,25 +2,33 @@
 import SectionTitle from "@components/ui/SectionTitle.astro";
 import ShapeCardGrid from "@components/ui/ShapeCardGrid.astro";
 import type { ShapeCard } from "./types";
+import type { ProjectShape } from "../../content.config";
 
 /**
  * ShapeCards — Section de compétences : titre et grille de cartes à symboles.
  *
  * @prop {string} outline       - Ligne en contour du titre de section.
  * @prop {string} main          - Ligne en dégradé du titre de section.
+ * @prop {ProjectShape} [shape] - Forme au-dessus du titre (cf. SectionTitle).
  * @prop {ShapeCard[]} items    - Cartes à afficher.
  */
 interface Props {
   outline: string;
   main: string;
+  shape?: ProjectShape;
   items: ShapeCard[];
 }
 
-const { outline, main, items } = Astro.props;
+const { outline, main, shape, items } = Astro.props;
 ---
 
 <section class="shape-cards container" aria-label={`${outline} ${main}`}>
-  <SectionTitle outline={outline} main={main} class="shape-cards-title" />
+  <SectionTitle
+    outline={outline}
+    main={main}
+    shape={shape}
+    class="shape-cards-title"
+  />
   <ShapeCardGrid items={items} />
 </section>
 

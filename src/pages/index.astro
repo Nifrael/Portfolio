@@ -79,10 +79,6 @@ const proofStats: ProofStat[] = [
 ];
 const proofSource =
   "Mesures sur les sites clients livrés, comparées à la page mobile médiane du Web Almanac 2025 (HTTP Archive).";
-
-const lorem =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
-const loremLong = `${lorem} Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`;
 ---
 
 <Layout
@@ -95,5 +91,5 @@ const loremLong = `${lorem} Ut enim ad minim veniam, quis nostrud exercitation u
   <FeaturedProjects projects={featuredProjects} />
   <Method steps={methodSteps} />
   <Proofs stats={proofStats} source={proofSource} />
-  <AboutCta text={loremLong} contactHref="/contact" cvHref={CV_URL} />
+  <AboutCta contactHref="/contact" cvHref={CV_URL} />
 </Layout>

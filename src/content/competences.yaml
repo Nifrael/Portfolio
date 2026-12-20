@@ -1,36 +1,35 @@
-# Compétences (page À propos), une carte par symbole △ ○ × □, triées par
+# Compétences (page Derrière l'écran), une carte par symbole △ ○ × □, triées par
 # `order` (Astro trie les entrées par clé, pas dans l'ordre du fichier). Les
 # clés servent d'identifiants.
-# TODO: remplacer les lorem ipsum par les vrais textes avant le déploiement.
 
 front-end:
   order: 1
   titre: "Front-end"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    Ce que vos visiteurs voient et touchent : des pages légères, lisibles sur
+    tous les écrans.
   tags: ["Astro", "TypeScript", "SCSS", "React"]
 
 back-end:
   order: 2
   titre: "Back-end"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
-  tags: ["Python", "FastAPI", "Node.js"]
+    Ce qui tourne en coulisses : formulaires, données, outils sur mesure quand
+    une vitrine ne suffit plus.
+  tags: ["Python", "FastAPI", "Node.js", "Ruby on Rails"]
 
 qualite:
   order: 3
   titre: "Qualité"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    Un site que tout le monde peut utiliser, qui s'affiche vite et que Google
+    comprend.
   tags: ["Accessibilité", "Performance", "SEO"]
 
 outils:
   order: 4
   titre: "Outils"
   texte: >-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    De la maquette à la mise en ligne, avec un code versionné : rien ne se
+    perd.
   tags: ["Git", "Figma", "Cloudflare"]

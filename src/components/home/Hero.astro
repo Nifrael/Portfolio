@@ -9,7 +9,7 @@ import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
     <div class="text-side">
       <div class="title-block">
         <p class="eyebrow">
-          <ShapeSymbol shape="circle" />
+          <ShapeSymbol shape="circle" class="eyebrow-shape" />
           Perpignan · à distance
         </p>
 
@@ -30,7 +30,6 @@ import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
       <HeroPortrait />
     </div>
     <div class="actions">
-      <CtaButton href="/#projets" label="Projets" />
       <CtaButton href="/contact" label="Me contacter" />
     </div>
   </div>
@@ -78,19 +77,19 @@ import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
     }
   }
 
+  // Tout le bloc s'aligne sur le bord gauche du nom.
   .title-block {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: var(--espace-s);
   }
 
   .name {
     font-size: clamp(3rem, 15vw, 8rem);
     line-height: 0.85;
     letter-spacing: -0.03em;
-    margin: 0 auto;
+    margin: 0;
     @include breakpoint-up($breakpoint-desktop) {
       font-size: clamp(1rem, 9vw, 8rem);
     }
@@ -110,25 +109,34 @@ import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
     }
   }
 
-  // Surtitre : localisation en petites capitales, précédée du ○ de la charte.
+  // Surtitre : localisation, même traitement que le rang des pages projet
+  // (eyebrow accent + symbole néon).
   .eyebrow {
-    --symbol-size: 0.7em;
+    @include eyebrow(var(--color-accent));
 
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: var(--espace-s);
-    margin: 0 auto;
-    font-family: var(--font-text);
-    font-size: var(--little-text);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    color: var(--color-text);
+    gap: var(--espace-s-plus);
+    margin: 0 0 var(--espace-m-plus);
+
+    @include breakpoint-up($breakpoint-desktop) {
+      margin-bottom: var(--espace-l);
+    }
+
+    :global(.eyebrow-shape) {
+      --symbol-size: 0.5rem;
+
+      color: var(--color-accent);
+      filter: var(--glow-accent);
+    }
   }
 
   .tagline {
-    margin: var(--espace-m) auto;
-    text-align: center;
+    margin-top: var(--espace-m);
+
+    @include breakpoint-up($breakpoint-desktop) {
+      margin-top: var(--espace-l-plus);
+    }
   }
 
   .pitch {
@@ -138,7 +146,7 @@ import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
   }
 
   .role {
-    margin: var(--espace-xs) 0 0;
+    margin: var(--espace-s-plus) 0 0;
     font-size: var(--little-text);
     color: var(--color-text-secondary);
   }
@@ -160,8 +168,11 @@ import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
     }
 
     @include breakpoint-up($breakpoint-desktop) {
+      gap: var(--espace-m-plus);
+      margin-top: var(--espace-xl);
       grid-column: 1;
       align-self: start;
+      justify-content: flex-start;
     }
   }
 

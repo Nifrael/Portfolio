@@ -7,17 +7,22 @@ import { PROJECT_SHAPES } from "../../content.config";
 /**
  * AboutCta — Appel à l'action de fin de page, signé par les quatre symboles.
  *
- * @prop {string} text          - Texte d'invitation.
+ * @prop {string} [text]        - Texte d'invitation (défaut : le même sur
+ *                                l'accueil et Derrière l'écran).
  * @prop {string} contactHref   - Lien du bouton principal.
  * @prop {string} [cvHref]      - Lien du CV en ligne (bouton secondaire, masqué si absent).
  */
 interface Props {
-  text: string;
+  text?: string;
   contactHref: string;
   cvHref?: string;
 }
 
-const { text, contactHref, cvHref } = Astro.props;
+const {
+  text = "Un site à créer, une vitrine à refaire, ou juste une question ? Expliquez-moi votre activité avec vos mots : je vous réponds sans jargon et sans engagement.",
+  contactHref,
+  cvHref,
+} = Astro.props;
 ---
 
 <section class="about-cta container" aria-label="Contact">
@@ -57,7 +62,7 @@ const { text, contactHref, cvHref } = Astro.props;
     flex-direction: column;
     align-items: center;
     gap: var(--espace-l);
-    padding-block: var(--espace-section) var(--espace-xxl);
+    padding-block: var(--espace-section) var(--espace-xl);
     text-align: center;
 
     :global(.about-cta-title) {
