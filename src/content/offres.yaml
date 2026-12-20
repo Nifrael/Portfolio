@@ -40,7 +40,7 @@ auto-hebergement:
   section: hebergement
   titre: "Vous l'hébergez"
   prix: 0
-  unite: "/ mois"
+  unite: "/ an"
   texte: "Le site est mis en ligne chez l'hébergeur de votre choix, sur votre propre compte."
   inclus:
     - "Mise en ligne chez votre hébergeur, chiffrée dans le devis"
@@ -50,54 +50,49 @@ hebergement-gere:
   order: 4
   section: hebergement
   titre: "Je l'héberge"
-  prix: 10
-  prefixe: "dès"
-  unite: "/ mois"
-  texte: "Vous n'avez rien à gérer. Le prix exact dépend des besoins de votre site et figure sur le devis."
+  prix: 90
+  unite: "/ an"
+  texte: "Vous n'avez rien à gérer : je surveille votre site toute l'année et je vous en fais le bilan."
   inclus:
     - "Hébergement et certificat HTTPS"
-    - "Surveillance du site et test régulier du formulaire"
+    - "Surveillance continue et alertes en cas de panne"
     - "Remise en ligne en cas de panne"
+    - "Bilan annuel écrit : visites, performances, test du formulaire, conseils"
+    - "Rappel avant l'échéance de votre nom de domaine"
     - "Vous récupérez votre site quand vous le souhaitez"
 
 # — Maintenance ————————————————————————————————————————————————————————————
 
-controle-annuel:
-  order: 5
-  section: maintenance
-  titre: "Contrôle annuel"
-  prix: 90
-  unite: "/ an"
-  texte: "Pour un site que vous hébergez vous-même et ne modifiez pas : une vérification par an, sans abonnement mensuel."
-  inclus:
-    - "Test du formulaire de contact"
-    - "Vérification de la disponibilité du site"
-    - "Rappel de l'échéance du nom de domaine"
-    - "Compte rendu écrit"
-
 modification:
-  order: 6
+  order: 5
   section: maintenance
   titre: "À l'unité"
   prix: 50
   unite: "la modification"
   texte: "Vous me sollicitez seulement quand vous en avez besoin, sans abonnement."
-  note: "Une modification, c'est changer un texte, une photo, un horaire ou un tarif, ajouter une actualité."
+  note: "Une modification mineure de contenu : changer des textes, des photos, des horaires ou des tarifs, ajouter une actualité."
 
 abonnement:
-  order: 7
+  order: 6
   section: maintenance
   titre: "Abonnement"
-  prix: 39
+  prix: 49
   unite: "/ mois"
   texte: "Pour un site que vous faites vivre régulièrement."
   inclus:
-    - "1 modification par mois"
-    - "Modifications non utilisées cumulées, jusqu'à 3"
+    - "2 modifications mineures par mois"
+    - "Modifications non utilisées reportables, jusqu'à 2"
+    - "Hébergement, surveillance et bilan annuel inclus"
     - "Traitement sous 5 jours ouvrés"
-    - "Surveillance du site et du formulaire de contact"
     - "Sans engagement, résiliable à tout moment"
   note: "Vous modifiez votre site rarement ? La modification à l'unité vous reviendra moins cher."
+
+evolution:
+  order: 7
+  section: maintenance
+  titre: "Évolution"
+  libelle: "Sur devis"
+  texte: "Nouvelle page, nouvelle fonctionnalité, refonte de la charte graphique : chaque évolution est chiffrée avant de commencer, avec ou sans abonnement."
 
 sur-mesure:
   order: 8
