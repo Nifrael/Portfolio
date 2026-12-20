@@ -1,0 +1,86 @@
+// Effets néon des surfaces (cartes, encadrés…), en CSS pur.
+//
+// Bordures pleines, d'épaisseur entière et de couleur uniforme : le néon vient
+// du halo (box-shadow), jamais d'un dégradé sur le trait.
+//
+// - `neon-surface` : surface courante, trait blanc discret (néon éteint).
+// - `neon-tube`    : tube néon allumé (trait vif + halo extérieur et
+//                    intérieur). Pour les éléments mis en avant.
+// - `neon-tube-white` : même tube en blanc.
+// - `neon-hover`   : la surface s'allume en tube au survol / focus.
+// - `neon-divider` : séparateur interne qui s'éteint vers la droite.
+
+$neon-width: 2px;
+
+@mixin -tube-glow(
+  $m: var(--color-accent-glow-m),
+  $s: var(--color-accent-glow-s),
+  $xs: var(--color-accent-glow-xs)
+) {
+  box-shadow:
+    0 0 6px $m,
+    0 0 24px $s,
+    0 0 60px $xs,
+    inset 0 0 6px $s,
+    inset 0 0 24px $xs;
+}
+
+@mixin neon-surface {
+  border: $neon-width solid var(--color-edge);
+  background:
+    radial-gradient(
+      120% 80% at 0% 0%,
+      var(--color-surface-glow),
+      transparent 60%
+    ),
+    var(--color-bg-cards);
+  box-shadow: inset 0 1px 0 var(--color-surface-highlight);
+}
+
+@mixin neon-tube {
+  border: $neon-width solid var(--color-neon-tube);
+  background:
+    radial-gradient(
+      120% 80% at 0% 0%,
+      var(--color-accent-glow-xs),
+      transparent 60%
+    ),
+    var(--color-bg-cards);
+
+  @include -tube-glow;
+}
+
+@mixin neon-tube-white($width: $neon-width) {
+  border: $width solid var(--color-neon-white);
+  background:
+    radial-gradient(
+      120% 80% at 0% 0%,
+      var(--color-white-glow-xs),
+      transparent 60%
+    ),
+    var(--color-bg-cards);
+
+  @include -tube-glow(
+    var(--color-white-glow-m),
+    var(--color-white-glow-s),
+    var(--color-white-glow-xs)
+  );
+}
+
+@mixin neon-hover {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--color-neon-tube);
+
+    @include -tube-glow;
+  }
+}
+
+@mixin neon-divider($side: bottom) {
+  border-#{$side}: 1px solid;
+  border-image: linear-gradient(90deg, var(--color-edge-glint), transparent) 1;
+}

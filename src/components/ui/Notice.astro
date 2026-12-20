@@ -37,6 +37,7 @@ const { title, shape = "triangle", class: className } = Astro.props;
 <style lang="scss">
   @use "@styles/config/variables" as *;
   @use "@styles/config/mixin" as *;
+  @use "@styles/effects/neon" as *;
 
   .notice {
     --symbol-size: 1rem;
@@ -46,10 +47,9 @@ const { title, shape = "triangle", class: className } = Astro.props;
     gap: var(--espace-m);
     align-items: flex-start;
     padding: var(--espace-m);
-    border: 1px solid var(--color-accent-border);
     border-radius: var(--rayon-m);
-    background: var(--color-bg-cards);
-    box-shadow: 0 0 40px var(--color-accent-glow-xs);
+
+    @include neon-tube-white;
 
     @include breakpoint-up($breakpoint-tablet) {
       padding: var(--espace-m-plus) var(--espace-l);

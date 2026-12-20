@@ -53,6 +53,7 @@ const titleId = `offre-${offer.order}`;
 
 <style lang="scss">
   @use "@styles/config/mixin" as *;
+  @use "@styles/effects/neon" as *;
 
   .offer {
     display: flex;
@@ -60,14 +61,10 @@ const titleId = `offre-${offer.order}`;
     gap: var(--espace-m);
     height: 100%;
     padding: var(--espace-l);
-    border: 1px solid var(--color-border);
     border-radius: var(--rayon-m);
-    background: var(--color-bg-cards);
-    transition: border-color 0.3s ease;
 
-    &:hover {
-      border-color: var(--color-accent-border);
-    }
+    @include neon-surface;
+    @include neon-hover;
 
     :global(.offer-shape) {
       --symbol-size: 2.5rem;
@@ -80,8 +77,7 @@ const titleId = `offre-${offer.order}`;
   }
 
   .offer--accent {
-    border-color: var(--color-accent-border);
-    box-shadow: 0 0 40px var(--color-accent-glow-xs);
+    @include neon-tube;
   }
 
   .offer:hover :global(.offer-shape),
@@ -106,7 +102,8 @@ const titleId = `offre-${offer.order}`;
     @include body-muted;
 
     padding-bottom: var(--espace-m);
-    border-bottom: 1px solid var(--color-border);
+
+    @include neon-divider(bottom);
   }
 
   .offer-features {
@@ -137,7 +134,8 @@ const titleId = `offre-${offer.order}`;
 
     margin-top: auto;
     padding-top: var(--espace-m);
-    border-top: 1px solid var(--color-border);
+
+    @include neon-divider(top);
     font-size: var(--little-text);
   }
 </style>

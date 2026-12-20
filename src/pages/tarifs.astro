@@ -14,7 +14,7 @@ const offersOf = (section: Section) =>
 
 <Layout
   title="Tarifs — NifraDev"
-  description="Création de site sur devis gratuit, code remis au client, hébergement et surveillance à 90 € par an, maintenance à 50 € la modification ou 49 € par mois pour un site vitrine. Application web sur devis."
+  description="Site vitrine : création sur devis gratuit, code remis au client, hébergement 90 €/an, maintenance dès 50 €. Application web sur devis."
 >
   <div class="tarifs-page">
     <div class="container">
@@ -33,8 +33,8 @@ const offersOf = (section: Section) =>
       >
         Pour une application web (prise de rendez-vous, espace client, base de
         données…), la création, l'hébergement et la maintenance sont sur devis.
-        En effet, les besoins en ressources sont plus importants et nécessitent
-        un suivi particulier.
+        Chaque application demande un serveur, des données à protéger et un
+        suivi qui lui sont propres.
       </Notice>
     </div>
 
@@ -54,8 +54,8 @@ const offersOf = (section: Section) =>
       label="Hébergement"
       offers={offersOf("hebergement")}
     >
-      Pour un site vitrine. Votre code vous appartient : vous l'hébergez où vous
-      voulez, ou vous me le confiez.
+      Votre code vous appartient : vous l'hébergez où vous voulez, ou vous me le
+      confiez.
     </OfferSection>
 
     <OfferSection
@@ -64,8 +64,8 @@ const offersOf = (section: Section) =>
       label="Maintenance"
       offers={offersOf("maintenance")}
     >
-      Pour un site vitrine. Il demande très peu d'entretien technique : vous
-      payez surtout pour le faire évoluer.
+      Un site vitrine demande très peu d'entretien technique : vous payez surtout
+      pour le faire évoluer.
       <Fragment slot="note">
         Un site resté longtemps sans intervention peut demander une remise à
         niveau technique avant d'évoluer, sur devis.
@@ -100,7 +100,7 @@ const offersOf = (section: Section) =>
     </aside>
 
     <AboutCta
-      text="Un projet de site, une question sur l'hébergement ou la maintenance ? Écrivez-moi, le devis est gratuit et je vous réponds rapidement."
+      text="Un projet pour votre site ou votre application web, une question sur l'hébergement ou la maintenance ? Écrivez-moi, le devis est gratuit et je vous réponds rapidement."
       contactHref="/contact"
     />
   </div>

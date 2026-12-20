@@ -45,6 +45,7 @@ auto-hebergement:
   inclus:
     - "Mise en ligne chez votre hébergeur, chiffrée dans le devis"
     - "Vous gardez la main sur votre hébergement"
+    - "Les éventuels frais de votre hébergeur restent à votre charge"
 
 hebergement-gere:
   order: 4
@@ -55,8 +56,7 @@ hebergement-gere:
   texte: "Vous n'avez rien à gérer : je surveille votre site toute l'année et je vous en fais le bilan."
   inclus:
     - "Hébergement et certificat HTTPS"
-    - "Surveillance continue et alertes en cas de panne"
-    - "Remise en ligne en cas de panne"
+    - "Surveillance continue et remise en ligne en cas de panne"
     - "Bilan annuel écrit : visites, performances, test du formulaire, conseils"
     - "Rappel avant l'échéance de votre nom de domaine"
     - "Vous récupérez votre site quand vous le souhaitez"
@@ -70,7 +70,7 @@ modification:
   prix: 50
   unite: "la modification"
   texte: "Vous me sollicitez seulement quand vous en avez besoin, sans abonnement."
-  note: "Une modification mineure de contenu : changer des textes, des photos, des horaires ou des tarifs, ajouter une actualité."
+  note: "Une modification mineure de contenu, jusqu'à une heure de travail : changer des textes, des photos, des horaires ou des tarifs, ajouter une actualité."
 
 abonnement:
   order: 6
@@ -99,9 +99,9 @@ evolution:
 application:
   order: 8
   section: application
-  titre: "Votre application"
+  titre: "Votre application web"
   libelle: "Sur devis"
-  texte: "Prise de rendez-vous sur mesure, espace client, base de données : chaque application est chiffrée selon ses fonctionnalités."
+  texte: "Prise de rendez-vous sur mesure, espace client, base de données : chaque application web est chiffrée selon ses fonctionnalités."
   inclus:
     - "Conception et maquette"
     - "Développement sur mesure"
@@ -113,7 +113,7 @@ application-suivi:
   section: application
   titre: "Hébergement et maintenance"
   libelle: "Sur devis"
-  texte: "Un serveur et des données demandent un vrai suivi : il est défini ensemble selon ce que votre application demande."
+  texte: "Un serveur et des données demandent un vrai suivi : il est défini ensemble selon ce que votre application web demande."
   inclus:
     - "Hébergement du serveur et de la base de données"
     - "Sauvegardes des données"
