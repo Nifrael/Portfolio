@@ -3,6 +3,7 @@ import Layout from "@layouts/Layout.astro";
 import PageHeader from "@components/ui/PageHeader.astro";
 import OfferSection from "@components/tarifs/OfferSection.astro";
 import AboutCta from "@components/about/AboutCta.astro";
+import Notice from "@components/ui/Notice.astro";
 import { getOrderedData } from "@utils/content";
 import type { OfferSection as Section } from "../content.config";
 
@@ -13,7 +14,7 @@ const offersOf = (section: Section) =>
 
 <Layout
   title="Tarifs — NifraDev"
-  description="Création de site sur devis gratuit, code remis au client, hébergement et surveillance à 90 € par an, maintenance à 50 € la modification ou 49 € par mois."
+  description="Création de site sur devis gratuit, code remis au client, hébergement et surveillance à 90 € par an, maintenance à 50 € la modification ou 49 € par mois pour un site vitrine. Application web sur devis."
 >
   <div class="tarifs-page">
     <div class="container">
@@ -25,6 +26,16 @@ const offersOf = (section: Section) =>
         La création de votre site, son hébergement et sa maintenance sont trois
         choses distinctes. Vous ne payez que ce dont vous avez besoin.
       </PageHeader>
+
+      <Notice
+        title="Les prix affichés concernent les sites vitrines."
+        class="tarifs-notice"
+      >
+        Pour une application web (prise de rendez-vous, espace client, base de
+        données…), la création, l'hébergement et la maintenance sont sur devis.
+        En effet, les besoins en ressources sont plus importants et nécessitent
+        un suivi particulier.
+      </Notice>
     </div>
 
     <OfferSection
@@ -43,8 +54,8 @@ const offersOf = (section: Section) =>
       label="Hébergement"
       offers={offersOf("hebergement")}
     >
-      Votre code vous appartient : vous l'hébergez où vous voulez, ou vous me le
-      confiez.
+      Pour un site vitrine. Votre code vous appartient : vous l'hébergez où vous
+      voulez, ou vous me le confiez.
     </OfferSection>
 
     <OfferSection
@@ -53,12 +64,23 @@ const offersOf = (section: Section) =>
       label="Maintenance"
       offers={offersOf("maintenance")}
     >
-      Un site statique demande très peu d'entretien technique : vous payez
-      surtout pour le faire évoluer.
+      Pour un site vitrine. Il demande très peu d'entretien technique : vous
+      payez surtout pour le faire évoluer.
       <Fragment slot="note">
         Un site resté longtemps sans intervention peut demander une remise à
         niveau technique avant d'évoluer, sur devis.
       </Fragment>
+    </OfferSection>
+
+    <OfferSection
+      outline="APPLICATION WEB"
+      main="SUR DEVIS"
+      label="Application web"
+      offers={offersOf("application")}
+    >
+      Votre site a besoin d'un serveur ou d'une base de données ? Sa création,
+      son hébergement et sa maintenance sont chiffrés ensemble, selon ce qu'il
+      doit faire.
     </OfferSection>
 
     <aside class="conditions container" aria-label="Conditions">
@@ -89,6 +111,11 @@ const offersOf = (section: Section) =>
 
   .tarifs-page {
     padding-top: var(--espace-l-plus);
+  }
+
+  .tarifs-page :global(.tarifs-notice) {
+    max-width: 52rem;
+    margin-top: var(--espace-l);
   }
 
   .conditions ul {

@@ -94,13 +94,28 @@ evolution:
   libelle: "Sur devis"
   texte: "Nouvelle page, nouvelle fonctionnalité, refonte de la charte graphique : chaque évolution est chiffrée avant de commencer, avec ou sans abonnement."
 
-sur-mesure:
+# — Application web ——————————————————————————————————————————————————————
+
+application:
   order: 8
-  section: maintenance
-  titre: "Site avancé"
+  section: application
+  titre: "Votre application"
   libelle: "Sur devis"
-  texte: "Prise de rendez-vous sur mesure, espace client, base de données : la maintenance est adaptée à ce que votre site demande."
+  texte: "Prise de rendez-vous sur mesure, espace client, base de données : chaque application est chiffrée selon ses fonctionnalités."
   inclus:
+    - "Conception et maquette"
+    - "Développement sur mesure"
+    - "Mise en ligne"
+    - "Remise du code source"
+
+application-suivi:
+  order: 9
+  section: application
+  titre: "Hébergement et maintenance"
+  libelle: "Sur devis"
+  texte: "Un serveur et des données demandent un vrai suivi : il est défini ensemble selon ce que votre application demande."
+  inclus:
+    - "Hébergement du serveur et de la base de données"
     - "Sauvegardes des données"
     - "Mises à jour de sécurité"
     - "Suivi défini ensemble"
