@@ -3,11 +3,15 @@
 // Bordures pleines, d'épaisseur entière et de couleur uniforme : le néon vient
 // du halo (box-shadow), jamais d'un dégradé sur le trait.
 //
-// - `neon-surface` : surface courante, trait blanc discret (néon éteint).
+// - `neon-border`  : trait seul (blanc discret, néon éteint), sans toucher au
+//                    fond ni aux ombres. Pour les surfaces qui ont déjà les leurs.
+// - `neon-surface` : surface courante : `neon-border` + fond et reflet haut.
 // - `neon-tube`    : tube néon allumé (trait vif + halo extérieur et
 //                    intérieur). Pour les éléments mis en avant.
 // - `neon-tube-white` : même tube en blanc.
 // - `neon-hover`   : la surface s'allume en tube au survol / focus.
+// - `neon-hover-control` : idem pour les petits contrôles (boutons, icônes),
+//                    halo plus court.
 // - `neon-divider` : séparateur interne qui s'éteint vers la droite.
 
 $neon-width: 2px;
@@ -25,8 +29,13 @@ $neon-width: 2px;
     inset 0 0 24px $xs;
 }
 
-@mixin neon-surface {
+@mixin neon-border {
   border: $neon-width solid var(--color-edge);
+}
+
+@mixin neon-surface {
+  @include neon-border;
+
   background:
     radial-gradient(
       120% 80% at 0% 0%,
@@ -77,6 +86,21 @@ $neon-width: 2px;
     border-color: var(--color-neon-tube);
 
     @include -tube-glow;
+  }
+}
+
+@mixin neon-hover-control {
+  border-width: $neon-width;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-neon-tube);
+    box-shadow:
+      0 0 6px var(--color-accent-glow-m),
+      0 0 18px var(--color-accent-glow-s);
   }
 }
 

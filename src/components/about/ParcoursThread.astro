@@ -53,6 +53,7 @@ const { steps } = Astro.props;
 <style lang="scss">
   @use "@styles/config/variables" as *;
   @use "@styles/config/mixin" as *;
+  @use "@styles/effects/neon" as *;
 
   .parcours {
     --wire-width: 3rem;
@@ -126,10 +127,11 @@ const { steps } = Astro.props;
     flex-direction: column;
     gap: var(--espace-s);
     padding: var(--espace-l);
-    border: 1px solid var(--color-border);
     border-radius: var(--rayon-m);
-    background: var(--color-bg-cards);
     backdrop-filter: blur(12px);
+
+    @include neon-surface;
+    @include neon-hover;
 
     @include breakpoint-up($breakpoint-desktop) {
       grid-column: 1;

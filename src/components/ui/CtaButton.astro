@@ -54,6 +54,7 @@ const externalAttrs = external
 <style lang="scss">
   @use "@styles/config/variables" as *;
   @use "@styles/config/mixin" as *;
+  @use "@styles/effects/neon" as *;
 
   .cta {
     position: relative;
@@ -83,7 +84,7 @@ const externalAttrs = external
 
   .cta--solid {
     background: var(--color-accent);
-    border: 1px solid var(--color-accent);
+    border: 2px solid var(--color-accent);
     color: var(--color-text-inversed);
     box-shadow:
       0 0 15px var(--color-accent-glow-l),
@@ -109,8 +110,9 @@ const externalAttrs = external
 
   .cta--outline {
     background: transparent;
-    border: 1px solid var(--color-border-strong);
     color: var(--color-text);
+
+    @include neon-border;
 
     &:active {
       border-color: var(--color-accent);
