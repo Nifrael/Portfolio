@@ -4,6 +4,7 @@ import Analytics from "@vercel/analytics/astro";
 import "@styles/main.scss";
 import Navbar from "@components/global/Navbar.astro";
 import Footer from "@components/global/Footer.astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 /**
  * Layout — Structure globale du site (head SEO, navbar, footer).
@@ -56,6 +57,7 @@ const THEME_COLOR = "#0f0f0f";
 
     <!-- Vercel Web Analytics : sans cookie, script servi depuis le domaine -->
     <Analytics />
+    <SpeedInsights />
   </head>
   <body>
     <Navbar />
