@@ -14,7 +14,6 @@ import { shapeAt } from "@utils/shapes";
  * @prop {string} label                              - Nom accessible de la section.
  * @prop {CollectionEntry<"offres">["data"][]} offers - Offres, déjà triées.
  * @slot                                             - Sous-titre de la section.
- * @slot note                                        - Précision sous les cartes.
  */
 interface Props {
   outline: string;
@@ -40,14 +39,6 @@ const { outline, main, label, offers } = Astro.props;
       ))
     }
   </ul>
-
-  {
-    Astro.slots.has("note") && (
-      <p class="offers-note">
-        <slot name="note" />
-      </p>
-    )
-  }
 </section>
 
 <style lang="scss">
@@ -67,13 +58,5 @@ const { outline, main, label, offers } = Astro.props;
         entry calc(5% + var(--i) * 10%) cover calc(25% + var(--i) * 5%)
       );
     }
-  }
-
-  .offers-note {
-    @include body-muted(0.6);
-
-    max-width: 48rem;
-    margin-top: var(--espace-l);
-    font-size: var(--little-text);
   }
 </style>

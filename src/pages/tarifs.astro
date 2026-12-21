@@ -3,7 +3,6 @@ import Layout from "@layouts/Layout.astro";
 import PageHeader from "@components/ui/PageHeader.astro";
 import OfferSection from "@components/tarifs/OfferSection.astro";
 import AboutCta from "@components/about/AboutCta.astro";
-import Notice from "@components/ui/Notice.astro";
 import { getOrderedData } from "@utils/content";
 import type { OfferSection as Section } from "../content.config";
 
@@ -14,93 +13,75 @@ const offersOf = (section: Section) =>
 
 <Layout
   title="Tarifs — NifraDev"
-  description="Site vitrine : création sur devis gratuit, code remis au client, hébergement 90 €/an, maintenance dès 50 €. Application web sur devis."
+  description="Site vitrine sur mesure à partir de 990 €, hébergement 90 €/an, modification 50 € ou suivi 49 €/mois sans engagement. Application web sur devis."
 >
   <div class="tarifs-page">
     <div class="container">
       <PageHeader
         shape="square"
-        outline="Vous savez ce que vous payez."
-        main="Dès le départ."
+        outline="Des prix clairs,"
+        main="affichés d'avance."
       >
-        La création de votre site, son hébergement et sa maintenance sont trois
-        choses distinctes. Vous ne payez que ce dont vous avez besoin.
+        Ces prix valent pour des sites vitrines simples. Les applications web et
+        leur suivi sont sur devis.
       </PageHeader>
-
-      <Notice
-        title="Les prix affichés concernent les sites vitrines."
-        class="tarifs-notice"
-      >
-        Pour une application web (prise de rendez-vous, espace client, base de
-        données…), la création, l'hébergement et la maintenance sont sur devis.
-        Chaque application demande un serveur, des données à protéger et un
-        suivi qui lui sont propres.
-      </Notice>
     </div>
 
     <OfferSection
-      outline="CRÉATION"
-      main="SUR MESURE"
-      label="Création du site"
+      outline="CRÉER"
+      main="VOTRE SITE"
+      label="Créer votre site"
       offers={offersOf("creation")}
     >
-      Un devis détaillé avant de commencer, et un site qui vous appartient
-      entièrement une fois livré.
+      Un site conçu pour vous, et qui vous appartient une fois livré.
     </OfferSection>
 
     <OfferSection
-      outline="HÉBERGEMENT"
-      main="AU CHOIX"
-      label="Hébergement"
+      outline="HÉBERGER"
+      main="VOTRE SITE"
+      label="Héberger votre site"
       offers={offersOf("hebergement")}
     >
-      Votre code vous appartient : vous l'hébergez où vous voulez, ou vous me le
-      confiez.
+      Vous l'hébergez où vous voulez, ou vous me le confiez.
     </OfferSection>
 
     <OfferSection
-      outline="MAINTENANCE"
-      main="SANS ENGAGEMENT"
-      label="Maintenance"
+      outline="FAIRE VIVRE"
+      main="VOTRE SITE"
+      label="Faire vivre votre site"
       offers={offersOf("maintenance")}
     >
-      Un site vitrine demande très peu d'entretien technique : vous payez surtout
-      pour le faire évoluer.
-      <Fragment slot="note">
-        Un site resté longtemps sans intervention peut demander une remise à
-        niveau technique avant d'évoluer, sur devis.
-      </Fragment>
-    </OfferSection>
-
-    <OfferSection
-      outline="APPLICATION WEB"
-      main="SUR DEVIS"
-      label="Application web"
-      offers={offersOf("application")}
-    >
-      Votre site a besoin d'un serveur ou d'une base de données ? Sa création,
-      son hébergement et sa maintenance sont chiffrés ensemble, selon ce qu'il
-      doit faire.
+      Une modification de temps en temps, ou un suivi toute l'année.
     </OfferSection>
 
     <aside class="conditions container" aria-label="Conditions">
       <ul role="list">
         <li>TVA non applicable, art. 293 B du CGI.</li>
-        <li>Hébergement facturé à l'année.</li>
         <li>
-          Abonnement de maintenance facturé chaque mois, sans engagement ni
-          frais de résiliation. Les modifications non utilisées ne sont ni
-          remboursées ni conservées après résiliation.
+          L'hébergement est facturé à l'année, le Suivi chaque mois. Si vous
+          passez au Suivi en cours d'année, les mois d'hébergement déjà payés
+          sont déduits.
         </li>
         <li>
-          Nom de domaine et services tiers payants (réservation, formulaire…)
-          enregistrés à votre nom et à votre charge.
+          Le Suivi est résiliable à tout moment, sans frais. Votre site passe
+          alors à l'hébergement annuel, ou chez l'hébergeur de votre choix. Les
+          modifications non utilisées ne sont ni remboursées ni conservées après
+          résiliation.
+        </li>
+        <li>
+          Les mises à jour vers une version majeure sont comprises une fois par
+          an, à la date anniversaire du Suivi, jusqu'à une demi-journée de
+          travail.
+        </li>
+        <li>
+          Le nom de domaine et les services payants externes sont à votre nom et
+          à votre charge.
         </li>
       </ul>
     </aside>
 
     <AboutCta
-      text="Un projet pour votre site ou votre application web, une question sur l'hébergement ou la maintenance ? Écrivez-moi, le devis est gratuit et je vous réponds rapidement."
+      text="Un projet pour votre site ou votre application web, une question sur l'hébergement ou le suivi ? Écrivez-moi, le devis est gratuit et je vous réponds rapidement."
       contactHref="/contact"
     />
   </div>
@@ -111,11 +92,6 @@ const offersOf = (section: Section) =>
 
   .tarifs-page {
     padding-top: var(--espace-l-plus);
-  }
-
-  .tarifs-page :global(.tarifs-notice) {
-    max-width: 52rem;
-    margin-top: var(--espace-l);
   }
 
   .conditions ul {

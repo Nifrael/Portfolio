@@ -1,5 +1,5 @@
 ---
-import { formatPrice, PRICE_UNIT } from "@utils/price";
+import { formatPrice } from "@utils/price";
 
 /**
  * PriceTag — Prix mis en avant, suivi de sa mention (« / mois »…).
@@ -8,7 +8,7 @@ import { formatPrice, PRICE_UNIT } from "@utils/price";
  * (défaut : clamp(2.5rem, 6vw, 3.5rem)).
  *
  * @prop {number} amount  - Montant en euros.
- * @prop {string} [unit]   - Mention affichée après le montant (défaut : PRICE_UNIT).
+ * @prop {string} [unit]   - Mention affichée après le montant.
  * @prop {string} [prefix] - Mention affichée avant le montant (« dès »…).
  * @prop {string} [class]  - Classes CSS additionnelles.
  */
@@ -19,13 +19,13 @@ interface Props {
   class?: string;
 }
 
-const { amount, unit = PRICE_UNIT, prefix, class: className } = Astro.props;
+const { amount, unit, prefix, class: className } = Astro.props;
 ---
 
 <p class:list={["price-tag", className]}>
   {prefix && <span class="unit">{prefix}</span>}
   <span class="amount">{formatPrice(amount)}</span>
-  <span class="unit">{unit}</span>
+  {unit && <span class="unit">{unit}</span>}
 </p>
 
 <style lang="scss">

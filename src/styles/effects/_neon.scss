@@ -8,7 +8,6 @@
 // - `neon-surface` : surface courante : `neon-border` + fond et reflet haut.
 // - `neon-tube`    : tube néon allumé (trait vif + halo extérieur et
 //                    intérieur). Pour les éléments mis en avant.
-// - `neon-tube-white` : même tube en blanc.
 // - `neon-hover`   : la surface s'allume en tube au survol / focus.
 // - `neon-hover-control` : idem pour les petits contrôles (boutons, icônes),
 //                    halo plus court.
@@ -16,17 +15,13 @@
 
 $neon-width: 2px;
 
-@mixin -tube-glow(
-  $m: var(--color-accent-glow-m),
-  $s: var(--color-accent-glow-s),
-  $xs: var(--color-accent-glow-xs)
-) {
+@mixin -tube-glow {
   box-shadow:
-    0 0 6px $m,
-    0 0 24px $s,
-    0 0 60px $xs,
-    inset 0 0 6px $s,
-    inset 0 0 24px $xs;
+    0 0 6px var(--color-accent-glow-m),
+    0 0 24px var(--color-accent-glow-s),
+    0 0 60px var(--color-accent-glow-xs),
+    inset 0 0 6px var(--color-accent-glow-s),
+    inset 0 0 24px var(--color-accent-glow-xs);
 }
 
 @mixin neon-border {
@@ -57,23 +52,6 @@ $neon-width: 2px;
     var(--color-bg-cards);
 
   @include -tube-glow;
-}
-
-@mixin neon-tube-white($width: $neon-width) {
-  border: $width solid var(--color-neon-white);
-  background:
-    radial-gradient(
-      120% 80% at 0% 0%,
-      var(--color-white-glow-xs),
-      transparent 60%
-    ),
-    var(--color-bg-cards);
-
-  @include -tube-glow(
-    var(--color-white-glow-m),
-    var(--color-white-glow-s),
-    var(--color-white-glow-xs)
-  );
 }
 
 @mixin neon-hover {

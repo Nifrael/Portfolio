@@ -89,7 +89,6 @@ export const OFFER_SECTIONS = [
   "creation",
   "hebergement",
   "maintenance",
-  "application",
 ] as const;
 export type OfferSection = (typeof OFFER_SECTIONS)[number];
 

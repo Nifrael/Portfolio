@@ -4,7 +4,7 @@
 # section (cf. shapeAt).
 #
 # Chaque offre a soit un `prix` (en euros, avec `unite` et `prefixe`
-# facultatifs), soit un `libelle` (« Devis gratuit », « Sur devis »…).
+# facultatifs), soit un `libelle` (« Sur devis »…).
 
 # — Création ———————————————————————————————————————————————————————————————
 
@@ -12,26 +12,27 @@ site:
   order: 1
   section: creation
   titre: "Votre site"
-  libelle: "Devis gratuit"
-  texte: "Chaque site est chiffré selon vos besoins : nombre de pages, contenus fournis ou à rédiger, fonctionnalités."
+  prefixe: "À partir de"
+  prix: 990
+  accent: true
+  texte: "Un site de présentation sur mesure, de la maquette à la mise en ligne."
   inclus:
-    - "Conception et maquette"
-    - "Développement sur mesure"
-    - "Mise en ligne, chez moi ou chez votre hébergeur"
-    - "Remise du code source"
+    - "Jusqu'à 3 pages, plus les pages légales"
+    - "Un formulaire de contact"
+    - "Un affichage adapté au mobile"
+    - "Le code source, remis au paiement du solde"
+  note: "Votre projet est plus grand ? Je vous envoie un devis gratuit et détaillé."
 
-code:
+options:
   order: 2
   section: creation
-  titre: "Votre code"
-  libelle: "Il vous appartient"
-  accent: true
-  texte: "À la fin du projet, je vous remets l'intégralité du code. Vous n'êtes lié à personne, pas même à moi."
+  titre: "Les options"
+  libelle: "Sur devis"
+  texte: "À ajouter à votre site dès sa création, ou plus tard."
   inclus:
-    - "Remis au paiement du solde"
-    - "Cession des droits d'exploitation prévue au devis"
-    - "Code complet, avec son historique"
-    - "Documentation pour le mettre en ligne"
+    - "Modifier votre site vous-même"
+    - "Blog ou actualités, que vous publiez vous-même"
+    - "Lien de paiement ou agenda en ligne"
 
 # — Hébergement ————————————————————————————————————————————————————————————
 
@@ -40,28 +41,23 @@ auto-hebergement:
   section: hebergement
   titre: "Vous l'hébergez"
   prix: 0
-  unite: "/ an"
-  texte: "Le site est mis en ligne chez l'hébergeur de votre choix, sur votre propre compte."
-  inclus:
-    - "Mise en ligne chez votre hébergeur, chiffrée dans le devis"
-    - "Vous gardez la main sur votre hébergement"
-    - "Les éventuels frais de votre hébergeur restent à votre charge"
+  texte: "Votre site va chez l'hébergeur de votre choix, sur votre compte. Ses frais restent à votre charge."
 
 hebergement-gere:
   order: 4
   section: hebergement
-  titre: "Je l'héberge"
+  titre: "Je m'occupe de l'hébergement"
   prix: 90
   unite: "/ an"
-  texte: "Vous n'avez rien à gérer : je surveille votre site toute l'année et je vous en fais le bilan."
+  texte: "Vous n'avez rien à gérer, et vous pouvez récupérer votre site à tout moment."
   inclus:
     - "Hébergement et certificat HTTPS"
-    - "Surveillance continue et remise en ligne en cas de panne"
-    - "Bilan annuel écrit : visites, performances, test du formulaire, conseils"
+    - "Surveillance et remise en ligne en cas de panne"
+    - "Correction des failles graves qui touchent votre site vitrine"
+    - "Deux bilans par an : visites, provenance, pages les plus vues, test du formulaire"
     - "Rappel avant l'échéance de votre nom de domaine"
-    - "Vous récupérez votre site quand vous le souhaitez"
 
-# — Maintenance ————————————————————————————————————————————————————————————
+# — Faire vivre votre site —————————————————————————————————————————————————
 
 modification:
   order: 5
@@ -69,53 +65,25 @@ modification:
   titre: "À l'unité"
   prix: 50
   unite: "la modification"
-  texte: "Vous me sollicitez seulement quand vous en avez besoin, sans abonnement."
-  note: "Une modification mineure de contenu, jusqu'à une heure de travail : changer des textes, des photos, des horaires ou des tarifs, ajouter une actualité."
+  texte: "Jusqu'à une heure de travail : textes, photos, horaires, tarifs, actualité."
 
-abonnement:
+suivi:
   order: 6
   section: maintenance
-  titre: "Abonnement"
+  titre: "Suivi"
   prix: 49
   unite: "/ mois"
-  texte: "Pour un site que vous faites vivre régulièrement."
+  texte: "Pour un site que vous faites vivre régulièrement, sans engagement."
   inclus:
-    - "2 modifications mineures par mois"
-    - "Modifications non utilisées reportables, jusqu'à 2"
-    - "Hébergement, surveillance et bilan annuel inclus"
-    - "Traitement sous 5 jours ouvrés"
-    - "Sans engagement, résiliable à tout moment"
-  note: "Vous modifiez votre site rarement ? La modification à l'unité vous reviendra moins cher."
+    - "L'hébergement et tout ce qu'il comprend"
+    - "2 modifications par mois, faites sous 5 jours ouvrés (2 reportables au maximum)"
+    - "Un bilan commenté chaque trimestre : évolution des visites, recherches Google, vitesse"
+    - "Un conseil concret à chaque bilan, réalisable avec vos modifications incluses"
+    - "Les mises à jour techniques utiles, testées avant la mise en ligne"
 
 evolution:
   order: 7
   section: maintenance
-  titre: "Évolution"
+  titre: "Aller plus loin"
   libelle: "Sur devis"
-  texte: "Nouvelle page, nouvelle fonctionnalité, refonte de la charte graphique : chaque évolution est chiffrée avant de commencer, avec ou sans abonnement."
-
-# — Application web ——————————————————————————————————————————————————————
-
-application:
-  order: 8
-  section: application
-  titre: "Votre application web"
-  libelle: "Sur devis"
-  texte: "Prise de rendez-vous sur mesure, espace client, base de données : chaque application web est chiffrée selon ses fonctionnalités."
-  inclus:
-    - "Conception et maquette"
-    - "Développement sur mesure"
-    - "Mise en ligne"
-    - "Remise du code source"
-
-application-suivi:
-  order: 9
-  section: application
-  titre: "Hébergement et maintenance"
-  libelle: "Sur devis"
-  texte: "Un serveur et des données demandent un vrai suivi : il est défini ensemble selon ce que votre application web demande."
-  inclus:
-    - "Hébergement du serveur et de la base de données"
-    - "Sauvegardes des données"
-    - "Mises à jour de sécurité"
-    - "Suivi défini ensemble"
+  texte: "Nouvelle page, nouvelle fonctionnalité, refonte, boutique, prise de rendez-vous sur mesure ou espace client."
