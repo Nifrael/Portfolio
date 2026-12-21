@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
 import Analytics from "@vercel/analytics/astro";
 import "@styles/main.scss";
 import Navbar from "@components/global/Navbar.astro";
@@ -56,6 +57,10 @@ const THEME_COLOR = "#0f0f0f";
 
     <Font cssVariable="--font-title" preload />
     <Font cssVariable="--font-text" preload />
+
+    <!-- Navigation avec fondu entre les pages (View Transitions) ; les
+         scripts se relancent via onPageLoad (scripts/lifecycle.ts) -->
+    <ClientRouter />
 
     <!-- Vercel Web Analytics : sans cookie, script servi depuis le domaine -->
     <Analytics />

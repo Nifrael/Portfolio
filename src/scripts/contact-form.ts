@@ -44,7 +44,7 @@ async function sendToEndpoint(endpoint: string, data: FormData): Promise<void> {
  * affiché comme une sortie de commande. Sans JS, le formulaire reste
  * fonctionnel via son attribut `action`.
  */
-export function initContactForm(): void {
+export function initContactForm(signal: AbortSignal): void {
   const form = document.getElementById(
     SELECTORS.form,
   ) as HTMLFormElement | null;
@@ -54,30 +54,34 @@ export function initContactForm(): void {
   const submit = form.querySelector<HTMLButtonElement>(SELECTORS.submit);
   const { endpoint, email = "" } = form.dataset;
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
+  form.addEventListener(
+    "submit",
+    async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
 
-    // Champ piège rempli : robot, on ignore silencieusement
-    if (data.get("_gotcha")) return;
+      // Champ piège rempli : robot, on ignore silencieusement
+      if (data.get("_gotcha")) return;
 
-    if (!endpoint) {
-      setOutput(output, "info", MESSAGES.mailto);
-      openMailto(email, data);
-      return;
-    }
+      if (!endpoint) {
+        setOutput(output, "info", MESSAGES.mailto);
+        openMailto(email, data);
+        return;
+      }
 
-    setOutput(output, "pending", MESSAGES.pending);
-    if (submit) submit.disabled = true;
+      setOutput(output, "pending", MESSAGES.pending);
+      if (submit) submit.disabled = true;
 
-    try {
-      await sendToEndpoint(endpoint, data);
-      form.reset();
-      setOutput(output, "success", MESSAGES.success);
-    } catch {
-      setOutput(output, "error", MESSAGES.error);
-    } finally {
-      if (submit) submit.disabled = false;
-    }
-  });
+      try {
+        await sendToEndpoint(endpoint, data);
+        form.reset();
+        setOutput(output, "success", MESSAGES.success);
+      } catch {
+        setOutput(output, "error", MESSAGES.error);
+      } finally {
+        if (submit) submit.disabled = false;
+      }
+    },
+    { signal },
+  );
 }

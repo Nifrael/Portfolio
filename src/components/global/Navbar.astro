@@ -105,7 +105,8 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
 <script>
   import { initNavbar } from "@scripts/navbar";
-  initNavbar();
+  import { onPageLoad } from "@scripts/lifecycle";
+  onPageLoad(initNavbar);
 </script>
 
 <style lang="scss">

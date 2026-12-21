@@ -101,7 +101,8 @@ const enctype = CONTACT_ENDPOINT ? undefined : "text/plain";
 
 <script>
   import { initContactForm } from "@scripts/contact-form";
-  initContactForm();
+  import { onPageLoad } from "@scripts/lifecycle";
+  onPageLoad(initContactForm);
 </script>
 
 <style lang="scss">
