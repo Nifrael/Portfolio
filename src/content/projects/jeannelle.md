@@ -8,10 +8,10 @@ tags: ["Astro", "TypeScript", "Sass"]
 screenshots:
   desktop:
     src: "../../assets/projects/Jeannelle-desktop.webp"
-    alt: "Accueil du site Jeannelle sur ordinateur : galerie de photos de l'espace bien-être, façade en pierre et brique au centre."
+    alt: "Accueil du site Jeannelle sur ordinateur : la façade en pierre et brique de l'espace bien-être dans un médaillon ovale, avec la citation « Préparez votre temps, pour vous j'ai tout le mien. »"
   mobile:
     src: "../../assets/projects/Jeannelle-mobile.webp"
-    alt: "Accueil du site Jeannelle sur mobile."
+    alt: "Accueil du site Jeannelle sur mobile : la façade de l'espace bien-être dans un médaillon ovale, au-dessus de la citation de Karine Maraval."
 logo:
   src: "../../assets/projects/Jeannelle-emblem.webp"
   alt: "Emblème de Jeannelle : une pivoine dessinée à l'encre sur fond rose pâle."
