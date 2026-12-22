@@ -4,8 +4,8 @@ export const CONTACT_EMAIL = "contact@nifradev.fr";
 
 /** Numéro affiché, et sa version internationale pour le lien `tel:`. */
 export const CONTACT_PHONE = {
-  display: "06 00 00 00 00",
-  international: "+33600000000",
+  display: "06 34 22 10 39",
+  international: "+33634221039",
 };
 
 export const CV_URL = "https://cv.example.com";
