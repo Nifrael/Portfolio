@@ -1,0 +1,92 @@
+---
+import type { OfferSketch } from "../../content.config";
+
+/**
+ * OfferSketch — Silhouette d'écran au trait qui résume une offre : une page
+ * seule, trois pages superposées ou la fenêtre d'une application.
+ *
+ * Décorative (masquée aux lecteurs d'écran). Le trait suit `currentColor`,
+ * son épaisseur se règle via `--sketch-stroke` (défaut : 2px).
+ *
+ * @prop {OfferSketch} sketch - Silhouette à dessiner.
+ * @prop {string} [class]     - Classes CSS additionnelles.
+ */
+interface Props {
+  sketch: OfferSketch;
+  class?: string;
+}
+
+const { sketch, class: className } = Astro.props;
+
+const VIEW_BOXES: Record<OfferSketch, string> = {
+  page: "0 0 110 190",
+  site: "0 0 170 222",
+  application: "0 0 232 250",
+};
+---
+
+<svg
+  viewBox={VIEW_BOXES[sketch]}
+  class:list={["offer-sketch", className]}
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    sketch === "page" && (
+      <>
+        <rect x="2" y="2" width="106" height="186" rx="10" />
+        <circle cx="55" cy="38" r="14" />
+        <path d="M34 70H76" />
+        <rect x="20" y="90" width="70" height="16" rx="5" />
+        <rect x="20" y="116" width="70" height="16" rx="5" />
+        <path d="M20 154H90M20 168H62" />
+      </>
+    )
+  }
+  {
+    sketch === "site" && (
+      <>
+        <rect x="56" y="2" width="112" height="168" rx="10" />
+        <rect x="29" y="27" width="112" height="168" rx="10" />
+        <rect x="2" y="52" width="112" height="168" rx="10" />
+        <path d="M2 76H114M72 64H100M16 64H30" />
+        <path d="M18 100H78M18 114H56" />
+        <rect x="18" y="132" width="80" height="34" rx="5" />
+        <path d="M18 184H50M66 184H98M18 198H42M66 198H90" />
+      </>
+    )
+  }
+  {
+    sketch === "application" && (
+      <>
+        <rect x="2" y="2" width="228" height="246" rx="10" />
+        <path d="M2 30H230M60 30V248" />
+        <path d="M16 16H17M28 16H29M40 16H41" />
+        <path d="M18 54H44M18 74H44M18 94H36M18 114H44" />
+        <rect x="78" y="48" width="134" height="92" rx="6" />
+        <path d="M92 122L118 98L140 108L168 74L198 62" />
+        <path d="M78 164H212M78 190H212M78 216H212M122 164V230M168 164V230" />
+      </>
+    )
+  }
+</svg>
+
+<style lang="scss">
+  .offer-sketch {
+    width: 100%;
+    // Fond opaque : les pages du dessous passent derrière celles du dessus
+    fill: var(--color-bg-primary);
+    stroke: currentColor;
+    stroke-width: var(--sketch-stroke, 2px);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    :global(*) {
+      vector-effect: non-scaling-stroke;
+    }
+
+    path {
+      fill: none;
+    }
+  }
+</style>

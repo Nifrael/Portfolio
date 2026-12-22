@@ -9,6 +9,7 @@ import { shapeAt } from "@utils/shapes";
  * en cartes. Les colonnes s'ajustent au nombre d'offres et à la largeur
  * (une colonne en mobile).
  *
+ * @prop {number} step                               - Numéro de l'étape.
  * @prop {string} outline                            - Ligne du titre en contour.
  * @prop {string} main                               - Ligne du titre en dégradé.
  * @prop {string} label                              - Nom accessible de la section.
@@ -16,24 +17,25 @@ import { shapeAt } from "@utils/shapes";
  * @slot                                             - Sous-titre de la section.
  */
 interface Props {
+  step: number;
   outline: string;
   main: string;
   label: string;
   offers: CollectionEntry<"offres">["data"][];
 }
 
-const { outline, main, label, offers } = Astro.props;
+const { step, outline, main, label, offers } = Astro.props;
 ---
 
 <section class="offers container" aria-label={label}>
-  <SectionHeader outline={outline} main={main}>
+  <SectionHeader step={step} outline={outline} main={main}>
     <slot />
   </SectionHeader>
 
   <ul class="offer-grid" role="list">
     {
       offers.map((offer, index) => (
-        <li style={`--i: ${index}`}>
+        <li>
           <OfferCard offer={offer} shape={shapeAt(index)} />
         </li>
       ))
@@ -42,8 +44,6 @@ const { outline, main, label, offers } = Astro.props;
 </section>
 
 <style lang="scss">
-  @use "@styles/config/mixin" as *;
-
   .offers {
     padding-block: var(--espace-section);
   }
@@ -52,11 +52,5 @@ const { outline, main, label, offers } = Astro.props;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--espace-m-plus);
-
-    li {
-      @include scroll-reveal(
-        entry calc(5% + var(--i) * 10%) cover calc(25% + var(--i) * 5%)
-      );
-    }
   }
 </style>

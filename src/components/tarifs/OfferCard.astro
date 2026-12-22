@@ -2,11 +2,14 @@
 import type { CollectionEntry } from "astro:content";
 import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
 import PriceTag from "@components/ui/PriceTag.astro";
+import ArrowLink from "@components/ui/ArrowLink.astro";
 import type { ProjectShape } from "../../content.config";
 
 /**
  * OfferCard — Une offre de la page Tarifs : symbole, titre, prix (ou libellé
- * comme « Sur devis »), description, ce qui est inclus et une note en pied.
+ * comme « Sur devis »), description, ce qui est inclus, puis une note et un
+ * lien facultatifs en pied. Un `complement` présente une seconde formule sous
+ * une séparation.
  * Une offre `accent` est mise en avant (bordure accent + halo).
  *
  * @prop {CollectionEntry<"offres">["data"]} offer - L'offre à afficher.
@@ -18,10 +21,13 @@ interface Props {
 }
 
 const { offer, shape } = Astro.props;
-const titleId = `offre-${offer.order}`;
+// `offre-N` : ancre visée par l'ouverture de la page (TarifsHero)
+const id = `offre-${offer.order}`;
+const titleId = `${id}-titre`;
 ---
 
 <article
+  id={id}
   class:list={["offer", { "offer--accent": offer.accent }]}
   aria-labelledby={titleId}
 >
@@ -48,7 +54,29 @@ const titleId = `offre-${offer.order}`;
     )
   }
 
-  {offer.note && <p class="offer-note">{offer.note}</p>}
+  {
+    offer.complement && (
+      <div class="offer-extra">
+        <h4 class="offer-title">{offer.complement.titre}</h4>
+        <PriceTag
+          amount={offer.complement.prix}
+          unit={offer.complement.unite}
+        />
+        <p class="offer-extra-text">{offer.complement.texte}</p>
+      </div>
+    )
+  }
+
+  {
+    (offer.note || offer.lien) && (
+      <div class="offer-footer">
+        {offer.note && <p class="offer-note">{offer.note}</p>}
+        {offer.lien && (
+          <ArrowLink href={offer.lien.href}>{offer.lien.label}</ArrowLink>
+        )}
+      </div>
+    )
+  }
 </article>
 
 <style lang="scss">
@@ -60,6 +88,7 @@ const titleId = `offre-${offer.order}`;
     flex-direction: column;
     gap: var(--espace-m);
     height: 100%;
+    scroll-margin-top: var(--navbar-offset-desktop);
     padding: var(--espace-l);
     border-radius: var(--rayon-m);
 
@@ -129,13 +158,34 @@ const titleId = `offre-${offer.order}`;
     }
   }
 
-  .offer-note {
-    @include body-muted(0.6);
+  .offer-extra {
+    --price-size: clamp(2rem, 5vw, 2.75rem);
 
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-m);
+    margin-top: var(--espace-s);
+    padding-top: var(--espace-l);
+    border-top: 2px solid var(--color-accent-border);
+  }
+
+  .offer-extra-text {
+    @include body-muted;
+  }
+
+  .offer-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-m);
     margin-top: auto;
     padding-top: var(--espace-m);
 
     @include neon-divider(top);
+  }
+
+  .offer-note {
+    @include body-muted(0.6);
+
     font-size: var(--little-text);
   }
 </style>
