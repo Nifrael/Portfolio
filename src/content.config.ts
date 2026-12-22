@@ -84,13 +84,17 @@ const competences = defineCollection({
 
 // Offres de la page Tarifs, regroupées par section. Chaque offre affiche soit
 // un prix (`prix`, avec `unite` et `prefixe` éventuels), soit un libellé
-// (« Devis gratuit », « Sur devis »…).
+// (« Sur devis »…).
 export const OFFER_SECTIONS = [
   "creation",
   "hebergement",
   "maintenance",
 ] as const;
 export type OfferSection = (typeof OFFER_SECTIONS)[number];
+
+/** Silhouettes de l'ouverture de la page Tarifs (cf. OfferSketch). */
+export const OFFER_SKETCHES = ["page", "site", "application"] as const;
+export type OfferSketch = (typeof OFFER_SKETCHES)[number];
 
 const offres = defineCollection({
   loader: file("src/content/offres.yaml"),
@@ -105,7 +109,19 @@ const offres = defineCollection({
       libelle: z.string().optional(),
       texte: z.string(),
       inclus: z.array(z.string()).default([]),
+      // Seconde formule dans la même carte (carnet de modifications)
+      complement: z
+        .object({
+          titre: z.string(),
+          prix: z.number().nonnegative(),
+          unite: z.string(),
+          texte: z.string(),
+        })
+        .optional(),
       note: z.string().optional(),
+      lien: z.object({ href: z.string(), label: z.string() }).optional(),
+      // Silhouette affichée en ouverture de page
+      croquis: z.enum(OFFER_SKETCHES).optional(),
       // Carte mise en avant (bordure accent)
       accent: z.boolean().default(false),
     })
