@@ -1,0 +1,134 @@
+---
+import SectionTitle from "@components/ui/SectionTitle.astro";
+import DeviceMockup from "@components/ui/DeviceMockup.astro";
+import ArrowLink from "@components/ui/ArrowLink.astro";
+import ProjectStats from "./ProjectStats.astro";
+import type { Project } from "@utils/projects";
+
+/**
+ * ProjectsHero — Ouverture plein écran de l'index des projets : titre et
+ * chiffres clés à gauche, projet le plus récent en grand dans ses écrans à
+ * droite (sous le texte en mobile). Toute la maquette mène à ce projet.
+ *
+ * @prop {Project[]} projects - Projets, du plus récent au plus ancien.
+ * @slot                      - Sous-titre de la page.
+ */
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const [latest] = projects;
+---
+
+<section class="projects-hero container" aria-label="Aperçu des projets">
+  <div class="text">
+    <SectionTitle
+      as="h1"
+      shape="triangle"
+      outline="Ils m'ont confié"
+      main="leurs projets."
+    />
+    <p class="subtitle"><slot /></p>
+    <ProjectStats projects={projects} />
+  </div>
+
+  {
+    latest && (
+      <div class="latest">
+        <DeviceMockup
+          desktop={latest.data.screenshots.desktop}
+          mobile={latest.data.screenshots.mobile}
+          sizes="(min-width: 1024px) 42rem, calc(100vw - 3rem)"
+          priority
+        />
+        <div class="caption">
+          <span class="label">Dernier projet</span>
+          <ArrowLink href={`/projets/${latest.id}`} class="latest-link">
+            {latest.data.title}
+          </ArrowLink>
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<style lang="scss">
+  @use "@styles/config/variables" as *;
+  @use "@styles/config/mixin" as *;
+  @use "@styles/layout/opening" as *;
+
+  .projects-hero {
+    --title-size: clamp(2.5rem, 8vw, 5rem);
+
+    display: grid;
+    align-content: center;
+    gap: var(--espace-l-plus);
+
+    @include page-opening;
+
+    @include breakpoint-up($breakpoint-desktop) {
+      --title-size: clamp(3rem, 5.4vw, 5rem);
+
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--espace-xl);
+    }
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-m-plus);
+  }
+
+  .subtitle {
+    max-width: 30rem;
+    margin-bottom: var(--espace-m);
+    font-size: 1.1rem;
+    font-weight: 200;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  // Le halo cyan sépare la capture du fond noir ; il s'intensifie au survol
+  .latest {
+    position: relative;
+    width: 100%;
+    max-width: 42rem;
+
+    :global(.device-mockup) {
+      filter: drop-shadow(0 0 40px var(--color-accent-glow-s));
+      transition: filter 0.3s ease;
+    }
+
+    &:hover :global(.device-mockup),
+    &:focus-within :global(.device-mockup) {
+      filter: drop-shadow(0 0 40px var(--color-accent-glow-l));
+    }
+
+    @include breakpoint-up($breakpoint-desktop) {
+      justify-self: end;
+    }
+  }
+
+  .caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espace-s) var(--espace-m);
+    margin-top: var(--espace-m);
+  }
+
+  .label {
+    @include eyebrow(var(--color-accent));
+  }
+
+  // Le lien s'étend à toute la maquette
+  .caption :global(.latest-link)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+</style>

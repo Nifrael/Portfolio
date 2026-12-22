@@ -7,7 +7,7 @@ import type { Project } from "@utils/projects";
 import type { ProjectShape } from "../../content.config";
 
 /**
- * ProjectHero — En-tête de la page d'un projet : rang dans l'index et
+ * ProjectHero — Ouverture plein écran de la page d'un projet : rang dans l'index et
  * symbole, titre (h1), badge « Site en ligne » (si le projet a un lien live)
  * et description en chapô à gauche ; captures du site dans une maquette
  * navigateur + téléphone encadrée par le symbole en néon, à droite (sous le
@@ -55,12 +55,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
 <style lang="scss">
   @use "@styles/config/variables" as *;
   @use "@styles/config/mixin" as *;
+  @use "@styles/layout/opening" as *;
 
   .project-hero {
     display: grid;
     gap: var(--espace-xl);
+    align-content: center;
     align-items: center;
-    margin-bottom: var(--espace-xl);
+
+    @include page-opening;
 
     @include breakpoint-up($breakpoint-desktop) {
       grid-template-columns: 1fr 1fr;

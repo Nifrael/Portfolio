@@ -36,7 +36,7 @@ const { projects, start = 0, priority = false } = Astro.props;
       const index = start + position;
 
       return (
-        <li class="row" style={`--i: ${position}`}>
+        <li class="row">
           <a href={`/projets/${project.id}`} class="row-link">
             <span
               class="index"
@@ -99,8 +99,6 @@ const { projects, start = 0, priority = false } = Astro.props;
     &:has(.row-link:hover, .row-link:focus-visible) {
       border-color: var(--color-accent-border);
     }
-
-    @include scroll-reveal(entry 5% cover 25%);
   }
 
   // Mobile : numéro et symbole, puis titre, puis stack et année
