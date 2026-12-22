@@ -5,7 +5,7 @@ import { getProjectShape, type Project } from "@utils/projects";
 
 /**
  * ProjectIndexList — Index éditorial des projets : une ligne par projet
- * (numéro, symbole, titre, stack, année), entièrement cliquable.
+ * (symbole, titre, stack, année), entièrement cliquable.
  *
  * En desktop, au survol ou au focus, une bande cyan balaie la zone de la
  * stack jusqu'au bout de la ligne, dévoilant derrière elle la photo du projet
@@ -14,37 +14,26 @@ import { getProjectShape, type Project } from "@utils/projects";
  *
  * @prop {Project[]} projects - Projets à lister, dans l'ordre d'affichage.
  * @prop {number} [start]      - Rang du premier projet dans l'index complet
- *                               (défaut : 0), pour sa numérotation et son
- *                               symbole par défaut.
- * @prop {boolean} [priority]  - Charge la première photo sans attendre (liste
- *                               en haut de page, où elle est l'élément LCP
- *                               en mobile).
+ *                               (défaut : 0), pour son symbole par défaut.
  */
 interface Props {
   projects: Project[];
   start?: number;
-  priority?: boolean;
 }
 
-const { projects, start = 0, priority = false } = Astro.props;
+const { projects, start = 0 } = Astro.props;
 ---
 
 <ol class="project-index" role="list">
   {
     projects.map((project, position) => {
       const { title, tags, screenshots, publishDate } = project.data;
-      const index = start + position;
 
       return (
         <li class="row">
           <a href={`/projets/${project.id}`} class="row-link">
-            <span
-              class="index"
-              data-index={String(index + 1).padStart(2, "0")}
-              aria-hidden="true"
-            />
             <ShapeSymbol
-              shape={getProjectShape(project, index)}
+              shape={getProjectShape(project, start + position)}
               class="row-shape"
             />
             <h2 class="title">{title}</h2>
@@ -66,7 +55,7 @@ const { projects, start = 0, priority = false } = Astro.props;
                   position="top"
                   widths={[480, 960]}
                   sizes="(min-width: 1024px) 30rem, 50vw"
-                  loading={priority && position === 0 ? "eager" : "lazy"}
+                  loading="lazy"
                   class="reveal-image"
                 />
               </span>
@@ -101,15 +90,14 @@ const { projects, start = 0, priority = false } = Astro.props;
     }
   }
 
-  // Mobile : numéro et symbole, puis titre, puis stack et année
+  // Mobile : symbole et titre, puis stack et année
   .row-link {
     position: relative;
     isolation: isolate;
     display: grid;
     grid-template-columns: auto 1fr;
     grid-template-areas:
-      "index shape"
-      "title title"
+      "shape title"
       "meta  meta";
     column-gap: var(--espace-m);
     row-gap: var(--espace-s);
@@ -125,23 +113,10 @@ const { projects, start = 0, priority = false } = Astro.props;
     }
 
     @include breakpoint-up($breakpoint-desktop) {
-      grid-template-columns: 3rem 2.5rem 1fr 16rem 4rem 2rem;
-      grid-template-areas: "index shape title stack year arrow";
+      grid-template-columns: 2.5rem 1fr 16rem 4rem 2rem;
+      grid-template-areas: "shape title stack year arrow";
       column-gap: var(--espace-l);
       padding: var(--espace-l-plus) var(--espace-m);
-    }
-  }
-
-  // Numéro décoratif généré en CSS : redondant avec l'ordre de la liste
-  .index {
-    grid-area: index;
-    font-family: var(--font-title);
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--color-decor-symbol);
-
-    &::before {
-      content: attr(data-index);
     }
   }
 
@@ -150,8 +125,8 @@ const { projects, start = 0, priority = false } = Astro.props;
 
     grid-area: shape;
     justify-self: start;
+    color: var(--color-accent);
     transition:
-      color 0.4s ease,
       filter 0.4s ease,
       transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 
@@ -287,7 +262,6 @@ const { projects, start = 0, priority = false } = Astro.props;
       }
 
       :global(.row-shape) {
-        color: var(--color-accent);
         filter: var(--glow-neon);
         transform: rotate(-8deg) scale(1.1);
       }

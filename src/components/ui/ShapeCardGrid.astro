@@ -5,7 +5,7 @@ import type { ShapeCardItem } from "./types";
 import { shapeAt } from "@utils/shapes";
 
 /**
- * ShapeCardGrid — Grille de cartes numérotées, chacune portant l'un des
+ * ShapeCardGrid — Grille de cartes, chacune portant l'un des
  * quatre symboles de la charte (△ ○ × □), qui s'allume au survol.
  *
  * 1 colonne en mobile, 2 en tablette, 4 en grand écran. Les tags
@@ -31,9 +31,6 @@ const { items, class: className } = Astro.props;
             shape={item.shape ?? shapeAt(index)}
             class="card-shape"
           />
-          <span class="index" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
         </div>
         <h3 class="titre">{item.titre}</h3>
         <p class="texte">{item.texte}</p>
@@ -79,22 +76,18 @@ const { items, class: className } = Astro.props;
 
   .card-head {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
     margin-bottom: var(--espace-m);
 
     :global(.card-shape) {
       --symbol-size: 3.5rem;
 
-      color: var(--color-decor-symbol);
+      color: var(--color-accent);
       transition:
-        color 0.4s ease,
         filter 0.4s ease,
         transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     .card:hover & :global(.card-shape) {
-      color: var(--color-accent);
       filter: var(--glow-neon);
       transform: scale(1.08);
 
@@ -103,14 +96,6 @@ const { items, class: className } = Astro.props;
         transform: rotate(-8deg) scale(1.08);
       }
     }
-  }
-
-  .index {
-    font-family: var(--font-title);
-    font-size: 2.5rem;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--color-decor-symbol);
   }
 
   .titre {

@@ -7,35 +7,29 @@ import type { Project } from "@utils/projects";
 import type { ProjectShape } from "../../content.config";
 
 /**
- * ProjectHero — Ouverture plein écran de la page d'un projet : rang dans l'index et
- * symbole, titre (h1), badge « Site en ligne » (si le projet a un lien live)
- * et description en chapô à gauche ; captures du site dans une maquette
+ * ProjectHero — Ouverture plein écran de la page d'un projet : symbole, titre
+ * (h1), badge « Site en ligne » (si le projet a un lien live) et description en chapô à gauche ; captures du site dans une maquette
  * navigateur + téléphone encadrée par le symbole en néon, à droite (sous le
  * texte en mobile). Pas de lien de retour : la navbar garde « Projets »
  * allumé et le lien « Tous les projets » est en bas de page.
  *
  * @prop {Project} project     - Projet affiché.
  * @prop {ProjectShape} shape  - Symbole du projet.
- * @prop {number} index        - Rang du projet dans l'index (à partir de 0).
- * @prop {number} total        - Nombre total de projets.
  */
 interface Props {
   project: Project;
   shape: ProjectShape;
-  index: number;
-  total: number;
 }
 
-const { project, shape, index, total } = Astro.props;
+const { project, shape } = Astro.props;
 const { title, description, screenshots, links } = project.data;
-const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
 <header class="project-hero">
   <div class="hero-text">
-    <div class="hero-rank">
+    <div class="hero-kind">
       <ShapeSymbol shape={shape} class="hero-shape" />
-      <span>Projet {pad(index + 1)} / {pad(total)}</span>
+      <span>Projet</span>
     </div>
     <h1 class="hero-title">{title}</h1>
     {links?.live && <AvailabilityBadge label="Site en ligne" />}
@@ -78,7 +72,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     gap: var(--espace-m-plus);
   }
 
-  .hero-rank {
+  .hero-kind {
     @include eyebrow(var(--color-accent));
 
     display: flex;

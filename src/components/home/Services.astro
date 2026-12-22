@@ -1,10 +1,12 @@
 ---
 import SectionHeader from "@components/ui/SectionHeader.astro";
+import ArrowLink from "@components/ui/ArrowLink.astro";
 import ShapeCardGrid from "@components/ui/ShapeCardGrid.astro";
 import type { Service } from "./types";
 
 /**
- * Services — Ce que je propose, un service par symbole (△ ○ × □).
+ * Services — Ce que je propose, un service par symbole (△ ○ × □),
+ * puis un lien vers les tarifs.
  *
  * @prop {Service[]} services - Services à afficher (fournis par la page).
  */
@@ -21,15 +23,24 @@ const { services } = Astro.props;
     outline="Votre vitrine"
     main="ne ferme jamais."
   >
-    Des sites à taille humaine pour les indépendants et les petites structures :
-    rapides, accessibles, et pensés pour durer.
+    De la première page à l'application sur mesure, pour les indépendants et les
+    petites structures.
   </SectionHeader>
   <ShapeCardGrid items={services} />
+  <div class="more">
+    <ArrowLink href="/tarifs">Voir les tarifs</ArrowLink>
+  </div>
 </section>
 
 <style lang="scss">
   .services {
     padding-block: var(--espace-section);
     scroll-margin-top: var(--navbar-offset);
+  }
+
+  .more {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--espace-l);
   }
 </style>

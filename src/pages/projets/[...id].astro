@@ -17,7 +17,6 @@ export async function getStaticPaths() {
       props: {
         project,
         index,
-        total: projects.length,
         next: nextIndex === index ? undefined : projects[nextIndex],
         nextIndex,
       },
@@ -25,7 +24,7 @@ export async function getStaticPaths() {
   });
 }
 
-const { project, index, total, next, nextIndex } = Astro.props;
+const { project, index, next, nextIndex } = Astro.props;
 const { title, description, logo } = project.data;
 const shape = getProjectShape(project, index);
 const { Content } = await render(project);
@@ -33,7 +32,7 @@ const { Content } = await render(project);
 
 <Layout title={`${title} — NifraDev`} description={description}>
   <article class:list={["project-page", "container", `marker-${shape}`]}>
-    <ProjectHero project={project} shape={shape} index={index} total={total} />
+    <ProjectHero project={project} shape={shape} />
 
     <ProjectFacts project={project} />
 
