@@ -1,79 +1,126 @@
 # Offres de la page Tarifs, triées par `order` (Astro trie les entrées par
 # clé, pas dans l'ordre du fichier) puis regroupées par `section`. Les clés
-# servent d'identifiants. Le symbole (△ ○ ×) dérive de la position dans la
+# servent d'identifiants. Le symbole (△ ○ × □) dérive de la position dans la
 # section (cf. shapeAt).
 #
 # Chaque offre a soit un `prix` (en euros, avec `unite` et `prefixe`
-# facultatifs), soit un `libelle` (« Sur devis »…).
+# facultatifs), soit un `libelle` (« Sur devis »…). Un `complement` ajoute une
+# seconde formule dans la même carte, sous une séparation. Un `croquis` place
+# l'offre dans l'ouverture de la page. Un `lien` facultatif s'affiche en pied de carte.
 
-# — Création ———————————————————————————————————————————————————————————————
+# — Choisir votre site —————————————————————————————————————————————————————
 
-site:
+page-unique:
   order: 1
   section: creation
-  titre: "Votre site"
+  croquis: page
+  titre: "Page unique"
+  prix: 390
+  texte: "Pour vous lancer : l'essentiel de votre activité sur une seule page."
+  inclus:
+    - "Vos services, vos tarifs et vos coordonnées"
+    - "Vos couleurs, votre logo et vos photos"
+    - "Des boutons vers votre téléphone, vos réseaux et vos avis"
+    - "Les mentions légales et la politique de confidentialité"
+    - "Le code source, remis au paiement du solde"
+  note: "Vous passez au site vitrine dans les 12 mois ? 200 € sont déduits."
+
+site:
+  order: 2
+  section: creation
+  croquis: site
+  titre: "Site vitrine"
   prefixe: "À partir de"
   prix: 990
   accent: true
-  texte: "Un site de présentation sur mesure, de la maquette à la mise en ligne."
+  texte: "Pour présenter votre activité en détail, avec un design conçu pour vous."
   inclus:
     - "Jusqu'à 3 pages, plus les pages légales"
+    - "Une maquette sur mesure"
     - "Un formulaire de contact"
-    - "Un affichage adapté au mobile"
     - "Le code source, remis au paiement du solde"
-  note: "Votre projet est plus grand ? Je vous envoie un devis gratuit et détaillé."
+  note: "Blog, paiement ou agenda en ligne : en option, sur devis."
+  lien:
+    href: "/projets"
+    label: "Voir mes projets"
 
-options:
-  order: 2
-  section: creation
-  titre: "Les options"
-  libelle: "Sur devis"
-  texte: "À ajouter à votre site dès sa création, ou plus tard."
-  inclus:
-    - "Modifier votre site vous-même"
-    - "Blog ou actualités, que vous publiez vous-même"
-    - "Lien de paiement ou agenda en ligne"
-
-# — Hébergement ————————————————————————————————————————————————————————————
-
-auto-hebergement:
+application:
   order: 3
-  section: hebergement
-  titre: "Vous l'hébergez"
-  prix: 0
-  texte: "Votre site va chez l'hébergeur de votre choix, sur votre compte. Ses frais restent à votre charge."
+  section: creation
+  croquis: application
+  titre: "Application web"
+  libelle: "Sur devis"
+  texte: "Pour un outil adapté à votre façon de travailler."
+  inclus:
+    - "Espace client, réservation, gestion interne…"
+    - "Un devis gratuit et détaillé"
+    - "Un suivi défini selon votre projet"
+  lien:
+    href: "/contact"
+    label: "Parler de votre projet"
 
-hebergement-gere:
+# — Héberger votre site ————————————————————————————————————————————————————
+
+hebergement-page:
   order: 4
   section: hebergement
-  titre: "Je m'occupe de l'hébergement"
-  prix: 90
+  titre: "Page unique"
+  prix: 60
   unite: "/ an"
-  texte: "Vous n'avez rien à gérer, et vous pouvez récupérer votre site à tout moment."
+  texte: "Votre page reste en ligne, vous n'avez rien à gérer."
   inclus:
     - "Hébergement et certificat HTTPS"
     - "Surveillance et remise en ligne en cas de panne"
-    - "Correction des failles graves qui touchent votre site vitrine"
-    - "Deux bilans par an : visites, provenance, pages les plus vues, test du formulaire"
+    - "Correction des failles graves"
     - "Rappel avant l'échéance de votre nom de domaine"
 
-# — Faire vivre votre site —————————————————————————————————————————————————
+hebergement-site:
+  order: 5
+  section: hebergement
+  titre: "Site vitrine"
+  prix: 90
+  unite: "/ an"
+  texte: "Votre site reste en ligne, et vous savez s'il est visité."
+  inclus:
+    - "Tout ce que comprend l'hébergement d'une page unique"
+    - "Deux bilans par an : visites, provenance, pages les plus vues, test du formulaire"
+
+hebergement-application:
+  order: 6
+  section: hebergement
+  titre: "Application web"
+  libelle: "Sur devis"
+  texte: "Un hébergement choisi selon les besoins de votre application."
+  inclus:
+    - "Un hébergement adapté à vos données et à votre nombre d'utilisateurs"
+    - "Surveillance, sécurité et sauvegardes définies dans le devis"
+
+# — Modifier et suivre votre site ——————————————————————————————————————————
 
 modification:
-  order: 5
+  order: 7
   section: maintenance
   titre: "À l'unité"
   prix: 50
   unite: "la modification"
-  texte: "Jusqu'à une heure de travail : textes, photos, horaires, tarifs, actualité."
+  texte: "Pour un changement de temps en temps, sur une page, un site ou une application."
+  inclus:
+    - "Jusqu'à une heure de travail"
+    - "Textes, photos, horaires, tarifs, actualité"
+    - "Petit ajustement sur une application web"
+  complement:
+    titre: "Carnet de 5"
+    prix: 200
+    unite: "les 5 modifications"
+    texte: "Soit 40 € la modification au lieu de 50 €, à utiliser pendant 12 mois."
 
 suivi:
-  order: 6
+  order: 8
   section: maintenance
   titre: "Suivi"
   prix: 49
   unite: "/ mois"
-  texte: "Pour un site que vous faites vivre régulièrement, sans engagement."
+  texte: "Pour un site vitrine que vous faites vivre régulièrement, sans engagement."
   inclus:
     - "L'hébergement et tout ce qu'il comprend"
     - "2 modifications par mois, faites sous 5 jours ouvrés (2 reportables au maximum)"
@@ -81,9 +128,16 @@ suivi:
     - "Un conseil concret à chaque bilan, réalisable avec vos modifications incluses"
     - "Les mises à jour techniques utiles, testées avant la mise en ligne"
 
-evolution:
-  order: 7
+suivi-application:
+  order: 9
   section: maintenance
-  titre: "Aller plus loin"
+  titre: "Suivi d'application web"
   libelle: "Sur devis"
-  texte: "Nouvelle page, nouvelle fonctionnalité, refonte, boutique, prise de rendez-vous sur mesure ou espace client."
+  texte: "Pour une application qui évolue avec votre activité."
+  inclus:
+    - "Mises à jour techniques et de sécurité"
+    - "Corrections et nouvelles fonctionnalités"
+    - "Un rythme et un budget définis ensemble"
+  lien:
+    href: "/contact"
+    label: "Parler de votre application"
