@@ -1,8 +1,7 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import PageHeader from "@components/ui/PageHeader.astro";
 import ProjectIndexList from "@components/projects/ProjectIndexList.astro";
-import ProjectStats from "@components/projects/ProjectStats.astro";
+import ProjectsHero from "@components/projects/ProjectsHero.astro";
 import { getSortedProjects } from "@utils/projects";
 
 const sortedProjects = await getSortedProjects();
@@ -12,21 +11,18 @@ const sortedProjects = await getSortedProjects();
   title="Mes projets — NifraDev"
   description="L'ensemble des travaux de Julien Marchand en architecture web et développement full-stack."
 >
-  <div class="projects-page container">
-    <PageHeader shape="triangle" outline="Ils m'ont confié" main="leurs projets.">
-      Découvrez l'ensemble de mes travaux en architecture web et développement
-      full-stack.
-      <ProjectStats projects={sortedProjects} slot="aside" />
-    </PageHeader>
+  <ProjectsHero projects={sortedProjects}>
+    Des sites en ligne, conçus avec celles et ceux qui les utilisent chaque
+    jour.
+  </ProjectsHero>
 
-    <ProjectIndexList projects={sortedProjects} priority />
+  <div class="projects-list container">
+    <ProjectIndexList projects={sortedProjects} />
   </div>
 </Layout>
 
 <style lang="scss">
-  .projects-page {
-    padding-block: var(--espace-l-plus) var(--espace-section);
-    min-height: 100vh;
-    min-height: 100svh;
+  .projects-list {
+    padding-block: var(--espace-l) var(--espace-section);
   }
 </style>
