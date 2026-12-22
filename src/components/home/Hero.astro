@@ -1,35 +1,49 @@
 ---
-import HeroPortrait from "./HeroPortrait.astro";
 import CtaButton from "@components/ui/CtaButton.astro";
-import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
+import DevDecor from "./DevDecor.astro";
+import PharmacyDecor from "./PharmacyDecor.astro";
+import ShatterBurst from "./ShatterBurst.astro";
+import SplitPortrait from "./SplitPortrait.astro";
+
+/**
+ * Hero — Ouverture de l'accueil : « pharmacien / développeur », de part
+ * et d'autre d'un portrait coupé en deux, le nom en grand sur le buste, puis
+ * la promesse et le bouton de contact. Décor discret de chaque côté : la
+ * pharmacie à gauche, le matériel du développeur à droite.
+ */
 ---
 
 <section class="hero" aria-label="Introduction">
-  <div class="content container">
-    <div class="text-side">
-      <div class="title-block">
-        <p class="eyebrow">
-          <ShapeSymbol shape="circle" class="eyebrow-shape" />
-          Perpignan · à distance
+  <PharmacyDecor />
+
+  <DevDecor />
+
+  <div class="stage container">
+    <div class="life life--before">
+      <p class="job">Pharmacien</p>
+      <p class="line">Hier, j'écoutais avant de conseiller.</p>
+    </div>
+
+    <div class="portrait">
+      <ShatterBurst />
+      <SplitPortrait />
+    </div>
+
+    <div class="life life--now">
+      <p class="job">Développeur</p>
+      <p class="line">Aujourd'hui, j'écoute avant de coder.</p>
+    </div>
+
+    <h1 class="name"><span>Julien</span> <span class="last">Marchand</span></h1>
+
+    <div class="pitch">
+      <div>
+        <p class="promise">
+          Je crée des sites <em>rapides</em> et accessibles pour les indépendants
+          et les petites structures.
         </p>
-
-        <h1 class="name">
-          <span class="name-main">JULIEN</span>
-          <span class="name-outline">MARCHAND</span>
-        </h1>
-
-        <div class="tagline">
-          <p class="pitch">
-            Des sites <em class="highlight">rapides</em> et accessibles.
-          </p>
-          <p class="role">Développeur web full-stack · freelance</p>
-        </div>
+        <p class="place">Freelance à Perpignan et à distance</p>
       </div>
-    </div>
-    <div class="portrait-area">
-      <HeroPortrait />
-    </div>
-    <div class="actions">
       <CtaButton href="/contact" label="Me contacter" />
     </div>
   </div>
@@ -41,149 +55,180 @@ import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
 
   .hero {
     position: relative;
-    display: flex;
-    align-items: center;
-    // svh : hauteur de l'écran barre d'adresse mobile affichée (pas de saut
-    // au scroll) ; la ligne en vh sert de repli aux navigateurs plus anciens
+    isolation: isolate;
+    overflow: clip;
     min-height: 100vh;
     min-height: 100svh;
-    overflow: hidden;
-    padding-block: var(--espace-xxl) var(--espace-l);
+    padding: var(--navbar-offset) 0 var(--espace-m-plus);
+
+    // Lueurs : craie à gauche, néon à droite
+    background:
+      radial-gradient(45% 55% at 34% 42%, var(--color-border), transparent 70%),
+      radial-gradient(
+        45% 60% at 68% 42%,
+        var(--color-accent-glow-s),
+        transparent 70%
+      );
 
     @include breakpoint-up($breakpoint-desktop) {
-      padding-block: 10rem var(--espace-m);
-    }
-
-    @include breakpoint-up($breakpoint-desktop-xl) {
-      padding-block: 8rem var(--espace-m);
+      padding: calc(var(--navbar-top-desktop) + var(--navbar-height)) 0
+        var(--espace-l);
     }
   }
 
-  .content {
+  // Mobile : portrait, nom, les deux métiers côte à côte, promesse
+  .stage {
     display: grid;
-    grid-template-rows: 30% 55% 15%;
-    align-items: center;
-    position: relative;
-    min-height: 70vh;
-    min-height: 70svh;
-    z-index: 10;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "portrait portrait"
+      "name     name"
+      "before   now"
+      "pitch    pitch";
+    column-gap: var(--espace-m);
 
     @include breakpoint-up($breakpoint-desktop) {
-      grid-template-columns: 1fr 2fr;
-      // Rows au contenu : les actions restent collées sous le bloc texte,
-      // l'ensemble est centré verticalement dans le hero.
-      grid-template-rows: auto auto;
+      --portrait: min(44rem, 48vw, 70svh, 100svh - 14rem);
+
+      grid-template-columns: minmax(0, 1fr) var(--portrait) minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      grid-template-areas:
+        "before portrait now"
+        "name   name     name"
+        "pitch  pitch    pitch";
+      column-gap: 0;
+      min-height: calc(
+        100svh - var(--navbar-top-desktop) - var(--navbar-height) - var(
+            --espace-l
+          )
+      );
       align-content: center;
     }
   }
 
-  // Tout le bloc s'aligne sur le bord gauche du nom.
-  .title-block {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-  }
-
-  .name {
-    font-size: clamp(3rem, 15vw, 8rem);
-    line-height: 0.85;
-    letter-spacing: -0.03em;
-    margin: 0;
-    @include breakpoint-up($breakpoint-desktop) {
-      font-size: clamp(1rem, 9vw, 8rem);
-    }
-  }
-
-  .name-main {
-    @include text-gradient;
-  }
-
-  .name-outline {
-    color: var(--color-text-strong);
-    display: inline-block;
-    margin-top: calc(var(--espace-s) * -1);
+  .portrait {
+    position: relative;
+    grid-area: portrait;
+    justify-self: center;
+    // Prend la hauteur que laissent le texte et le bouton : tout tient à l'écran
+    width: clamp(9rem, 100svh - 26.5rem, min(100vw, 34rem));
 
     @include breakpoint-up($breakpoint-desktop) {
-      margin-top: calc(var(--espace-m) * -1);
+      width: var(--portrait);
     }
   }
 
-  // Surtitre : localisation, même traitement que le rang des pages projet
-  // (eyebrow accent + symbole néon).
-  .eyebrow {
-    @include eyebrow(var(--color-accent));
-
-    display: flex;
-    align-items: center;
-    gap: var(--espace-s-plus);
-    margin: 0 0 var(--espace-m-plus);
-
-    @include breakpoint-up($breakpoint-desktop) {
-      margin-bottom: var(--espace-l);
-    }
-
-    :global(.eyebrow-shape) {
-      --symbol-size: 0.5rem;
-
-      color: var(--color-accent);
-      filter: var(--glow-accent);
-    }
-  }
-
-  .tagline {
+  .life {
+    z-index: 1;
     margin-top: var(--espace-m);
 
     @include breakpoint-up($breakpoint-desktop) {
-      margin-top: var(--espace-l-plus);
+      align-self: center;
+      margin-top: 0;
+      // Les mots mordent sur l'image, dans le vide autour du visage
+      width: max-content;
     }
+  }
+
+  .life--before {
+    grid-area: before;
+  }
+
+  .life--now {
+    grid-area: now;
+    text-align: right;
+
+    @include breakpoint-up($breakpoint-desktop) {
+      justify-self: end;
+    }
+  }
+
+  .job {
+    font-family: var(--font-title);
+    font-size: clamp(1.4rem, 6.8vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: var(--color-text-strong);
+
+    @include breakpoint-up($breakpoint-desktop) {
+      font-size: clamp(2.5rem, 4.9vw, 4.75rem);
+    }
+  }
+
+  .life--now .job {
+    color: var(--color-accent);
+    text-shadow: 0 0 28px var(--color-accent-glow-l);
+  }
+
+  .line {
+    margin-top: var(--espace-s);
+    font-size: 0.95rem;
+    font-weight: 200;
+    line-height: 1.5;
+    color: var(--color-text);
+
+    @include breakpoint-up($breakpoint-desktop) {
+      font-size: 1.1rem;
+    }
+  }
+
+  // Le nom se pose sur le buste, à l'endroit où il s'efface
+  .name {
+    grid-area: name;
+    z-index: 1;
+    margin-top: -0.9em;
+    font-family: var(--font-title);
+    font-size: clamp(1.8rem, 10.2vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-text-strong);
+
+    @include breakpoint-up($breakpoint-desktop) {
+      font-size: min(8.4vw, 15svh, 8.5rem);
+      margin-top: -1.15em;
+    }
+  }
+
+  .last {
+    @include text-gradient(0.1em);
   }
 
   .pitch {
-    margin: 0;
-    font-size: var(--p);
-    font-weight: 200;
+    grid-area: pitch;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-m-plus);
+    margin-top: var(--espace-m);
+
+    @include breakpoint-up($breakpoint-desktop) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--espace-m);
+    }
   }
 
-  .role {
-    margin: var(--espace-s-plus) 0 0;
-    font-size: var(--little-text);
+  .place {
+    margin-top: var(--espace-s);
+    font-size: 0.95rem;
     color: var(--color-text-secondary);
   }
 
-  .highlight {
-    color: var(--color-accent);
-  }
+  .promise {
+    max-width: 34rem;
+    font-size: clamp(1rem, 4.7vw, 1.15rem);
+    font-weight: 200;
+    line-height: 1.5;
 
-  .actions {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-    gap: var(--espace-l);
-    margin-top: var(--espace-l);
-
-    @include breakpoint-up($breakpoint-tablet) {
-      gap: var(--espace-l-plus);
-    }
-
-    @include breakpoint-up($breakpoint-desktop) {
-      gap: var(--espace-m-plus);
-      margin-top: var(--espace-xl);
-      grid-column: 1;
-      align-self: start;
-      justify-content: flex-start;
-    }
-  }
-
-  .portrait-area {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    @include breakpoint-up($breakpoint-desktop) {
-      grid-column: 2;
-      grid-row: 1 / -1;
+    em {
+      color: var(--color-accent);
     }
   }
 </style>

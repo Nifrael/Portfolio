@@ -1,0 +1,134 @@
+---
+import { Image } from "astro:assets";
+import Crayon from "@assets/images/julien-crayon.webp";
+import Neon from "@assets/images/julien-cyan.webp";
+
+/**
+ * SplitPortrait — Le portrait en deux moitiés, séparées par un trait de néon
+ * en diagonale : au crayon à gauche ; à droite, le même dessin dont les ombres,
+ * le regard et le sourire prennent la lumière du néon. À l'arrivée, le
+ * trait balaie le visage puis se pose au centre.
+ *
+ * `julien-cyan.webp` ne contient que la moitié droite, seule visible.
+ * La position du trait suit `--split` (50 % = centre). La largeur est laissée
+ * au parent.
+ */
+const widths = [480, 640, 800, 960, 1280];
+// Sur mobile, volontairement sous la taille réelle : à 2,6 ou 3 pixels par
+// point, le dessin n'y perd rien à l'œil et l'image pèse deux fois moins
+const sizes = "(min-width: 1024px) min(44rem, 48vw, 70svh), 70vw";
+---
+
+<div class="split-portrait">
+  <Image
+    src={Crayon}
+    alt="Portrait de Julien Marchand, moitié dessiné au crayon, moitié éclairé au néon"
+    widths={widths}
+    sizes={sizes}
+    format="avif"
+    quality={50}
+    loading="eager"
+    fetchpriority="high"
+    class="half half--pencil"
+  />
+  <Image
+    src={Neon}
+    alt=""
+    widths={widths}
+    sizes={sizes}
+    format="avif"
+    quality={50}
+    loading="eager"
+    class="half half--neon"
+  />
+  <svg
+    class="blade"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path d="M57 0L43 100" vector-effect="non-scaling-stroke"></path>
+  </svg>
+</div>
+
+<style is:global lang="scss">
+  // Typée, donc animable. Déclarée globalement : @property ignore les scopes
+  @property --split {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 50%;
+  }
+</style>
+
+<style lang="scss">
+  .split-portrait {
+    // Demi-inclinaison du trait : 7 % de la largeur en haut, −7 % en bas
+    --lean: 7%;
+
+    position: relative;
+    aspect-ratio: 1600 / 1605;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: split-in 1.8s cubic-bezier(0.65, 0, 0.2, 1) backwards;
+    }
+  }
+
+  @keyframes split-in {
+    from {
+      --split: 104%;
+    }
+  }
+
+  .split-portrait :global(.half) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    // Le buste se fond dans la page
+    mask-image: linear-gradient(to bottom, black 74%, transparent 97%);
+  }
+
+  .split-portrait :global(.half--pencil) {
+    clip-path: polygon(
+      0 0,
+      calc(var(--split) + var(--lean)) 0,
+      calc(var(--split) - var(--lean)) 100%,
+      0 100%
+    );
+  }
+
+  .split-portrait :global(.half--neon) {
+    clip-path: polygon(
+      calc(var(--split) + var(--lean)) 0,
+      100% 0,
+      100% 100%,
+      calc(var(--split) - var(--lean)) 100%
+    );
+  }
+
+  .blade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform: translateX(calc(var(--split) - 50%));
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 12%,
+      black 70%,
+      transparent 95%
+    );
+    // Le masque ne doit pas rogner le halo sur les côtés
+    mask-clip: no-clip;
+
+    path {
+      fill: none;
+      stroke: var(--color-text-strong);
+      stroke-width: 1.5px;
+      filter: drop-shadow(0 0 4px var(--color-accent))
+        drop-shadow(0 0 12px var(--color-accent-glow-l));
+    }
+  }
+</style>

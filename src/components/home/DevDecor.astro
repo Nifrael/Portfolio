@@ -1,0 +1,113 @@
+---
+/**
+ * DevDecor — Décor de la moitié « développeur » du hero : ordinateur portable,
+ * manette (avec les △ ○ × □ du site), clavier et écran, au trait de néon.
+ * Pendant de PharmacyDecor. Décoratif.
+ */
+
+// Touches du clavier : quatre rangées décalées, puis la barre d'espace
+const keys = [0, 1, 2]
+  .flatMap((row) =>
+    Array.from(
+      { length: 9 },
+      (_, i) => `M${12 + row * 3 + i * 15} ${13 + row * 13}h7`,
+    ),
+  )
+  .concat("M44 52h62M14 52h14M122 52h14")
+  .join("");
+---
+
+<div class="dev-decor" aria-hidden="true">
+  <svg class="item laptop" viewBox="0 0 150 100">
+    <rect x="24" y="4" width="102" height="70" rx="6"></rect>
+    <path d="M4 82H60L64 87H86L90 82H146L140 93Q138 96 133 96H17Q12 96 10 93Z"
+    ></path>
+    <path d="M58 28L46 39L58 50M92 28L104 39L92 50M81 24L69 54"></path>
+  </svg>
+
+  <svg class="item gamepad" viewBox="0 0 150 104">
+    <path
+      d="M42 14C52 10 58 18 66 18H84C92 18 98 10 108 14C126 20 138 52 142 78C145 98 128 104 117 92L102 74C98 70 95 69 90 69H60C55 69 52 70 48 74L33 92C22 104 5 98 8 78C12 52 24 20 42 14Z"
+    ></path>
+    <path d="M38 30V50M28 40H48"></path>
+    <path d="M112 23L116.5 30.5H107.5Z"></path>
+    <circle cx="124" cy="41" r="4"></circle>
+    <path d="M108.5 48.5L115.5 55.5M115.5 48.5L108.5 55.5"></path>
+    <rect x="96" y="37" width="7.5" height="7.5"></rect>
+    <circle cx="59" cy="56" r="7"></circle>
+    <circle cx="91" cy="56" r="7"></circle>
+    <path d="M69 34H81"></path>
+  </svg>
+
+  <svg class="item keyboard" viewBox="0 0 150 64">
+    <rect x="2" y="2" width="146" height="60" rx="8"></rect>
+    <path d={keys}></path>
+  </svg>
+
+  <svg class="item screen" viewBox="0 0 150 124">
+    <rect x="4" y="4" width="142" height="88" rx="7"></rect>
+    <path d="M64 92L60 116M86 92L90 116M44 118H106"></path>
+    <path d="M20 24H48M58 24H84M30 38H70M80 38H112M30 52H54M64 52H96M20 66H40"
+    ></path>
+  </svg>
+</div>
+
+<style lang="scss">
+  @use "@styles/config/variables" as *;
+  @use "@styles/config/mixin" as *;
+
+  .dev-decor {
+    display: none;
+
+    @include breakpoint-up($breakpoint-desktop) {
+      position: absolute;
+      inset: 0 0 0 auto;
+      z-index: -1;
+      display: block;
+      width: 30vw;
+    }
+  }
+
+  .item {
+    position: absolute;
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.45;
+    filter: var(--glow-accent);
+
+    :global(*) {
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  .laptop {
+    top: 14%;
+    right: 12%;
+    width: 7.5rem;
+  }
+
+  .gamepad {
+    top: 24%;
+    right: 58%;
+    width: 5.5rem;
+    rotate: -12deg;
+  }
+
+  .keyboard {
+    top: 62%;
+    right: 46%;
+    width: 6rem;
+    rotate: 10deg;
+  }
+
+  .screen {
+    top: 62%;
+    right: 8%;
+    width: 6.75rem;
+  }
+</style>
