@@ -1,0 +1,16 @@
+@use "../config/variables" as *;
+@use "../config/mixin" as *;
+
+// Ouverture de page : la première section remplit l'écran sous la navbar.
+// Hauteur minimale, jamais fixe : un contenu plus haut reste entier. La ligne
+// en vh sert de repli aux navigateurs sans svh.
+@mixin page-opening {
+  min-height: calc(100vh - var(--navbar-offset));
+  min-height: calc(100svh - var(--navbar-offset));
+  padding-block: var(--espace-l);
+
+  @include breakpoint-up($breakpoint-desktop) {
+    min-height: calc(100vh - var(--navbar-offset-desktop));
+    min-height: calc(100svh - var(--navbar-offset-desktop));
+  }
+}
