@@ -8,8 +8,8 @@ import { shapeAt } from "@utils/shapes";
  * ShapeCardGrid — Grille de cartes numérotées, chacune portant l'un des
  * quatre symboles de la charte (△ ○ × □), qui s'allume au survol.
  *
- * 1 colonne en mobile, 2 en tablette, 4 en grand écran. Les cartes
- * apparaissent en décalé au scroll ; les tags sont optionnels.
+ * 1 colonne en mobile, 2 en tablette, 4 en grand écran. Les tags
+ * sont optionnels.
  *
  * @prop {ShapeCardItem[]} items - Cartes à afficher.
  * @prop {string} [class]        - Classes CSS additionnelles.
@@ -25,7 +25,7 @@ const { items, class: className } = Astro.props;
 <ul class:list={["shape-card-grid", className]} role="list">
   {
     items.map((item, index) => (
-      <li class="card" style={`--i: ${index}`}>
+      <li class="card">
         <div class="card-head">
           <ShapeSymbol
             shape={item.shape ?? shapeAt(index)}
@@ -123,11 +123,5 @@ const { items, class: className } = Astro.props;
 
   .texte {
     @include body-muted;
-  }
-
-  .card {
-    @include scroll-reveal(
-      entry calc(5% + var(--i) * 10%) cover calc(25% + var(--i) * 5%)
-    );
   }
 </style>

@@ -1,6 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import PageHeader from "@components/ui/PageHeader.astro";
+import TarifsHero from "@components/tarifs/TarifsHero.astro";
 import OfferSection from "@components/tarifs/OfferSection.astro";
 import AboutCta from "@components/about/AboutCta.astro";
 import { getOrderedData } from "@utils/content";
@@ -13,50 +13,61 @@ const offersOf = (section: Section) =>
 
 <Layout
   title="Tarifs — NifraDev"
-  description="Site vitrine sur mesure à partir de 990 €, hébergement 90 €/an, modification 50 € ou suivi 49 €/mois sans engagement. Application web sur devis."
+  description="Page unique à 390 €, site vitrine sur mesure à partir de 990 €, application web sur devis. Hébergement dès 60 €/an, modification à 50 €."
 >
-  <div class="tarifs-page">
-    <div class="container">
-      <PageHeader
-        shape="square"
-        outline="Des prix clairs,"
-        main="affichés d'avance."
-      >
-        Ces prix valent pour des sites vitrines simples. Les applications web et
-        leur suivi sont sur devis.
-      </PageHeader>
-    </div>
+  <div>
+    <TarifsHero offers={offersOf("creation")}>
+      Une page pour vous lancer, un site pour présenter votre activité, ou une
+      application sur mesure.
+    </TarifsHero>
 
     <OfferSection
-      outline="CRÉER"
+      step={1}
+      outline="CHOISIR"
       main="VOTRE SITE"
-      label="Créer votre site"
+      label="Choisir votre site"
       offers={offersOf("creation")}
     >
-      Un site conçu pour vous, et qui vous appartient une fois livré.
+      Trois formules, selon votre projet et votre budget.
     </OfferSection>
 
     <OfferSection
+      step={2}
       outline="HÉBERGER"
       main="VOTRE SITE"
       label="Héberger votre site"
       offers={offersOf("hebergement")}
     >
-      Vous l'hébergez où vous voulez, ou vous me le confiez.
+      Je m'en occupe, ou vous l'hébergez où vous voulez, sans frais de ma part.
     </OfferSection>
 
     <OfferSection
+      step={3}
       outline="FAIRE VIVRE"
       main="VOTRE SITE"
       label="Faire vivre votre site"
       offers={offersOf("maintenance")}
     >
-      Une modification de temps en temps, ou un suivi toute l'année.
+      Seulement si vous en avez besoin : une modification de temps en temps, ou
+      un suivi toute l'année.
     </OfferSection>
 
     <aside class="conditions container" aria-label="Conditions">
       <ul role="list">
         <li>TVA non applicable, art. 293 B du CGI.</li>
+        <li>
+          La page unique comprend un aller-retour de corrections. Vos textes et
+          vos photos sont à fournir avant le début du travail.
+        </li>
+        <li>
+          Les 200 € sont déduits du devis d'un site vitrine signé dans les 12
+          mois suivant la mise en ligne de votre page unique.
+        </li>
+        <li>
+          Une modification à l'unité ou du carnet représente une heure de
+          travail au maximum. Au-delà, je vous envoie un devis avant de
+          commencer. Le carnet est valable 12 mois à partir de l'achat.
+        </li>
         <li>
           L'hébergement est facturé à l'année, le Suivi chaque mois. Si vous
           passez au Suivi en cours d'année, les mois d'hébergement déjà payés
@@ -89,10 +100,6 @@ const offersOf = (section: Section) =>
 
 <style lang="scss">
   @use "@styles/config/mixin" as *;
-
-  .tarifs-page {
-    padding-top: var(--espace-l-plus);
-  }
 
   .conditions ul {
     display: flex;

@@ -9,7 +9,7 @@ import type { ProjectShape } from "../../content.config";
  * Avec `shape`, la forme de la section (△ ○ × □) s'allume au-dessus du
  * titre, en néon, comme la rangée de formes de AboutCta. Elle est décorative
  * (masquée aux lecteurs d'écran). `class` s'applique toujours à l'élément le
- * plus externe.
+ * plus externe. Avec `step`, un numéro d'étape prend la même place.
  *
  * La taille se règle via la custom property `--title-size`
  * (défaut : clamp(2rem, 6vw, 4rem)).
@@ -18,6 +18,7 @@ import type { ProjectShape } from "../../content.config";
  *                                  elle était en contour).
  * @prop {string} main             - Ligne affichée en dégradé.
  * @prop {ProjectShape} [shape]    - Forme affichée au-dessus du titre.
+ * @prop {number} [step]          - Numéro affiché au-dessus du titre.
  * @prop {"h1" | "h2"} [as]        - Niveau de titre rendu (défaut : "h2").
  * @prop {string} [id]             - id du titre (cible d'aria-labelledby).
  * @prop {string} [class]          - Classes CSS additionnelles.
@@ -26,6 +27,7 @@ interface Props {
   outline: string;
   main: string;
   shape?: ProjectShape;
+  step?: number;
   as?: "h1" | "h2";
   id?: string;
   class?: string;
@@ -35,6 +37,7 @@ const {
   outline,
   main,
   shape,
+  step,
   as: Heading = "h2",
   id,
   class: className,
@@ -42,9 +45,10 @@ const {
 ---
 
 {
-  shape ? (
+  shape || step ? (
     <div class:list={["section-title-group", className]}>
-      <ShapeSymbol shape={shape} class="title-shape" />
+      {shape && <ShapeSymbol shape={shape} class="title-shape" />}
+      {step && <span class="title-step">{step}</span>}
       <Heading id={id} class="section-title">
         <span class="title-outline">{outline}</span>{" "}
         <span class="title-main">{main}</span>
@@ -75,6 +79,15 @@ const {
   .section-title-group :global(.title-shape) {
     --symbol-size: 1.5rem;
 
+    color: var(--color-accent);
+    filter: var(--glow-accent);
+  }
+
+  .title-step {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
     color: var(--color-accent);
     filter: var(--glow-accent);
   }

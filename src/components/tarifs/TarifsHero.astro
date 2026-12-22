@@ -1,0 +1,196 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SectionTitle from "@components/ui/SectionTitle.astro";
+import { formatPrice } from "@utils/price";
+import OfferSketch from "./OfferSketch.astro";
+
+/**
+ * TarifsHero — Ouverture plein écran de la page Tarifs : titre, puis les
+ * offres en silhouettes néon avec leur prix, chacune menant à sa carte.
+ * En lignes sur mobile, côte à côte dès la tablette, à droite du titre en
+ * très grand écran. L'offre `accent` est allumée d'office.
+ *
+ * @prop {CollectionEntry<"offres">["data"][]} offers - Offres, déjà triées ;
+ *                         seules celles qui ont un `croquis` sont affichées.
+ * @slot                 - Sous-titre de la page.
+ */
+interface Props {
+  offers: CollectionEntry<"offres">["data"][];
+}
+
+const { offers } = Astro.props;
+---
+
+<section class="tarifs-hero container" aria-label="Aperçu des tarifs">
+  <div class="text">
+    <SectionTitle
+      as="h1"
+      shape="square"
+      outline="Des prix clairs,"
+      main="affichés d'avance."
+    />
+    <p class="subtitle"><slot /></p>
+  </div>
+
+  <ul class="products" role="list">
+    {
+      offers.map(
+        (offer) =>
+          offer.croquis && (
+            <li class={`product product--${offer.croquis}`}>
+              <a
+                href={`#offre-${offer.order}`}
+                class:list={["link", { "link--lit": offer.accent }]}
+              >
+                <span class="sketch">
+                  <OfferSketch sketch={offer.croquis} />
+                </span>
+                <span class="name">{offer.titre}</span>
+                <span class="price">
+                  {offer.prefixe && <span class="from">dès </span>}
+                  {offer.prix !== undefined
+                    ? formatPrice(offer.prix)
+                    : offer.libelle}
+                </span>
+              </a>
+            </li>
+          ),
+      )
+    }
+  </ul>
+</section>
+
+<style lang="scss">
+  @use "@styles/config/variables" as *;
+  @use "@styles/config/mixin" as *;
+  @use "@styles/layout/opening" as *;
+  @use "@styles/effects/neon" as *;
+
+  .tarifs-hero {
+    --title-size: clamp(2.5rem, 8vw, 5rem);
+
+    display: grid;
+    align-content: center;
+    gap: var(--espace-l);
+
+    @include page-opening;
+
+    @include breakpoint-up($breakpoint-tablet) {
+      gap: var(--espace-l-plus);
+    }
+
+    @include breakpoint-up($breakpoint-desktop-xl) {
+      --title-size: clamp(4rem, 5.4vw, 5rem);
+
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--espace-xl);
+    }
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-m-plus);
+  }
+
+  .subtitle {
+    max-width: 35rem;
+    font-size: 1.1rem;
+    font-weight: 200;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  .products {
+    display: flex;
+    flex-direction: column;
+
+    // Largeurs proportionnelles aux dessins : tous à la même échelle
+    @include breakpoint-up($breakpoint-tablet) {
+      display: grid;
+      grid-template-columns: 110fr 170fr 232fr;
+      align-items: end;
+      gap: var(--espace-l);
+      width: 100%;
+      max-width: 40rem;
+    }
+  }
+
+  // Mobile : dessin à gauche, nom et prix à droite
+  .link {
+    --sketch-stroke: 1.5px;
+
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    column-gap: var(--espace-m-plus);
+    padding-block: var(--espace-s-plus);
+    color: var(--color-text);
+    text-decoration: none;
+
+    @include breakpoint-up($breakpoint-tablet) {
+      --sketch-stroke: 2px;
+
+      grid-template-columns: 1fr;
+      padding-block: 0;
+    }
+  }
+
+  .product:not(:last-child) {
+    @include neon-divider(bottom);
+
+    @include breakpoint-up($breakpoint-tablet) {
+      border: 0;
+    }
+  }
+
+  .sketch {
+    grid-row: 1 / 3;
+    display: flex;
+    justify-content: center;
+    transition:
+      color 0.3s ease,
+      filter 0.3s ease;
+
+    :global(.offer-sketch) {
+      height: 4.5rem;
+    }
+
+    @include breakpoint-up($breakpoint-tablet) {
+      grid-row: auto;
+      margin-bottom: var(--espace-m-plus);
+
+      :global(.offer-sketch) {
+        height: auto;
+      }
+    }
+  }
+
+  .link--lit .sketch,
+  .link:hover .sketch,
+  .link:focus-visible .sketch {
+    color: var(--color-accent);
+    filter: var(--glow-accent);
+  }
+
+  .name {
+    align-self: end;
+    font-size: var(--little-text);
+    font-weight: 700;
+    color: var(--color-text-secondary);
+  }
+
+  .price {
+    font-family: var(--font-title);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--color-text-strong);
+  }
+
+  .from {
+    font-size: 1rem;
+  }
+</style>

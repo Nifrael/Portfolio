@@ -28,8 +28,8 @@ const { stats, source } = Astro.props;
 
   <ul class="stats" role="list">
     {
-      stats.map((stat, index) => (
-        <li class="stat" style={`--i: ${index}`}>
+      stats.map((stat) => (
+        <li class="stat">
           <p class="valeur">{stat.valeur}</p>
           <p class="label">{stat.label}</p>
         </li>
@@ -96,12 +96,5 @@ const { stats, source } = Astro.props;
     text-align: center;
     font-size: var(--little-text);
     color: var(--color-text-secondary);
-  }
-
-  .stat {
-    @include scroll-reveal(
-      entry calc(5% + var(--i) * 8%) cover calc(20% + var(--i) * 5%),
-      $distance: 30px
-    );
   }
 </style>

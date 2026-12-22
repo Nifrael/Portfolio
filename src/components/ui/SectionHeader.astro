@@ -4,8 +4,7 @@ import type { ProjectShape } from "../../content.config";
 
 /**
  * SectionHeader — En-tête de section : titre à gauche, sous-titre aligné en
- * bas à droite dès la tablette (empilés en mobile). Titre et sous-titre se
- * révèlent au scroll, avec un léger flou.
+ * bas à droite dès la tablette (empilés en mobile).
  *
  * L'espace sous l'en-tête se règle via `--header-gap`
  * (défaut : var(--espace-xl-plus)).
@@ -13,6 +12,7 @@ import type { ProjectShape } from "../../content.config";
  * @prop {string} outline        - Première ligne du titre, pleine.
  * @prop {string} main           - Ligne du titre affichée en dégradé.
  * @prop {ProjectShape} [shape]  - Forme au-dessus du titre (cf. SectionTitle).
+ * @prop {number} [step]         - Numéro au-dessus du titre (cf. SectionTitle).
  * @prop {string} [class]  - Classes CSS additionnelles.
  * @slot                   - Sous-titre (texte), masqué si absent.
  */
@@ -20,10 +20,11 @@ interface Props {
   outline: string;
   main: string;
   shape?: ProjectShape;
+  step?: number;
   class?: string;
 }
 
-const { outline, main, shape, class: className } = Astro.props;
+const { outline, main, shape, step, class: className } = Astro.props;
 ---
 
 <div class:list={["section-header", className]}>
@@ -31,6 +32,7 @@ const { outline, main, shape, class: className } = Astro.props;
     outline={outline}
     main={main}
     shape={shape}
+    step={step}
     class="section-header-title"
   />
   {
@@ -69,13 +71,5 @@ const { outline, main, shape, class: className } = Astro.props;
     line-height: 1.5;
     color: var(--color-text);
     opacity: 0.8;
-  }
-
-  .section-header :global(.section-header-title) {
-    @include scroll-reveal(entry 10% cover 40%, $distance: 30px, $blur: 15px);
-  }
-
-  .section-subtitle {
-    @include scroll-reveal(entry 15% cover 45%, $distance: 30px, $blur: 15px);
   }
 </style>
