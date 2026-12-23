@@ -11,6 +11,9 @@ export const PROJECT_SHAPES = [
 ] as const;
 export type ProjectShape = (typeof PROJECT_SHAPES)[number];
 
+/** Nature d'un projet : commande d'un client ou initiative personnelle. */
+export const PROJECT_TYPES = ["client", "personnel"] as const;
+
 const projects = defineCollection({
   loader: glob({
     pattern: "**/[^_]*.{md,mdx}",
@@ -23,6 +26,8 @@ const projects = defineCollection({
       title: z.string(),
       description: z.string().max(250),
       publishDate: z.coerce.date(),
+      // Obligatoire : range le projet dans l'un des groupes de /projets
+      type: z.enum(PROJECT_TYPES),
       featured: z.boolean().default(false),
       shape: z.enum(PROJECT_SHAPES).optional(),
       tags: z.array(z.string()),

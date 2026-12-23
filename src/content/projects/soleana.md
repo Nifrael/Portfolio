@@ -2,6 +2,7 @@
 title: "L'Instant Soleana"
 description: "Site présentant les soins et prestations de l'Instant Soleana."
 publishDate: "2026"
+type: client
 featured: true
 shape: "triangle"
 tags: ["Astro", "SCSS", "HTML", "JavaScript"]

@@ -2,6 +2,7 @@
 title: "MAM'CRAM"
 description: "Site vitrine d'un atelier artisanal de macramé et bois flotté, avec un CMS permettant aux artisans de publier eux-mêmes leurs créations."
 publishDate: "2026-10"
+type: client
 featured: true
 shape: "cross"
 tags: ["Astro", "TypeScript", "SCSS", "Keystatic", "Cloudflare"]

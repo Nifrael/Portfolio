@@ -2,6 +2,7 @@
 title: "SafePills"
 description: "Application web d'aide à l'automédication : elle vérifie la compatibilité d'un médicament sans ordonnance avec le profil de santé de l'utilisateur, avec des explications générées par IA."
 publishDate: "2026-02"
+type: personnel
 featured: true
 shape: "square"
 tags: ["Astro", "React", "SCSS", "FastAPI", "Python", "Gemini"]

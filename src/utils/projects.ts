@@ -13,6 +13,22 @@ export async function getSortedProjects(): Promise<Project[]> {
   return projects.sort(byNewestFirst);
 }
 
+/** Projet mené sans client, signalé par une mention sur l'accueil et sa page. */
+export const isPersonalProject = (project: Project): boolean =>
+  project.data.type === "personnel";
+
+/** Projets répartis par nature, chaque groupe du plus récent au plus ancien. */
+export async function getProjectsByType(): Promise<{
+  clients: Project[];
+  personal: Project[];
+}> {
+  const projects = await getSortedProjects();
+  return {
+    clients: projects.filter((project) => !isPersonalProject(project)),
+    personal: projects.filter(isPersonalProject),
+  };
+}
+
 /** Nombre maximum de projets en vitrine sur l'accueil (un par symbole △ ○ × □). */
 export const MAX_FEATURED_PROJECTS = 4;
 
