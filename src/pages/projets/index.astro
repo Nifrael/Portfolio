@@ -1,28 +1,41 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import ProjectIndexList from "@components/projects/ProjectIndexList.astro";
+import ProjectGroup from "@components/projects/ProjectGroup.astro";
 import ProjectsHero from "@components/projects/ProjectsHero.astro";
-import { getSortedProjects } from "@utils/projects";
+import { getProjectsByType } from "@utils/projects";
 
-const sortedProjects = await getSortedProjects();
+const { clients, personal } = await getProjectsByType();
 ---
 
 <Layout
   title="Mes projets — NifraDev"
   description="L'ensemble des travaux de Julien Marchand en architecture web et développement full-stack."
 >
-  <ProjectsHero projects={sortedProjects}>
+  <ProjectsHero projects={clients}>
     Des sites en ligne, conçus avec celles et ceux qui les utilisent chaque
     jour.
   </ProjectsHero>
 
   <div class="projects-list container">
-    <ProjectIndexList projects={sortedProjects} />
+    <ProjectGroup outline="Projets" main="clients." projects={clients}>
+      Des sites réalisés pour des indépendants, à partir de leurs besoins.
+    </ProjectGroup>
+
+    <ProjectGroup
+      outline="Projet"
+      main="personnel."
+      projects={personal}
+      start={clients.length}
+    >
+      Imaginé à partir de mon expérience en pharmacie.
+    </ProjectGroup>
   </div>
 </Layout>
 
 <style lang="scss">
   .projects-list {
+    display: grid;
+    gap: var(--espace-xxl);
     padding-block: var(--espace-l) var(--espace-section);
   }
 </style>

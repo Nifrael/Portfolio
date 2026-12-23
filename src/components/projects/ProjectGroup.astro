@@ -1,0 +1,44 @@
+---
+import SectionHeader from "@components/ui/SectionHeader.astro";
+import ProjectIndexList from "./ProjectIndexList.astro";
+import type { Project } from "@utils/projects";
+
+/**
+ * ProjectGroup — Groupe de projets de même nature (clients, personnels) sur
+ * l'index : en-tête de section, puis liste. Rien n'est rendu si le groupe est
+ * vide.
+ *
+ * @prop {string} outline     - Première ligne du titre.
+ * @prop {string} main        - Seconde ligne du titre, en dégradé.
+ * @prop {Project[]} projects - Projets du groupe.
+ * @prop {number} [start]     - Rang du premier projet (cf. ProjectIndexList).
+ * @slot                      - Phrase d'introduction du groupe.
+ */
+interface Props {
+  outline: string;
+  main: string;
+  projects: Project[];
+  start?: number;
+}
+
+const { outline, main, projects, start } = Astro.props;
+---
+
+{
+  projects.length > 0 && (
+    <section class="project-group" aria-label={`${outline} ${main}`}>
+      <SectionHeader outline={outline} main={main}>
+        <slot />
+      </SectionHeader>
+      <ProjectIndexList projects={projects} start={start} headingLevel="h3" />
+    </section>
+  )
+}
+
+<style lang="scss">
+  // Titre plus petit que ceux des lignes : il range, les projets priment
+  .project-group {
+    --title-size: clamp(1.6rem, 4vw, 2.5rem);
+    --header-gap: var(--espace-l);
+  }
+</style>

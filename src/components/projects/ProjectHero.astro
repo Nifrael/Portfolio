@@ -3,7 +3,7 @@ import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
 import DeviceMockup from "@components/ui/DeviceMockup.astro";
 import ShapeFrame from "@components/ui/ShapeFrame.astro";
 import AvailabilityBadge from "@components/ui/AvailabilityBadge.astro";
-import type { Project } from "@utils/projects";
+import { isPersonalProject, type Project } from "@utils/projects";
 import type { ProjectShape } from "../../content.config";
 
 /**
@@ -29,7 +29,7 @@ const { title, description, screenshots, links } = project.data;
   <div class="hero-text">
     <div class="hero-kind">
       <ShapeSymbol shape={shape} class="hero-shape" />
-      <span>Projet</span>
+      <span>{isPersonalProject(project) ? "Projet personnel" : "Projet"}</span>
     </div>
     <h1 class="hero-title">{title}</h1>
     {links?.live && <AvailabilityBadge label="Site en ligne" />}

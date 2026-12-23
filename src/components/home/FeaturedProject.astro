@@ -5,14 +5,14 @@ import ProjectLinks from "@components/ui/ProjectLinks.astro";
 import ShapeSymbol from "@components/ui/ShapeSymbol.astro";
 import DeviceMockup from "@components/ui/DeviceMockup.astro";
 import ShapeFrame from "@components/ui/ShapeFrame.astro";
-import type { Project } from "@utils/projects";
+import { isPersonalProject, type Project } from "@utils/projects";
 import type { ProjectShape } from "../../content.config";
 
 /**
  * FeaturedProject — Vitrine éditoriale d'un projet featured : captures du
  * site dans une maquette navigateur + téléphone (DeviceMockup), encadrée par
  * le symbole du projet en néon (ShapeFrame), et texte précédé du même
- * symbole (△ ○ × □) en repère.
+ * symbole (△ ○ × □) en repère. Un projet personnel est signalé par une mention.
  *
  * @prop {Project} project        - Projet à afficher.
  * @prop {ProjectShape} shape     - Symbole associé.
@@ -41,6 +41,7 @@ const { title, description, tags, screenshots, links } = project.data;
   </div>
 
   <div class="details">
+    {isPersonalProject(project) && <p class="kind">Projet personnel</p>}
     <TagList tags={tags} />
     <div class="title-row">
       <ShapeSymbol shape={shape} class="title-shape" />
@@ -103,6 +104,12 @@ const { title, description, tags, screenshots, links } = project.data;
     flex-direction: column;
     align-items: flex-start;
     gap: 1.25rem;
+  }
+
+  .kind {
+    @include eyebrow(var(--color-accent));
+
+    margin: 0;
   }
 
   .title-row {

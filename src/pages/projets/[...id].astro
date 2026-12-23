@@ -6,10 +6,12 @@ import ProjectFacts from "@components/projects/ProjectFacts.astro";
 import ProjectIndexList from "@components/projects/ProjectIndexList.astro";
 import NeonFrame from "@components/ui/NeonFrame.astro";
 import ArrowLink from "@components/ui/ArrowLink.astro";
-import { getProjectShape, getSortedProjects } from "@utils/projects";
+import { getProjectShape, getProjectsByType } from "@utils/projects";
 
 export async function getStaticPaths() {
-  const projects = await getSortedProjects();
+  // Même ordre que l'index : clients, puis personnels
+  const { clients, personal } = await getProjectsByType();
+  const projects = [...clients, ...personal];
   return projects.map((project, index) => {
     const nextIndex = (index + 1) % projects.length;
     return {

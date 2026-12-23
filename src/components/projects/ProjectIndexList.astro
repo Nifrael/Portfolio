@@ -15,13 +15,15 @@ import { getProjectShape, type Project } from "@utils/projects";
  * @prop {Project[]} projects - Projets à lister, dans l'ordre d'affichage.
  * @prop {number} [start]      - Rang du premier projet dans l'index complet
  *                               (défaut : 0), pour son symbole par défaut.
+ * @prop {"h2" | "h3"} [headingLevel] - Niveau des titres (défaut : "h2").
  */
 interface Props {
   projects: Project[];
   start?: number;
+  headingLevel?: "h2" | "h3";
 }
 
-const { projects, start = 0 } = Astro.props;
+const { projects, start = 0, headingLevel: Heading = "h2" } = Astro.props;
 ---
 
 <ol class="project-index" role="list">
@@ -36,7 +38,7 @@ const { projects, start = 0 } = Astro.props;
               shape={getProjectShape(project, start + position)}
               class="row-shape"
             />
-            <h2 class="title">{title}</h2>
+            <Heading class="title">{title}</Heading>
             <span class="stack">{tags.slice(0, 3).join(" · ")}</span>
             <span class="year">{publishDate.getFullYear()}</span>
             <span class="arrow" aria-hidden="true">
